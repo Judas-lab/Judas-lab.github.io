@@ -1,0 +1,9 @@
+# JudasLabs B2B Benchmarks & Public Data MCP Suite
+
+- Calculators Hub: https://Judas-lab.github.io/
+- Hosted Remote MCP Endpoint: https://mcp.apify.com/?tools=actors,docs,judaslabs/eu-ted-tenders-scraper,judaslabs/fda-510k-recalls-intelligence,judaslabs/nppes-npi-doctors-clinics-leads,judaslabs/usaspending-federal-contracts-scraper,judaslabs/sec-edgar-filings-insider-scraper
+- EU TED Public Tenders & Government Contracts Scraper ($2.00/1k): https://apify.com/judaslabs/eu-ted-tenders-scraper
+- FDA 510(k) Medical Device Clearances & Recalls Scraper ($1.60/1k): https://apify.com/judaslabs/fda-510k-recalls-intelligence
+- US Doctors & Clinics Lead Finder (NPPES NPI Registry) ($2.00/1k): https://apify.com/judaslabs/nppes-npi-doctors-clinics-leads
+- US Federal Contracts & GovCon Awards (USAspending API) ($2.00/1k): https://apify.com/judaslabs/usaspending-federal-contracts-scraper
+- SEC EDGAR Filings, 8-K & Insider Form 4 Scraper ($2.00/1k): https://apify.com/judaslabs/sec-edgar-filings-insider-scraper

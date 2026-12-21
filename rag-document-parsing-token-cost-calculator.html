@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG &amp; PDF Document Extraction LLM Cost Calculator (10k-1M Docs)</title>
+  <meta name="description" content="Estimate exact LLM extraction costs for parsing multi-page PDFs, SEC filings, and procurement tenders.">
+  <link rel="canonical" href="https://Judas-lab.github.io/rag-document-parsing-token-cost-calculator.html">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does feeding raw HTML vs structured JSON to an LLM cost?", "acceptedAnswer": {"@type": "Answer", "text": "A 300KB raw webpage often consumes 60,000 to 90,000 input tokens ($0.09-$0.36 per single page on frontier models), whereas a normalized JSON API record is ~250 tokens\u2014over 200x cheaper."}}, {"@type": "Question", "name": "When should I use Batch API pricing?", "acceptedAnswer": {"@type": "Answer", "text": "Non-interactive jobs like nightly lead enrichment, regulatory filing digests, and catalog classification cut token costs by 50% using asynchronous Batch endpoints."}}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">JudasLabs B2B Benchmarks</a>
+      <nav class="nav">
+        <a href="index.html">All Calculators</a>
+        <a href="lemon-squeezy-alternatives-fee-calculator.html">SaaS MoR Fees</a>
+        <a href="llm-api-cost-calculator-2027.html">2027 LLM API Costs</a>
+        <a href="b2b-lead-scraping-roi-calculator.html">B2B Data ROI</a>
+      </nav>
+    </header>
+    
+        <span class="badge">2027 AI Unit Economics</span>
+        <h1>RAG &amp; PDF Document Extraction LLM Cost Calculator (10k-1M Docs)</h1>
+        <p class="sub">Estimate exact LLM extraction costs for parsing multi-page PDFs, SEC filings, and procurement tenders.</p>
+        <div class="card">
+          <div class="grid">
+            <div>
+              <label for="inTok">Avg Input Tokens per Call</label>
+              <input id="inTok" type="number" min="10" step="100" value="8000">
+            </div>
+            <div>
+              <label for="outTok">Avg Output Tokens per Call</label>
+              <input id="outTok" type="number" min="10" step="50" value="600">
+            </div>
+            <div>
+              <label for="calls">Monthly API Calls</label>
+              <input id="calls" type="number" min="100" step="1000" value="25000">
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Model Tier</th><th>Input / Output (per 1M)</th><th>Real-Time Monthly Cost</th><th>50% Batch API Cost</th><th>Cost per 1,000 Calls</th></tr>
+            </thead>
+            <tbody id="llmBody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <strong>Cut Token Burn by Feeding Clean Structured JSON Instead of Raw HTML</strong>
+          <p style="margin:6px 0 12px;color:var(--muted)">Passing raw 300KB web HTML into an LLM burns 75,000+ input tokens per page. Pre-extract normalized 1KB JSON records from official registries via MCP for fraction-of-a-cent PPE rates.</p>
+          <a class="cta" href="https://github.com/Judas-lab/b2b-public-data-mcp">Connect Clean B2B Public Data MCP Tools &rarr;</a>
+        </div>
+        <script>
+        const models = [
+          { name: "Gemini 2.5 Flash-Lite", inPx: 0.10, outPx: 0.40 },
+          { name: "Gemini 3.8 Flash (Pre-2027 Intro)", inPx: 0.75, outPx: 3.75 },
+          { name: "Gemini 3.8 Flash (2027 Standard)", inPx: 1.50, outPx: 7.50 },
+          { name: "90% Flash-Lite + 10% Carbon Hybrid", inPx: 0.49, outPx: 2.36 },
+          { name: "Gemini 4 Carbon (Frontier Reasoning)", inPx: 4.00, outPx: 20.00 }
+        ];
+        function calcLlm() {
+          const iT = Math.max(1, parseFloat(document.getElementById('inTok').value) || 0);
+          const oT = Math.max(1, parseFloat(document.getElementById('outTok').value) || 0);
+          const c = Math.max(1, parseFloat(document.getElementById('calls').value) || 1);
+          const totInM = (iT * c) / 1e6;
+          const totOutM = (oT * c) / 1e6;
+          document.getElementById('llmBody').innerHTML = models.map((m, idx) => {
+            const rt = totInM * m.inPx + totOutM * m.outPx;
+            const batch = rt * 0.5;
+            const per1k = (rt / c) * 1000;
+            return `<tr>
+              <td class="${idx===0?'win':''}">${m.name}</td>
+              <td>$${m.inPx.toFixed(2)} / $${m.outPx.toFixed(2)}</td>
+              <td>$${rt.toFixed(2)} / mo</td>
+              <td class="win">$${batch.toFixed(2)} / mo</td>
+              <td>$${per1k.toFixed(3)}</td>
+            </tr>`;
+          }).join('');
+        }
+        ['inTok','outTok','calls'].forEach(id => document.getElementById(id).addEventListener('input', calcLlm));
+        calcLlm();
+        </script>
+        
+    <h2>Frequently Asked Questions</h2>
+    <div class="card"><strong>How much does feeding raw HTML vs structured JSON to an LLM cost?</strong><p style="margin:8px 0 0;color:var(--muted)">A 300KB raw webpage often consumes 60,000 to 90,000 input tokens ($0.09-$0.36 per single page on frontier models), whereas a normalized JSON API record is ~250 tokens—over 200x cheaper.</p></div><div class="card"><strong>When should I use Batch API pricing?</strong><p style="margin:8px 0 0;color:var(--muted)">Non-interactive jobs like nightly lead enrichment, regulatory filing digests, and catalog classification cut token costs by 50% using asynchronous Batch endpoints.</p></div>
+    <footer>
+      Updated December 2026 for 2027 pricing schedules. Rates reflect published vendor documentation; verify your exact tier before billing changes.
+      Built by <a href="https://apify.com/judaslabs">JudasLabs B2B Data APIs</a>.
+    </footer>
+  </div>
+</body>
+</html>

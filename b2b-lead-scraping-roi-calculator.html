@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B2B Public Registry Extraction vs Manual SDR Research ROI Calculator</title>
+  <meta name="description" content="Compare manual SDR copy-pasting ($25/hr) vs headless browser proxies ($7.50/GB) vs pure-HTTP Pay-Per-Event public registry APIs.">
+  <link rel="canonical" href="https://Judas-lab.github.io/b2b-lead-scraping-roi-calculator.html">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do official registry HTTP APIs cost 95% less than browser scrapers?", "acceptedAnswer": {"@type": "Answer", "text": "Official public JSON endpoints (EU TED, openFDA, CMS NPPES, USAspending, SEC EDGAR) require zero residential proxy bandwidth and run in 128MB containers in under 2 seconds."}}, {"@type": "Question", "name": "Can Claude Desktop, Cursor, or n8n call this API directly?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every JudasLabs Actor supports Apify Pay-Per-Event and hosted Streamable HTTP MCP out of the box."}}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">JudasLabs B2B Benchmarks</a>
+      <nav class="nav">
+        <a href="index.html">All Calculators</a>
+        <a href="lemon-squeezy-alternatives-fee-calculator.html">SaaS MoR Fees</a>
+        <a href="llm-api-cost-calculator-2027.html">2027 LLM API Costs</a>
+        <a href="b2b-lead-scraping-roi-calculator.html">B2B Data ROI</a>
+      </nav>
+    </header>
+    
+        <span class="badge">B2B Data Automation ROI</span>
+        <h1>B2B Public Registry Extraction vs Manual SDR Research ROI Calculator</h1>
+        <p class="sub">Compare manual SDR copy-pasting ($25/hr) vs headless browser proxies ($7.50/GB) vs pure-HTTP Pay-Per-Event public registry APIs.</p>
+        <div class="card">
+          <div class="grid">
+            <div>
+              <label for="rows">Records / Leads Needed per Month</label>
+              <input id="rows" type="number" min="100" step="500" value="5000">
+            </div>
+            <div>
+              <label for="hrRate">Team / Va Hourly Cost (USD/hr)</label>
+              <input id="hrRate" type="number" min="5" step="1" value="25">
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Acquisition Method</th><th>Time Spent</th><th>Monthly Cost</th><th>Cost per 1,000 Records</th></tr>
+            </thead>
+            <tbody id="roiBody"></tbody>
+          </table>
+          <a class="cta" href="https://apify.com/judaslabs">Run This Live Public Registry API ($5 Free Monthly Credit) &rarr;</a>
+        </div>
+        <script>
+        const ppeRate = 2.0;
+        function calcRoi() {
+          const r = Math.max(100, parseFloat(document.getElementById('rows').value) || 1000);
+          const hr = Math.max(1, parseFloat(document.getElementById('hrRate').value) || 25);
+          const manualHrs = r / 45.0; // ~45 verified records copy-pasted per hour
+          const manualCost = manualHrs * hr;
+          const brokerCost = r * 0.35; // typical B2B list broker $0.35/lead
+          const headlessCost = (r / 1000.0) * 8.50; // Playwright + residential proxy overhead
+          const ppeCost = (r / 1000.0) * ppeRate;
+          const methods = [
+            { name: "Pure-HTTP Official Registry API (JudasLabs PPE)", hrs: "< 2 mins (Automated)", cost: ppeCost, per1k: ppeRate, win: true },
+            { name: "DIY Headless Browser + Residential Proxies", hrs: "4-6 hrs/mo maintenance", cost: headlessCost, per1k: 8.50, win: false },
+            { name: "Static B2B List Broker CSV", hrs: "1-2 hrs cleanup", cost: brokerCost, per1k: 350.0, win: false },
+            { name: "Manual SDR / VA Copy-Pasting", hrs: manualHrs.toFixed(1) + " hrs/mo", cost: manualCost, per1k: (manualCost / r) * 1000, win: false }
+          ];
+          document.getElementById('roiBody').innerHTML = methods.map(m => `
+            <tr>
+              <td class="${m.win?'win':''}">${m.name} ${m.win?'★':''}</td>
+              <td>${m.hrs}</td>
+              <td class="${m.win?'win':''}">$${m.cost.toFixed(2)} / mo</td>
+              <td>$${m.per1k.toFixed(2)} / 1k</td>
+            </tr>
+          `).join('');
+        }
+        document.getElementById('rows').addEventListener('input', calcRoi);
+        document.getElementById('hrRate').addEventListener('input', calcRoi);
+        calcRoi();
+        </script>
+        
+    <h2>Frequently Asked Questions</h2>
+    <div class="card"><strong>Why do official registry HTTP APIs cost 95% less than browser scrapers?</strong><p style="margin:8px 0 0;color:var(--muted)">Official public JSON endpoints (EU TED, openFDA, CMS NPPES, USAspending, SEC EDGAR) require zero residential proxy bandwidth and run in 128MB containers in under 2 seconds.</p></div><div class="card"><strong>Can Claude Desktop, Cursor, or n8n call this API directly?</strong><p style="margin:8px 0 0;color:var(--muted)">Yes. Every JudasLabs Actor supports Apify Pay-Per-Event and hosted Streamable HTTP MCP out of the box.</p></div>
+    <footer>
+      Updated December 2026 for 2027 pricing schedules. Rates reflect published vendor documentation; verify your exact tier before billing changes.
+      Built by <a href="https://apify.com/judaslabs">JudasLabs B2B Data APIs</a>.
+    </footer>
+  </div>
+</body>
+</html>
