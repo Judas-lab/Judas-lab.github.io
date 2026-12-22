@@ -1,0 +1,3332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EuroLedger Local — Convertisseur CAMT.053, Factur-X PDF/A-3 & Virement SEPA pain.001 100% Hors-Ligne</title>
+  <meta name="google-site-verification" content="WluEgm01tvEFHZDQYzS9RyHeMqW_MfYLrIGz1O-HeZk" />
+  <link rel="canonical" href="https://judas-lab.github.io/euroledger/fr/">
+  <meta name="description" content="100% local dans votre navigateur (0 octet envoyé, conforme RGPD) : lecteur Factur-X PDF/A-3 & Peppol UBL, rapprochement bancaire CAMT.053/MT940 et générateur XML SEPA pain.001.">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --border: #dce2ec;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-bg: #e0f2fe;
+      --ok: #059669;
+      --ok-bg: #d1fae5;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --err: #dc2626;
+      --err-bg: #fee2e2;
+      --pro: #4f46e5;
+      --pro-bg: #eef2ff;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 12px 18px;
+      border-bottom: 1px solid #334155;
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-zero {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .pill-lic {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: #1e293b;
+      color: #fcd34d;
+      transition: background 0.15s;
+    }
+    .pill-lic.unlocked {
+      background: rgba(79, 70, 229, 0.3);
+      color: #c7d2fe;
+      border-color: #818cf8;
+    }
+    .lang-group {
+      display: inline-flex;
+      background: #1e293b;
+      border-radius: 7px;
+      padding: 2px;
+      border: 1px solid #334155;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #0284c7;
+      color: #fff;
+    }
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 16px 18px 44px;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover {
+      border-color: #94a3b8;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .tab-badge {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(2, 132, 199, 0.15);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .tab-btn.active .tab-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+    .dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 18px;
+      text-align: center;
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+    }
+    .dropzone-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .dropzone-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-pro {
+      background: var(--pro);
+      color: #fff;
+      border-color: var(--pro);
+    }
+    .btn-pro:hover {
+      background: #4338ca;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      font-family: var(--mono);
+      margin-top: 4px;
+    }
+    .kpi-foot {
+      font-size: 11.5px;
+      margin-top: 4px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-err { background: var(--err-bg); color: var(--err); }
+    .badge-info { background: var(--accent-bg); color: var(--accent-hover); }
+    .badge-pro { background: var(--pro-bg); color: var(--pro); }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--mono); font-size: 12px; }
+    .amt-pos { color: var(--ok); font-weight: 700; font-family: var(--mono); text-align: right; }
+    .amt-neg { color: var(--text); font-weight: 700; font-family: var(--mono); text-align: right; }
+    .window-gate {
+      margin-top: 10px;
+      padding: 13px 16px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #eef2ff, #e0f2fe);
+      border: 1px solid #c7d2fe;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .field input.mono-input, .field textarea.mono-input {
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .code-preview {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 12px;
+      border-radius: 8px;
+      max-height: 290px;
+      overflow: auto;
+      white-space: pre;
+      margin: 0;
+    }
+    .bar-chart-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+      font-size: 12px;
+    }
+    .bar-track {
+      flex: 1;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .price-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+      background: #fff;
+    }
+    .price-card.featured {
+      border: 2px solid var(--pro);
+      background: #fafaff;
+    }
+    .price-tag {
+      font-size: 26px;
+      font-weight: 800;
+      font-family: var(--mono);
+      margin: 6px 0;
+    }
+    .toast-box {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+    .toast {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      border-left: 4px solid #0ea5e9;
+    }
+    .toast.ok { border-left-color: #10b981; }
+    .toast.err { border-left-color: #ef4444; }
+    .hidden { display: none !important; }
+    @media (max-width: 640px) {
+      .topbar-inner { flex-direction: column; align-items: flex-start; }
+      .kpi-val { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon">EL</span>
+        <div>
+          <div class="brand-title">EuroLedger Local <span style="font-weight:400;color:#94a3b8;font-size:12px;">v1.0</span></div>
+          <div class="brand-sub" id="lblBrandSub">ISO 20022 CAMT.053 &bull; MT940 &bull; EN 16931 XRechnung / ZUGFeRD PDF &bull; SEPA pain.001</div>
+        </div>
+      </div>
+      <div class="top-controls">
+        <span class="pill-zero" id="lblZeroBadge">&#x1F512; 100% Browser-Local (0 Bytes Uploaded)</span>
+        <button type="button" class="pill-lic" id="btnTopLicense"></button>
+        <div class="lang-group" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="EN">EN</button>
+          <button type="button" class="lang-btn" data-lang="DE">DE</button>
+          <button type="button" class="lang-btn" data-lang="FR">FR</button>
+          <button type="button" class="lang-btn" data-lang="KO">KO</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="nav-tabs" aria-label="Workstation Sections">
+      <button type="button" class="tab-btn active" data-tab="audit">
+        <span id="tabLblAudit">1. Bank &amp; E-Invoice Audit</span>
+        <span class="tab-badge" id="badgeAuditCount">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="sepa">
+        <span id="tabLblSepa">2. SEPA pain.001 Batch XML</span>
+        <span class="tab-badge" id="badgeSepaCount">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="xrechnung">
+        <span id="tabLblXr">3. XRechnung 3.0 Generator</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="license">
+        <span id="tabLblLic">4. Offline License &amp; Pro</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: AUDIT & RECONCILIATION -->
+    <section id="view-audit">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="hdrIngest">Drop Bank Statements &amp; EU E-Invoices (Local RAM Only)</h2>
+            <p class="card-sub" id="subIngest">Auto-detects ISO 20022 CAMT.053 (.02/.04/.08/.10), SWIFT MT940, XRechnung/Peppol UBL 2.1, Factur-X CII, and hybrid ZUGFeRD PDF/A-3.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnLoadDemoSuite">Load EU Sample Suite</button>
+            <button type="button" class="btn" id="btnLoadMt940">Add MT940 Sample</button>
+            <button type="button" class="btn" id="btnClearWorkspace">Clear</button>
+          </div>
+        </div>
+        <div class="dropzone" id="dropzoneBox">
+          <div class="dropzone-title" id="lblDropTitle">Click to select or drag &amp; drop .xml, .pdf (ZUGFeRD/Factur-X), .sta, .mt940 files</div>
+          <div class="dropzone-hint" id="lblDropHint">Processed deterministically inside browser WebAssembly/JS memory &mdash; GDPR &amp; GoBD privacy by design.</div>
+          <input type="file" id="fileInput" multiple accept=".xml,.pdf,.sta,.mt940,.txt" class="hidden">
+          <button type="button" class="btn" id="btnPickFiles">Select Local Files</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label" id="kpiLblBal">Statement Balance Audit</div>
+          <div class="kpi-val" id="kpiValBal">0.00 EUR</div>
+          <div class="kpi-foot" id="kpiFootBal">No statements loaded</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label" id="kpiLblFlow">Credits / Debits</div>
+          <div class="kpi-val" id="kpiValFlow">+0 / -0</div>
+          <div class="kpi-foot" id="kpiFootFlow">0 ledger entries</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label" id="kpiLblInv">EN 16931 E-Invoices</div>
+          <div class="kpi-val" id="kpiValInv">0 Valid</div>
+          <div class="kpi-foot" id="kpiFootInv">0 Paid / 0 Unpaid</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label" id="kpiLblSepa">Unpaid SEPA Batch Ready</div>
+          <div class="kpi-val" id="kpiValSepa">0.00 EUR</div>
+          <div class="kpi-foot" id="kpiFootSepa">Ready for pain.001.001.09</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" id="hdrVisualFlow">Cash-Flow &amp; Payable Breakdown</h3>
+          </div>
+        </div>
+        <div id="visualBarsContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" id="hdrInvoicesTable">E-Invoice Validation &amp; Bank Auto-Reconciliation</h3>
+            <p class="card-sub" id="subInvoicesTable">Checks EN 16931 Net+VAT=Gross math, MOD-97 Payee IBAN checksums, and matches against CAMT.053/MT940 bank entries.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-pro" id="btnSendUnpaidToSepa">Prepare SEPA pain.001 for Unpaid &rarr;</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice ID</th>
+                <th>Standard</th>
+                <th>Seller &amp; VAT</th>
+                <th>Payee IBAN (MOD-97)</th>
+                <th style="text-align:right;">Gross Payable</th>
+                <th>EN 16931 Audit</th>
+                <th>Bank Match</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyInvoices"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" id="hdrBankTable">Normalized Bank Statement Ledger</h3>
+            <p class="card-sub" id="subBankTable">Export directly to DATEV Buchungsstapel, QuickBooks Web Connect (.QBO), Xero, or Google Sheets / Excel UTF-8 CSV.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btnExpDatev">Export DATEV CSV</button>
+            <button type="button" class="btn" id="btnExpQbo">Export QuickBooks .QBO</button>
+            <button type="button" class="btn" id="btnExpXero">Export Xero CSV</button>
+            <button type="button" class="btn btn-primary" id="btnExpStdCsv">Export UTF-8 CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th style="text-align:right;">Signed Amount</th>
+                <th>Counterparty</th>
+                <th>Counterparty IBAN</th>
+                <th>EndToEnd Ref</th>
+                <th>Remittance Info</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyTransactions"></tbody>
+          </table>
+        </div>
+        <div class="window-gate hidden" id="windowGateBanner">
+          <div>
+            <strong id="lblGateTitle">Free Preview Window: Showing first 5 of 0 rows (100% of balance audit verified above).</strong>
+            <div style="font-size:12px;color:#334155;" id="lblGateDesc">Unlock unlimited rows, batch DATEV/.QBO exports, and multi-invoice SEPA pain.001 generation offline with an ECDSA Pro Key.</div>
+          </div>
+          <button type="button" class="btn btn-pro" id="btnGateUnlock">Unlock Full Export &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SEPA PAIN.001.001.09 BATCH GENERATOR -->
+    <section id="view-sepa" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">ISO 20022 SEPA Credit Transfer Batch Generator (pain.001.001.09)</h2>
+            <p class="card-sub">Turn validated unpaid e-invoices or manual rows into a bank-ready XML upload file with strict MOD-97 IBAN &amp; EPC character sanitization.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btnAddCustomSepaRow">+ Add Manual Payment Row</button>
+            <button type="button" class="btn btn-primary" id="btnDownloadSepaXml">Download pain.001.001.09 XML</button>
+            <button type="button" class="btn" id="btnCopySepaXml">Copy XML</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="sepaDebtorName">Debtor Company Name</label>
+            <input type="text" id="sepaDebtorName" value="AlpenTech Design GmbH">
+          </div>
+          <div class="field">
+            <label for="sepaDebtorIban">Debtor IBAN (MOD-97 Checked)</label>
+            <input type="text" id="sepaDebtorIban" class="mono-input" value="DE89370400440532013000">
+          </div>
+          <div class="field">
+            <label for="sepaDebtorBic">Debtor BIC (Optional)</label>
+            <input type="text" id="sepaDebtorBic" class="mono-input" value="COBADEFFXXX">
+          </div>
+          <div class="field">
+            <label for="sepaExecDate">Requested Execution Date</label>
+            <input type="date" id="sepaExecDate" value="2026-12-28">
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Include</th>
+                <th>EndToEnd / Invoice ID</th>
+                <th>Creditor Name</th>
+                <th>Creditor IBAN</th>
+                <th style="text-align:right;">Amount (EUR)</th>
+                <th>Remittance Text</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySepaRows"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+          <div class="mono" id="sepaSummaryStatus" style="font-weight:700;"></div>
+          <span class="badge badge-ok" id="sepaMod97Badge">MOD-97 &amp; EPC ASCII Checked</span>
+        </div>
+        <pre class="code-preview" id="sepaXmlPreview"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 3: OUTGOING XRECHNUNG 3.0 / PEPPOL UBL 2.1 GENERATOR -->
+    <section id="view-xrechnung" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">EN 16931 XRechnung 3.0 &amp; Peppol BIS 3.0 (UBL 2.1) Generator</h2>
+            <p class="card-sub">Compliant with Germany's Jan 1, 2027 mandatory B2B E-Rechnungspflicht. Auto-verifies generated XML via round-trip EN 16931 parser.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btnAddXrLine">+ Add Line Item</button>
+            <button type="button" class="btn btn-primary" id="btnDownloadXrXml">Download XRechnung .XML</button>
+            <button type="button" class="btn" id="btnIngestGeneratedXr">Send to Audit Ledger</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="xrId">Invoice Number (BT-1)</label>
+            <input type="text" id="xrId" class="mono-input" value="RE-2027-0101">
+          </div>
+          <div class="field">
+            <label for="xrIssueDate">Issue Date (BT-2)</label>
+            <input type="date" id="xrIssueDate" value="2027-01-02">
+          </div>
+          <div class="field">
+            <label for="xrDueDate">Due Date (BT-9)</label>
+            <input type="date" id="xrDueDate" value="2027-02-01">
+          </div>
+          <div class="field">
+            <label for="xrBuyerRef">Buyer Reference / Leitweg-ID (BT-10)</label>
+            <input type="text" id="xrBuyerRef" class="mono-input" value="04011000-12345-03">
+          </div>
+          <div class="field">
+            <label for="xrSellerName">Seller Legal Name (BT-27)</label>
+            <input type="text" id="xrSellerName" value="AlpenTech Design GmbH">
+          </div>
+          <div class="field">
+            <label for="xrSellerVat">Seller VAT ID (BT-31)</label>
+            <input type="text" id="xrSellerVat" class="mono-input" value="DE811902441">
+          </div>
+          <div class="field">
+            <label for="xrPayeeIban">Seller Payee IBAN (BT-84)</label>
+            <input type="text" id="xrPayeeIban" class="mono-input" value="DE89370400440532013000">
+          </div>
+          <div class="field">
+            <label for="xrBuyerName">Buyer Legal Name (BT-44)</label>
+            <input type="text" id="xrBuyerName" value="Mittelstand Maschinenbau AG">
+          </div>
+          <div class="field">
+            <label for="xrBuyerVat">Buyer VAT ID (BT-48)</label>
+            <input type="text" id="xrBuyerVat" class="mono-input" value="DE298410552">
+          </div>
+          <div class="field">
+            <label for="xrSellerCity">Seller City &amp; Country</label>
+            <input type="text" id="xrSellerCity" value="Berlin">
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Item / Service Description</th>
+                <th style="width:110px;">Quantity</th>
+                <th style="width:140px;">Net Unit Price</th>
+                <th style="width:110px;">VAT %</th>
+                <th style="width:130px;text-align:right;">Line Net</th>
+                <th style="width:70px;"></th>
+              </tr>
+            </thead>
+            <tbody id="tbodyXrLines"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+          <div class="mono" id="xrTotalsReadout" style="font-weight:700;"></div>
+          <span class="badge badge-ok" id="xrRoundTripBadge">EN 16931 Round-Trip Verified</span>
+        </div>
+        <pre class="code-preview" id="xrXmlPreview"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 4: OFFLINE ECDSA LICENSE & PRICING -->
+    <section id="view-license" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Zero-Telemetry Offline Cryptographic License (WebCrypto ECDSA P-256)</h2>
+            <p class="card-sub">Even license activation runs 100% offline in browser WebCrypto using asymmetric ECDSA P-256 signatures &mdash; zero phone-home servers, zero data leakage risk.</p>
+          </div>
+          <span class="badge badge-info" id="licCurrentStatusBadge">FREE PREVIEW (5 ROWS)</span>
+        </div>
+
+        <div class="form-grid" style="align-items:end;">
+          <div class="field" style="grid-column: span 2;">
+            <label for="inputLicenseKey">Paste Signed EuroLedger License Token (EL1....)</label>
+            <input type="text" id="inputLicenseKey" class="mono-input" placeholder="EL1.eyJzdWIiOi...">
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-pro" id="btnVerifyLicense">Verify &amp; Unlock Offline</button>
+            <button type="button" class="btn" id="btnResetLicense">Reset to Free Preview</button>
+          </div>
+        </div>
+        <div id="licVerifyFeedback" style="font-size:12.5px;margin-top:6px;color:var(--muted);"></div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <span class="badge badge-info">FREE WINDOW</span>
+            <div class="price-tag">&euro;0</div>
+            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Verify your own bank &amp; e-invoice files locally before paying a cent.</p>
+            <ul style="font-size:12.5px;padding-left:18px;margin:0;color:var(--text);">
+              <li>Full CAMT.053 &amp; MT940 mathematical balance audit</li>
+              <li>First 5 bank ledger rows &amp; single e-invoice inspection</li>
+              <li>Single-line XRechnung 3.0 XML preview</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <span class="badge badge-pro">MOST POPULAR &bull; SOLO / FREELANCER</span>
+            <div class="price-tag">&euro;39 <span style="font-size:13px;font-weight:500;color:var(--muted);">one-time</span></div>
+            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Permanent offline ECDSA key for Web, Microsoft Edge Add-on &amp; Google Sheets Add-on.</p>
+            <ul style="font-size:12.5px;padding-left:18px;margin:0 0 12px;color:var(--text);">
+              <li>Unlimited CAMT.053, MT940 &amp; ZUGFeRD PDF/A-3 batch rows</li>
+              <li>Unlimited SEPA <code>pain.001.001.09</code> multi-invoice XML exports</li>
+              <li>DATEV Buchungsstapel CSV, QuickBooks <code>.QBO</code> &amp; Google Sheets sync</li>
+            </ul>
+            <a class="btn btn-pro" id="lnkCheckoutSolo" href="https://judas-lab.github.io/euroledger/#checkout-solo" target="_blank" rel="noopener">Get Instant Offline Key (&euro;39)</a>
+          </div>
+          <div class="price-card">
+            <span class="badge badge-ok">ACCOUNTING TEAM / STEURBERATER PREP</span>
+            <div class="price-tag">&euro;79 <span style="font-size:13px;font-weight:500;color:var(--muted);">/ year</span></div>
+            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Up to 5 seats across Google Sheets, Edge &amp; offline desktop workstations.</p>
+            <ul style="font-size:12.5px;padding-left:18px;margin:0 0 12px;color:var(--text);">
+              <li>All Solo features for 5 team members</li>
+              <li>EN 16931 / KoSIT XRechnung 3.x &amp; Factur-X schema updates included</li>
+              <li>Zero-Restricted-Scope Google Workspace deployment ready</li>
+            </ul>
+            <a class="btn btn-primary" id="lnkCheckoutTeam" href="https://judas-lab.github.io/euroledger/#checkout-team" target="_blank" rel="noopener">Get Team Annual Key (&euro;79/yr)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-box" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+/*!
+ * EuroLedger Local Core Engine v1.0.0
+ * 100% Client-Side Deterministic Financial & E-Invoice Parser/Generator
+ * Zero server uploads | Zero external runtime dependencies
+ *
+ * Supported Inputs:
+ *  1. ISO 20022 Bank Statements: camt.053.001.02 / .04 / .08 / .10 (XML)
+ *  2. SWIFT MT940 Bank Statements (.sta / .mt940 / .txt)
+ *  3. EU E-Invoices (EN 16931):
+ *     - UBL 2.1 (XRechnung 3.0, Peppol BIS Billing 3.0) (.xml)
+ *     - UN/CEFACT CII (ZUGFeRD 2.x, Factur-X 1.0) (.xml)
+ *     - Hybrid PDF/A-3 (ZUGFeRD / Factur-X .pdf with embedded FlateDecode or raw XML stream)
+ *
+ * Supported Deterministic Outputs:
+ *  1. Reconciled Bank Ledger Table + Balance Audit (OPBD + CRDT - DBIT == CLBD)
+ *  2. Validated E-Invoice Header & Line-Item Tables + MOD-97 IBAN & VAT Math Audit
+ *  3. ISO 20022 SEPA Credit Transfer Batch XML (pain.001.001.09) from Checked Invoices / Sheet Rows
+ *  4. Outgoing EN 16931 XRechnung 3.0 / Peppol BIS 3.0 (UBL 2.1) E-Invoice XML from Sheet Rows
+ *  5. Accounting Exports: DATEV Booking CSV (EU semicolon), QuickBooks Web Connect (.QBO), Xero CSV, Standard UTF-8 BOM CSV
+ *  6. Offline WebCrypto ECDSA P-256 Signed License Verification (0 network permissions needed)
+ */
+(function (root) {
+  "use strict";
+
+  // Embedded Demo/Production ECDSA P-256 Public Key (SPKI base64) — replaced or extended by seller's own keypair
+  const DEFAULT_PUBLIC_KEY_B64 = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEzmPR8Kqjb+vux+DZVcEDDcd6vzd+NIfNxWgnsiWnSO86yHpJya3Tg3KNQtwcoXN85qNjYMS1blZLcGaBcX07XQ==";
+
+  // =========================================================================
+  // 1. UTILITY & VALIDATION HELPERS (MOD-97 IBAN, EPC Sanitizer, Math)
+  // =========================================================================
+  function round2(n) {
+    return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+  }
+
+  function parseAmount(raw) {
+    if (raw === null || raw === undefined) return 0;
+    let s = String(raw).trim().replace(/\s+/g, "");
+    if (!s) return 0;
+    // Handle European 1.234,56 vs Standard 1234.56
+    if (s.includes(",") && s.includes(".")) {
+      if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
+        s = s.replace(/\./g, "").replace(",", ".");
+      } else {
+        s = s.replace(/,/g, "");
+      }
+    } else if (s.includes(",")) {
+      s = s.replace(",", ".");
+    }
+    const v = parseFloat(s);
+    return Number.isFinite(v) ? v : 0;
+  }
+
+  function normalizeIban(raw) {
+    return String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+
+  function validateIbanMod97(rawIban) {
+    const iban = normalizeIban(rawIban);
+    if (iban.length < 15 || iban.length > 34) return false;
+    if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]+$/.test(iban)) return false;
+    const rearranged = iban.slice(4) + iban.slice(0, 4);
+    let numeric = "";
+    for (let i = 0; i < rearranged.length; i++) {
+      const code = rearranged.charCodeAt(i);
+      if (code >= 65 && code <= 90) {
+        numeric += String(code - 55);
+      } else {
+        numeric += rearranged[i];
+      }
+    }
+    // Big-integer mod 97 in chunks
+    let remainder = 0;
+    for (let i = 0; i < numeric.length; i += 7) {
+      const part = String(remainder) + numeric.slice(i, i + 7);
+      remainder = parseInt(part, 10) % 97;
+    }
+    return remainder === 1;
+  }
+
+  function sanitizeEpcText(str, maxLen) {
+    const map = {
+      "ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss",
+      "é": "e", "è": "e", "ê": "e", "ë": "e", "à": "a", "â": "a", "ç": "c",
+      "ô": "o", "ù": "u", "û": "u", "î": "i", "ï": "i", "ñ": "n", "ł": "l"
+    };
+    let s = String(str || "");
+    s = s.replace(/[^\u0000-\u007F]/g, (ch) => map[ch] || " ");
+    // EPC SEPA allowed character set: a-z A-Z 0-9 / - ? : ( ) . , ' + space
+    s = s.replace(/[^a-zA-Z0-9/\-?:().,'+ ]/g, " ").replace(/\s+/g, " ").trim();
+    return maxLen ? s.slice(0, maxLen) : s;
+  }
+
+  function escapeXml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function formatIsoDate(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+    if (/^\d{8}$/.test(s)) return `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
+    if (/^\d{6}$/.test(s)) {
+      const yy = parseInt(s.slice(0, 2), 10);
+      const yyyy = yy >= 70 ? 1900 + yy : 2000 + yy;
+      return `${yyyy}-${s.slice(2, 4)}-${s.slice(4, 6)}`;
+    }
+    return s;
+  }
+
+  // =========================================================================
+  // 2. NAMESPACE-AGNOSTIC MINIMAL XML QUERY ENGINE (Works in Browser & Node)
+  // =========================================================================
+  function decodeXmlEntities(s) {
+    return String(s || "")
+      .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+      .replace(/&#([0-9]+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+      .replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&");
+  }
+
+  function parseXmlFallback(clean) {
+    const stripped = clean
+      .replace(/<\?[\s\S]*?\?>/g, "")
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/<!DOCTYPE[^>]*>/gi, "")
+      .trim();
+    if (!stripped.startsWith("<")) throw new Error("Invalid XML syntax");
+
+    function makeEl(tagName, attrs) {
+      const idx = tagName.indexOf(":");
+      return {
+        nodeType: 1,
+        nodeName: tagName,
+        tagName,
+        localName: idx >= 0 ? tagName.slice(idx + 1) : tagName,
+        attributes: attrs,
+        childNodes: [],
+        _texts: [],
+        get textContent() {
+          let t = this._texts.join("");
+          for (const c of this.childNodes) {
+            if (c.nodeType === 3) t += c.nodeValue;
+            else if (c.nodeType === 1) t += c.textContent;
+          }
+          return t;
+        },
+        getAttribute(name) {
+          return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
+        }
+      };
+    }
+
+    const rootHolder = makeEl("__root__", {});
+    const stack = [rootHolder];
+    const tokenRe = /<!\[CDATA\[([\s\S]*?)\]\]>|<\/([A-Za-z_][\w.:-]*)\s*>|<([A-Za-z_][\w.:-]*)([^>]*?)(\/?)>|([^<]+)/g;
+    let m;
+    while ((m = tokenRe.exec(stripped)) !== null) {
+      if (m[1] !== undefined) {
+        stack[stack.length - 1].childNodes.push({ nodeType: 3, nodeValue: m[1] });
+      } else if (m[2] !== undefined) {
+        const closeName = m[2];
+        if (stack.length <= 1 || stack[stack.length - 1].tagName !== closeName) {
+          throw new Error("Mismatched XML closing tag: " + closeName);
+        }
+        stack.pop();
+      } else if (m[3] !== undefined) {
+        const openName = m[3];
+        const attrRaw = m[4] || "";
+        const selfClose = m[5] === "/";
+        const attrs = {};
+        const attrRe = /([A-Za-z_][\w.:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+        let am;
+        while ((am = attrRe.exec(attrRaw)) !== null) {
+          attrs[am[1]] = decodeXmlEntities(am[2] !== undefined ? am[2] : am[3]);
+        }
+        const el = makeEl(openName, attrs);
+        stack[stack.length - 1].childNodes.push(el);
+        if (!selfClose) stack.push(el);
+      } else if (m[6] !== undefined) {
+        const txt = decodeXmlEntities(m[6]);
+        if (txt) stack[stack.length - 1].childNodes.push({ nodeType: 3, nodeValue: txt });
+      }
+    }
+    if (stack.length !== 1) throw new Error("Unclosed XML element: " + stack[stack.length - 1].tagName);
+    const docEl = rootHolder.childNodes.find((n) => n.nodeType === 1);
+    if (!docEl) throw new Error("Empty XML document");
+    return { documentElement: docEl };
+  }
+
+  function parseXmlDom(xmlText) {
+    const clean = String(xmlText || "").replace(/^\uFEFF/, "").trim();
+    if (typeof DOMParser !== "undefined") {
+      const doc = new DOMParser().parseFromString(clean, "application/xml");
+      const err = doc.getElementsByTagName("parsererror");
+      if (err && err.length > 0) {
+        throw new Error("Invalid XML syntax");
+      }
+      return doc;
+    }
+    return parseXmlFallback(clean);
+  }
+
+  function localNameOf(node) {
+    if (!node) return "";
+    if (node.localName) return node.localName;
+    const nm = node.nodeName || node.tagName || "";
+    const idx = nm.indexOf(":");
+    return idx >= 0 ? nm.slice(idx + 1) : nm;
+  }
+
+  function childByPath(parent, pathArr) {
+    let cur = parent;
+    for (let i = 0; i < pathArr.length; i++) {
+      if (!cur || !cur.childNodes) return null;
+      const target = pathArr[i];
+      let found = null;
+      for (let j = 0; j < cur.childNodes.length; j++) {
+        const c = cur.childNodes[j];
+        if (c.nodeType === 1 && localNameOf(c) === target) {
+          found = c;
+          break;
+        }
+      }
+      cur = found;
+    }
+    return cur;
+  }
+
+  function childrenByName(parent, targetLocalName) {
+    const out = [];
+    if (!parent || !parent.childNodes) return out;
+    for (let j = 0; j < parent.childNodes.length; j++) {
+      const c = parent.childNodes[j];
+      if (c.nodeType === 1 && localNameOf(c) === targetLocalName) {
+        out.push(c);
+      }
+    }
+    return out;
+  }
+
+  function descendantsByName(parent, targetLocalName) {
+    const out = [];
+    function walk(node) {
+      if (!node || !node.childNodes) return;
+      for (let i = 0; i < node.childNodes.length; i++) {
+        const c = node.childNodes[i];
+        if (c.nodeType === 1) {
+          if (localNameOf(c) === targetLocalName) out.push(c);
+          walk(c);
+        }
+      }
+    }
+    walk(parent);
+    return out;
+  }
+
+  function textAt(parent, pathStr) {
+    const parts = pathStr.split("/");
+    const node = childByPath(parent, parts);
+    return node && node.textContent ? node.textContent.trim() : "";
+  }
+
+  function firstText(parent, paths) {
+    for (let i = 0; i < paths.length; i++) {
+      const v = textAt(parent, paths[i]);
+      if (v) return v;
+    }
+    return "";
+  }
+
+  function attrAt(parent, pathStr, attrName) {
+    const node = pathStr ? childByPath(parent, pathStr.split("/")) : parent;
+    if (!node || !node.getAttribute) return "";
+    return (node.getAttribute(attrName) || "").trim();
+  }
+
+  // =========================================================================
+  // 3. ISO 20022 CAMT.053 (.02 / .04 / .08 / .10) BANK STATEMENT PARSER
+  // =========================================================================
+  function parseCamt053(xmlText, fileName) {
+    const doc = parseXmlDom(xmlText);
+    const rootEl = doc.documentElement;
+    const ns = rootEl.getAttribute("xmlns") || "";
+    const stmts = descendantsByName(rootEl, "Stmt");
+    if (!stmts.length) {
+      throw new Error("No <Stmt> element found in CAMT.053 XML");
+    }
+
+    const statements = [];
+    const allTransactions = [];
+
+    for (let sIdx = 0; sIdx < stmts.length; sIdx++) {
+      const stmt = stmts[sIdx];
+      const stmtId = textAt(stmt, "Id") || `STMT-${sIdx + 1}`;
+      const acctIban = firstText(stmt, ["Acct/Id/IBAN", "Acct/Id/Othr/Id"]);
+      const acctCcy = firstText(stmt, ["Acct/Ccy"]) || "EUR";
+      const acctOwner = firstText(stmt, ["Acct/Ownr/Nm", "Acct/Svcr/FinInstnId/Nm"]);
+
+      let openingBal = null;
+      let closingBal = null;
+      const bals = childrenByName(stmt, "Bal");
+      for (const b of bals) {
+        const code = firstText(b, ["Tp/CdOrPrtry/Cd", "Tp/Cd"]);
+        const amt = parseAmount(textAt(b, "Amt"));
+        const cdtDbt = textAt(b, "CdtDbtInd");
+        const signed = cdtDbt === "DBIT" ? -Math.abs(amt) : Math.abs(amt);
+        if (code === "OPBD" || (code === "PRCD" && openingBal === null)) {
+          openingBal = signed;
+        } else if (code === "CLBD" || code === "CLAV") {
+          if (code === "CLBD" || closingBal === null) closingBal = signed;
+        }
+      }
+
+      let sumCredits = 0;
+      let sumDebits = 0;
+      const entries = childrenByName(stmt, "Ntry");
+
+      for (let eIdx = 0; eIdx < entries.length; eIdx++) {
+        const ntry = entries[eIdx];
+        const ntryAmt = parseAmount(textAt(ntry, "Amt"));
+        const ntryCcy = attrAt(ntry, "Amt", "Ccy") || acctCcy;
+        const ntryDir = textAt(ntry, "CdtDbtInd") || "CRDT";
+        const bookDate = formatIsoDate(firstText(ntry, ["BookgDt/Dt", "BookgDt/DtTm"]));
+        const valDate = formatIsoDate(firstText(ntry, ["ValDt/Dt", "ValDt/DtTm"])) || bookDate;
+        const bkTxCd = firstText(ntry, [
+          "BkTxCd/Domn/Fmly/SubFmlyCd",
+          "BkTxCd/Prtry/Cd"
+        ]);
+        const acctSvcrRef = textAt(ntry, "AcctSvcrRef");
+
+        if (ntryDir === "CRDT") sumCredits = round2(sumCredits + ntryAmt);
+        else sumDebits = round2(sumDebits + ntryAmt);
+
+        const txDtlsList = descendantsByName(ntry, "TxDtls");
+        if (txDtlsList.length === 0) {
+          const signedAmt = ntryDir === "DBIT" ? -round2(ntryAmt) : round2(ntryAmt);
+          allTransactions.push({
+            sourceFile: fileName || "camt053.xml",
+            statementId: stmtId,
+            accountIban: acctIban,
+            bookingDate: bookDate,
+            valueDate: valDate,
+            direction: ntryDir,
+            amount: round2(ntryAmt),
+            signedAmount: signedAmt,
+            currency: ntryCcy,
+            counterpartyName: "",
+            counterpartyIban: "",
+            counterpartyBic: "",
+            endToEndId: acctSvcrRef,
+            remittanceInfo: textAt(ntry, "AddtlNtryInf"),
+            bankTxCode: bkTxCd
+          });
+        } else {
+          for (const tx of txDtlsList) {
+            const txAmtRaw = firstText(tx, ["Amt", "AmtDtls/TxAmt/Amt", "AmtDtls/InstdAmt/Amt"]);
+            const txAmt = txAmtRaw ? parseAmount(txAmtRaw) : round2(ntryAmt / txDtlsList.length);
+            const txDir = textAt(tx, "CdtDbtInd") || ntryDir;
+            const signedAmt = txDir === "DBIT" ? -round2(txAmt) : round2(txAmt);
+
+            // v02 (<Dbtr><Nm>) AND v08/v10 (<Dbtr><Pty><Nm>) support
+            const dbtrName = firstText(tx, ["RltdPties/Dbtr/Pty/Nm", "RltdPties/Dbtr/Nm"]);
+            const cdtrName = firstText(tx, ["RltdPties/Cdtr/Pty/Nm", "RltdPties/Cdtr/Nm"]);
+            const dbtrIban = firstText(tx, ["RltdPties/DbtrAcct/Id/IBAN", "RltdPties/DbtrAcct/Id/Othr/Id"]);
+            const cdtrIban = firstText(tx, ["RltdPties/CdtrAcct/Id/IBAN", "RltdPties/CdtrAcct/Id/Othr/Id"]);
+            const dbtrBic = firstText(tx, ["RltdAgts/DbtrAgt/FinInstnId/BICFI", "RltdAgts/DbtrAgt/FinInstnId/BIC"]);
+            const cdtrBic = firstText(tx, ["RltdAgts/CdtrAgt/FinInstnId/BICFI", "RltdAgts/CdtrAgt/FinInstnId/BIC"]);
+
+            const isIncoming = txDir === "CRDT";
+            const cpName = isIncoming ? (dbtrName || cdtrName) : (cdtrName || dbtrName);
+            const cpIban = isIncoming ? (dbtrIban || cdtrIban) : (cdtrIban || dbtrIban);
+            const cpBic = isIncoming ? (dbtrBic || cdtrBic) : (cdtrBic || dbtrBic);
+
+            const e2e = firstText(tx, ["Refs/EndToEndId", "Refs/TxId", "Refs/InstrId", "Refs/AcctSvcrRef"]) || acctSvcrRef;
+            const ustrdNodes = descendantsByName(tx, "Ustrd");
+            const ustrd = ustrdNodes.map((n) => (n.textContent || "").trim()).filter(Boolean).join(" | ");
+            const cdtrRef = firstText(tx, ["RmtInf/Strd/CdtrRefInf/Ref"]);
+            const rmt = [ustrd, cdtrRef, textAt(ntry, "AddtlNtryInf")].filter(Boolean).join(" | ");
+
+            allTransactions.push({
+              sourceFile: fileName || "camt053.xml",
+              statementId: stmtId,
+              accountIban: acctIban,
+              bookingDate: bookDate,
+              valueDate: valDate,
+              direction: txDir,
+              amount: round2(txAmt),
+              signedAmount: signedAmt,
+              currency: ntryCcy,
+              counterpartyName: cpName,
+              counterpartyIban: normalizeIban(cpIban),
+              counterpartyBic: cpBic,
+              endToEndId: e2e === "NOTPROVIDED" ? "" : e2e,
+              remittanceInfo: rmt,
+              bankTxCode: bkTxCd
+            });
+          }
+        }
+      }
+
+      const computedClosing = openingBal !== null ? round2(openingBal + sumCredits - sumDebits) : null;
+      const diff = (openingBal !== null && closingBal !== null) ? round2(closingBal - computedClosing) : 0;
+      statements.push({
+        schemaNamespace: ns || "camt.053",
+        statementId: stmtId,
+        accountIban: acctIban,
+        accountOwner: acctOwner,
+        currency: acctCcy,
+        openingBalance: openingBal,
+        sumCredits,
+        sumDebits,
+        closingBalance: closingBal,
+        computedClosing,
+        reconciled: Math.abs(diff) < 0.01,
+        discrepancy: diff,
+        entryCount: entries.length
+      });
+    }
+
+    return {
+      kind: "BANK_STATEMENT",
+      format: "ISO 20022 CAMT.053",
+      statements,
+      transactions: allTransactions
+    };
+  }
+
+  // =========================================================================
+  // 4. SWIFT MT940 (.sta / .mt940) BANK STATEMENT PARSER
+  // =========================================================================
+  function parseMt940(rawText, fileName) {
+    const text = String(rawText || "").replace(/\r\n/g, "\n");
+    const acctMatch = text.match(/:25:([^\n]+)/);
+    const stmtMatch = text.match(/:28C?:([^\n]+)/);
+    const openMatch = text.match(/:60[FM]:([CD])(\d{6})([A-Z]{3})([\d,.\s]+)/);
+    const closeMatch = text.match(/:62[FM]:([CD])(\d{6})([A-Z]{3})([\d,.\s]+)/);
+
+    if (!openMatch && !text.includes(":61:")) {
+      throw new Error("Not a valid SWIFT MT940 file");
+    }
+
+    const accountIban = acctMatch ? normalizeIban(acctMatch[1].split("/")[0]) || acctMatch[1].trim() : "";
+    const stmtId = stmtMatch ? stmtMatch[1].trim() : "MT940-1";
+    const ccy = openMatch ? openMatch[3] : (closeMatch ? closeMatch[3] : "EUR");
+    const openingBal = openMatch
+      ? (openMatch[1] === "D" ? -1 : 1) * parseAmount(openMatch[4])
+      : null;
+    const closingBal = closeMatch
+      ? (closeMatch[1] === "D" ? -1 : 1) * parseAmount(closeMatch[4])
+      : null;
+
+    const lines = text.split("\n");
+    const txs = [];
+    let sumCredits = 0;
+    let sumDebits = 0;
+
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      if (!ln.startsWith(":61:")) continue;
+      const body61 = ln.slice(4).trim();
+      // :61:YYMMDD[MMDD](C|D|RC|RD)[CcyChar]AmountNxxxRef
+      const m = body61.match(/^(\d{6})(?:\d{4})?(R?[CD])([A-Z]?)([\d,.]+)([A-Z0-9]{4})([^\n]*)/);
+      if (!m) continue;
+      const valDate = formatIsoDate(m[1]);
+      const dcRaw = m[2];
+      const isCredit = dcRaw === "C" || dcRaw === "RD";
+      const dir = isCredit ? "CRDT" : "DBIT";
+      const amt = round2(parseAmount(m[4]));
+      const txCode = m[5];
+      const refRest = (m[6] || "").trim();
+
+      if (isCredit) sumCredits = round2(sumCredits + amt);
+      else sumDebits = round2(sumDebits + amt);
+
+      // Collect following :86: multi-line narrative if present
+      let info86 = "";
+      if (i + 1 < lines.length && lines[i + 1].startsWith(":86:")) {
+        i++;
+        const parts86 = [lines[i].slice(4)];
+        while (i + 1 < lines.length && !lines[i + 1].startsWith(":") && !lines[i + 1].startsWith("-}")) {
+          i++;
+          parts86.push(lines[i]);
+        }
+        info86 = parts86.join(" ").replace(/\s+/g, " ").trim();
+      }
+
+      // Extract structured SEPA tags inside :86: (/NAME/ or ?32?33 counterparty, ?31 IBAN)
+      let cpName = "";
+      let cpIban = "";
+      const ibanIn86 = info86.match(/\?31([A-Z]{2}[0-9A-Z\s]{13,32})/) || info86.match(/\/IBAN\/([A-Z]{2}[0-9A-Z]{13,32})/);
+      if (ibanIn86) cpIban = normalizeIban(ibanIn86[1].split("?")[0]);
+      const nameIn86 = info86.match(/\?32([^?]+)/) || info86.match(/\/NAME\/([^/]+)/);
+      if (nameIn86) cpName = nameIn86[1].trim();
+
+      txs.push({
+        sourceFile: fileName || "statement.mt940",
+        statementId: stmtId,
+        accountIban,
+        bookingDate: valDate,
+        valueDate: valDate,
+        direction: dir,
+        amount: amt,
+        signedAmount: isCredit ? amt : -amt,
+        currency: ccy,
+        counterpartyName: cpName,
+        counterpartyIban: cpIban,
+        counterpartyBic: "",
+        endToEndId: refRest.split("//")[0].trim(),
+        remittanceInfo: info86,
+        bankTxCode: txCode
+      });
+    }
+
+    const computedClosing = openingBal !== null ? round2(openingBal + sumCredits - sumDebits) : null;
+    const diff = (openingBal !== null && closingBal !== null) ? round2(closingBal - computedClosing) : 0;
+
+    return {
+      kind: "BANK_STATEMENT",
+      format: "SWIFT MT940",
+      statements: [{
+        schemaNamespace: "SWIFT MT940",
+        statementId: stmtId,
+        accountIban,
+        accountOwner: "",
+        currency: ccy,
+        openingBalance: openingBal,
+        sumCredits,
+        sumDebits,
+        closingBalance: closingBal,
+        computedClosing,
+        reconciled: Math.abs(diff) < 0.01,
+        discrepancy: diff,
+        entryCount: txs.length
+      }],
+      transactions: txs
+    };
+  }
+
+  // =========================================================================
+  // 5. EN 16931 EU E-INVOICE PARSER (UBL 2.1 + UN/CEFACT CII + ZUGFeRD PDF/A-3)
+  // =========================================================================
+  function parseEInvoiceXml(xmlText, fileName) {
+    const doc = parseXmlDom(xmlText);
+    const rootEl = doc.documentElement;
+    const rootLocal = localNameOf(rootEl);
+
+    if (rootLocal === "Invoice" || rootLocal === "CreditNote") {
+      return parseUblInvoice(rootEl, rootLocal === "CreditNote", fileName);
+    }
+    if (rootLocal === "CrossIndustryInvoice") {
+      return parseCiiInvoice(rootEl, fileName);
+    }
+    throw new Error(`Unsupported XML root <${rootLocal}> (expected UBL Invoice/CreditNote or CII CrossIndustryInvoice)`);
+  }
+
+  function parseUblInvoice(rootEl, isCreditNote, fileName) {
+    const sign = isCreditNote ? -1 : 1;
+    const invId = textAt(rootEl, "ID");
+    const issueDate = formatIsoDate(textAt(rootEl, "IssueDate"));
+    const dueDate = formatIsoDate(firstText(rootEl, ["DueDate", "PaymentMeans/PaymentDueDate"])) || issueDate;
+    const ccy = textAt(rootEl, "DocumentCurrencyCode") || "EUR";
+    const buyerRef = textAt(rootEl, "BuyerReference"); // German Leitweg-ID
+
+    const sellerName = firstText(rootEl, [
+      "AccountingSupplierParty/Party/PartyLegalEntity/RegistrationName",
+      "AccountingSupplierParty/Party/PartyName/Name"
+    ]);
+    const sellerVat = firstText(rootEl, [
+      "AccountingSupplierParty/Party/PartyTaxScheme/CompanyID",
+      "AccountingSupplierParty/Party/PartyLegalEntity/CompanyID"
+    ]);
+    const sellerCountry = firstText(rootEl, [
+      "AccountingSupplierParty/Party/PostalAddress/Country/IdentificationCode"
+    ]);
+
+    const buyerName = firstText(rootEl, [
+      "AccountingCustomerParty/Party/PartyLegalEntity/RegistrationName",
+      "AccountingCustomerParty/Party/PartyName/Name"
+    ]);
+    const buyerVat = firstText(rootEl, [
+      "AccountingCustomerParty/Party/PartyTaxScheme/CompanyID"
+    ]);
+
+    const payeeIban = normalizeIban(firstText(rootEl, [
+      "PaymentMeans/PayeeFinancialAccount/ID"
+    ]));
+    const payeeBic = firstText(rootEl, [
+      "PaymentMeans/PayeeFinancialAccount/FinancialInstitutionBranch/ID"
+    ]);
+
+    const netTotal = round2(sign * parseAmount(firstText(rootEl, [
+      "LegalMonetaryTotal/TaxExclusiveAmount",
+      "LegalMonetaryTotal/LineExtensionAmount"
+    ])));
+    const taxTotal = round2(sign * parseAmount(firstText(rootEl, [
+      "TaxTotal/TaxAmount"
+    ])));
+    const grossTotal = round2(sign * parseAmount(firstText(rootEl, [
+      "LegalMonetaryTotal/TaxInclusiveAmount",
+      "LegalMonetaryTotal/PayableAmount"
+    ])));
+    const payableAmount = round2(sign * parseAmount(firstText(rootEl, [
+      "LegalMonetaryTotal/PayableAmount",
+      "LegalMonetaryTotal/TaxInclusiveAmount"
+    ])));
+
+    const lineNodes = childrenByName(rootEl, isCreditNote ? "CreditNoteLine" : "InvoiceLine");
+    const lines = lineNodes.map((ln, idx) => {
+      const qty = parseAmount(firstText(ln, ["InvoicedQuantity", "CreditedQuantity"]) || "1");
+      const lineNet = round2(sign * parseAmount(textAt(ln, "LineExtensionAmount")));
+      const unitPrice = parseAmount(textAt(ln, "Price/PriceAmount"));
+      const taxPct = parseAmount(firstText(ln, [
+        "Item/ClassifiedTaxCategory/Percent",
+        "TaxTotal/TaxSubtotal/TaxCategory/Percent"
+      ]));
+      return {
+        invoiceId: invId,
+        lineNumber: textAt(ln, "ID") || String(idx + 1),
+        description: firstText(ln, ["Item/Name", "Item/Description"]),
+        quantity: qty,
+        unitPrice,
+        taxPercent: taxPct,
+        lineNetAmount: lineNet,
+        currency: ccy
+      };
+    });
+
+    return finalizeInvoiceRecord({
+      sourceFile: fileName || "invoice.xml",
+      standard: "EN 16931 UBL 2.1 (XRechnung / Peppol)",
+      docType: isCreditNote ? "CREDIT_NOTE" : "INVOICE",
+      invoiceId: invId,
+      issueDate,
+      dueDate,
+      currency: ccy,
+      sellerName,
+      sellerVat,
+      sellerCountry,
+      buyerName,
+      buyerVat,
+      buyerReference: buyerRef,
+      payeeIban,
+      payeeBic,
+      netTotal,
+      taxTotal,
+      grossTotal,
+      payableAmount,
+      lines
+    });
+  }
+
+  function parseCiiInvoice(rootEl, fileName) {
+    const typeCode = textAt(rootEl, "ExchangedDocument/TypeCode") || "380";
+    const isCreditNote = typeCode === "381";
+    const sign = isCreditNote ? -1 : 1;
+    const invId = textAt(rootEl, "ExchangedDocument/ID");
+    const issueDate = formatIsoDate(firstText(rootEl, [
+      "ExchangedDocument/IssueDateTime/DateTimeString"
+    ]));
+
+    const tradeTx = childByPath(rootEl, ["SupplyChainTradeTransaction"]);
+    const agree = childByPath(tradeTx, ["ApplicableHeaderTradeAgreement"]);
+    const settle = childByPath(tradeTx, ["ApplicableHeaderTradeSettlement"]);
+
+    const buyerRef = textAt(agree, "BuyerReference");
+    const sellerName = textAt(agree, "SellerTradeParty/Name");
+    const sellerCountry = textAt(agree, "SellerTradeParty/PostalTradeAddress/CountryID");
+    const sellerTaxNodes = descendantsByName(childByPath(agree, ["SellerTradeParty"]), "SpecifiedTaxRegistration");
+    const sellerVat = sellerTaxNodes.length ? textAt(sellerTaxNodes[0], "ID") : "";
+
+    const buyerName = textAt(agree, "BuyerTradeParty/Name");
+    const buyerTaxNodes = descendantsByName(childByPath(agree, ["BuyerTradeParty"]), "SpecifiedTaxRegistration");
+    const buyerVat = buyerTaxNodes.length ? textAt(buyerTaxNodes[0], "ID") : "";
+
+    const ccy = textAt(settle, "InvoiceCurrencyCode") || "EUR";
+    const payeeIban = normalizeIban(firstText(settle, [
+      "SpecifiedTradeSettlementPaymentMeans/PayeePartyCreditorFinancialAccount/IBANID"
+    ]));
+    const payeeBic = firstText(settle, [
+      "SpecifiedTradeSettlementPaymentMeans/PayeeSpecifiedCreditorFinancialInstitution/BICID"
+    ]);
+    const dueDate = formatIsoDate(firstText(settle, [
+      "SpecifiedTradePaymentTerms/DueDateDateTime/DateTimeString"
+    ])) || issueDate;
+
+    const mon = childByPath(settle, ["SpecifiedTradeSettlementHeaderMonetarySummation"]);
+    const netTotal = round2(sign * parseAmount(firstText(mon, ["TaxBasisTotalAmount", "LineTotalAmount"])));
+    const taxTotal = round2(sign * parseAmount(textAt(mon, "TaxTotalAmount")));
+    const grossTotal = round2(sign * parseAmount(textAt(mon, "GrandTotalAmount")));
+    const payableAmount = round2(sign * parseAmount(firstText(mon, ["DuePayableAmount", "GrandTotalAmount"])));
+
+    const lineNodes = childrenByName(tradeTx, "IncludedSupplyChainTradeLineItem");
+    const lines = lineNodes.map((ln, idx) => {
+      const lineId = textAt(ln, "AssociatedDocumentLineDocument/LineID") || String(idx + 1);
+      const desc = firstText(ln, ["SpecifiedTradeProduct/Name", "SpecifiedTradeProduct/Description"]);
+      const qty = parseAmount(textAt(ln, "SpecifiedLineTradeDelivery/BilledQuantity") || "1");
+      const unitPrice = parseAmount(firstText(ln, [
+        "SpecifiedLineTradeAgreement/NetPriceProductTradePrice/ChargeAmount",
+        "SpecifiedLineTradeAgreement/GrossPriceProductTradePrice/ChargeAmount"
+      ]));
+      const taxPct = parseAmount(firstText(ln, [
+        "SpecifiedLineTradeSettlement/ApplicableTradeTax/RateApplicablePercent"
+      ]));
+      const lineNet = round2(sign * parseAmount(firstText(ln, [
+        "SpecifiedLineTradeSettlement/SpecifiedTradeSettlementLineMonetarySummation/LineTotalAmount"
+      ])));
+      return {
+        invoiceId: invId,
+        lineNumber: lineId,
+        description: desc,
+        quantity: qty,
+        unitPrice,
+        taxPercent: taxPct,
+        lineNetAmount: lineNet,
+        currency: ccy
+      };
+    });
+
+    return finalizeInvoiceRecord({
+      sourceFile: fileName || "factur-x.xml",
+      standard: "EN 16931 UN/CEFACT CII (ZUGFeRD / Factur-X)",
+      docType: isCreditNote ? "CREDIT_NOTE" : "INVOICE",
+      invoiceId: invId,
+      issueDate,
+      dueDate,
+      currency: ccy,
+      sellerName,
+      sellerVat,
+      sellerCountry,
+      buyerName,
+      buyerVat,
+      buyerReference: buyerRef,
+      payeeIban,
+      payeeBic,
+      netTotal,
+      taxTotal,
+      grossTotal,
+      payableAmount,
+      lines
+    });
+  }
+
+  function finalizeInvoiceRecord(inv) {
+    const issues = [];
+    if (!inv.invoiceId) issues.push("Missing Invoice ID (BT-1)");
+    if (!inv.issueDate) issues.push("Missing Issue Date (BT-2)");
+    if (!inv.sellerName) issues.push("Missing Seller Name (BT-27)");
+    const mathDiff = round2(inv.grossTotal - (inv.netTotal + inv.taxTotal));
+    if (Math.abs(mathDiff) > 0.02) {
+      issues.push(`EN 16931 totals mismatch: Net(${inv.netTotal}) + Tax(${inv.taxTotal}) != Gross(${inv.grossTotal})`);
+    }
+    const ibanValid = inv.payeeIban ? validateIbanMod97(inv.payeeIban) : false;
+    if (inv.payeeIban && !ibanValid) {
+      issues.push(`Invalid Payee IBAN MOD-97 checksum (${inv.payeeIban})`);
+    }
+    inv.ibanValid = ibanValid;
+    inv.mathValid = Math.abs(mathDiff) <= 0.02;
+    inv.validationIssues = issues;
+    inv.status = issues.length === 0 ? "VALID" : "WARNING";
+    return inv;
+  }
+
+  // =========================================================================
+  // 6. PURE-JS ZUGFeRD / FACTUR-X PDF/A-3 EMBEDDED XML STREAM EXTRACTOR
+  // =========================================================================
+  async function inflateBytes(compressedUint8) {
+    if (typeof DecompressionStream !== "undefined") {
+      // Try zlib ("deflate") first, then raw ("deflate-raw")
+      for (const fmt of ["deflate", "deflate-raw"]) {
+        try {
+          const ds = new DecompressionStream(fmt);
+          const writer = ds.writable.getWriter();
+          writer.write(compressedUint8);
+          writer.close();
+          const outBuf = await new Response(ds.readable).arrayBuffer();
+          return new Uint8Array(outBuf);
+        } catch (_e) {
+          // try next format
+        }
+      }
+    }
+    throw new Error("Could not decompress FlateDecode PDF stream");
+  }
+
+  async function extractXmlFromHybridPdf(pdfUint8, fileName) {
+    const latin1 = new TextDecoder("latin1").decode(pdfUint8);
+    // Case 1: Uncompressed embedded XML directly inside PDF stream
+    for (const marker of ["<rsm:CrossIndustryInvoice", "<CrossIndustryInvoice", "<ubl:Invoice", "<Invoice"]) {
+      const startIdx = latin1.indexOf(marker);
+      if (startIdx >= 0) {
+        const endTag = marker.includes("CrossIndustryInvoice") ? "CrossIndustryInvoice>" : "Invoice>";
+        const endIdx = latin1.indexOf(endTag, startIdx);
+        if (endIdx > startIdx) {
+          let xmlStart = latin1.lastIndexOf("<?xml", startIdx);
+          if (xmlStart < 0 || startIdx - xmlStart > 300) xmlStart = startIdx;
+          const sliceBytes = pdfUint8.slice(xmlStart, endIdx + endTag.length);
+          return new TextDecoder("utf-8").decode(sliceBytes);
+        }
+      }
+    }
+
+    // Case 2: FlateDecode compressed /EmbeddedFile streams inside PDF/A-3
+    const streamRegex = /<<([\s\S]*?)>>\s*stream\r?\n/g;
+    let match;
+    while ((match = streamRegex.exec(latin1)) !== null) {
+      const dict = match[1];
+      const isEmbeddedOrXml =
+        dict.includes("/EmbeddedFile") ||
+        dict.includes("text#2Fxml") ||
+        dict.includes("text/xml") ||
+        dict.includes("/FlateDecode");
+      if (!isEmbeddedOrXml) continue;
+
+      const dataStart = match.index + match[0].length;
+      const endStreamIdx = latin1.indexOf("endstream", dataStart);
+      if (endStreamIdx < 0) continue;
+
+      let dataEnd = endStreamIdx;
+      if (pdfUint8[dataEnd - 1] === 10) dataEnd--;
+      if (pdfUint8[dataEnd - 1] === 13) dataEnd--;
+      const rawChunk = pdfUint8.slice(dataStart, dataEnd);
+
+      try {
+        const decompressed = dict.includes("/FlateDecode")
+          ? await inflateBytes(rawChunk)
+          : rawChunk;
+        const decoded = new TextDecoder("utf-8").decode(decompressed);
+        if (
+          decoded.includes("CrossIndustryInvoice") ||
+          decoded.includes("urn:oasis:names:specification:ubl:schema:xsd:Invoice-2")
+        ) {
+          return decoded.trim();
+        }
+      } catch (_err) {
+        // Non-XML image/font stream; continue scanning
+      }
+    }
+
+    throw new Error(`No embedded ZUGFeRD / Factur-X / XRechnung XML payload found in ${fileName || "PDF"}`);
+  }
+
+  // =========================================================================
+  // 7. UNIVERSAL AUTO-DETECT INGESTOR (CAMT.053, MT940, UBL, CII, ZUGFeRD PDF)
+  // =========================================================================
+  async function ingestFile(fileName, uint8OrString) {
+    const bytes = typeof uint8OrString === "string"
+      ? new TextEncoder().encode(uint8OrString)
+      : new Uint8Array(uint8OrString);
+
+    const headAscii = new TextDecoder("latin1").decode(bytes.slice(0, 64));
+    if (headAscii.startsWith("%PDF-")) {
+      const embeddedXml = await extractXmlFromHybridPdf(bytes, fileName);
+      const inv = parseEInvoiceXml(embeddedXml, fileName);
+      inv.standard = "Hybrid PDF/A-3 (" + inv.standard + ")";
+      return { kind: "EINVOICE", invoice: inv };
+    }
+
+    const text = new TextDecoder("utf-8").decode(bytes).trim();
+    if (text.includes(":20:") && (text.includes(":60F:") || text.includes(":61:"))) {
+      return parseMt940(text, fileName);
+    }
+
+    if (text.startsWith("<")) {
+      if (text.includes("BkToCstmrStmt") || text.includes("camt.053")) {
+        return parseCamt053(text, fileName);
+      }
+      const inv = parseEInvoiceXml(text, fileName);
+      return { kind: "EINVOICE", invoice: inv };
+    }
+
+    throw new Error(`Unrecognized file format in ${fileName}`);
+  }
+
+
+  // =========================================================================
+  // 7B. DETERMINISTIC BANK <-> E-INVOICE AUTO-RECONCILIATION ENGINE
+  // =========================================================================
+  function reconcileInvoicesWithTransactions(invoices, transactions) {
+    const txs = Array.isArray(transactions) ? transactions : [];
+    const usedTxIndices = new Set();
+
+    return (Array.isArray(invoices) ? invoices : []).map((inv) => {
+      const invIdNorm = String(inv.invoiceId || "").trim().toUpperCase();
+      const targetAmt = round2(Math.abs(inv.payableAmount || inv.grossTotal || 0));
+      const invIban = normalizeIban(inv.payeeIban || "");
+
+      let bestIdx = -1;
+      let bestScore = 0;
+      let amountDiff = null;
+
+      for (let i = 0; i < txs.length; i++) {
+        if (usedTxIndices.has(i)) continue;
+        const tx = txs[i];
+        if ((tx.currency || "EUR") !== (inv.currency || "EUR")) continue;
+
+        const e2e = String(tx.endToEndId || "").toUpperCase();
+        const rmt = String(tx.remittanceInfo || "").toUpperCase();
+        const txIban = normalizeIban(tx.counterpartyIban || "");
+        const txAmt = round2(Math.abs(tx.amount || 0));
+
+        const idMatched = invIdNorm.length >= 3 && (e2e === invIdNorm || e2e.includes(invIdNorm) || rmt.includes(invIdNorm));
+        const ibanMatched = invIban.length >= 15 && txIban === invIban;
+        const exactAmt = Math.abs(txAmt - targetAmt) <= 0.01;
+
+        let score = 0;
+        if (idMatched && exactAmt) score = 100 + (ibanMatched ? 20 : 0);
+        else if (ibanMatched && exactAmt) score = 75;
+        else if (idMatched) score = 50;
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestIdx = i;
+          amountDiff = round2(txAmt - targetAmt);
+        }
+      }
+
+      const copy = Object.assign({}, inv);
+      if (bestIdx >= 0 && bestScore >= 75) {
+        usedTxIndices.add(bestIdx);
+        const matched = txs[bestIdx];
+        copy.reconciliationStatus = "PAID";
+        copy.matchedTxDate = matched.bookingDate;
+        copy.matchedTxRef = matched.endToEndId || matched.statementId;
+        copy.matchedTxAmount = matched.amount;
+      } else if (bestIdx >= 0 && bestScore >= 50) {
+        const matched = txs[bestIdx];
+        copy.reconciliationStatus = "AMOUNT_MISMATCH";
+        copy.matchedTxDate = matched.bookingDate;
+        copy.matchedTxRef = `${matched.endToEndId || matched.statementId} (Diff: ${amountDiff > 0 ? "+" : ""}${amountDiff})`;
+        copy.matchedTxAmount = matched.amount;
+      } else {
+        copy.reconciliationStatus = "UNPAID";
+        copy.matchedTxDate = "";
+        copy.matchedTxRef = "";
+        copy.matchedTxAmount = null;
+      }
+      return copy;
+    });
+  }
+
+  // =========================================================================
+  // 8. ISO 20022 SEPA CREDIT TRANSFER GENERATOR (pain.001.001.09)
+  // =========================================================================
+  function generateSepaPain001(config, paymentRows) {
+    const debtorName = sanitizeEpcText(config.debtorName || "Company GmbH", 70);
+    const debtorIban = normalizeIban(config.debtorIban);
+    const debtorBic = normalizeIban(config.debtorBic || "");
+    if (!validateIbanMod97(debtorIban)) {
+      throw new Error(`Debtor IBAN fails MOD-97 checksum: ${debtorIban}`);
+    }
+
+    const validPayments = [];
+    for (let i = 0; i < paymentRows.length; i++) {
+      const p = paymentRows[i];
+      const amt = round2(parseAmount(p.amount ?? p.payableAmount));
+      if (amt <= 0) continue; // skip zero or credit notes
+      const iban = normalizeIban(p.creditorIban ?? p.payeeIban);
+      if (!validateIbanMod97(iban)) {
+        throw new Error(`Row ${i + 1} (${p.creditorName || p.sellerName || "Payee"}): Invalid IBAN ${iban}`);
+      }
+      validPayments.push({
+        endToEndId: sanitizeEpcText(p.endToEndId || p.invoiceId || `PMT-${i + 1}`, 35) || `PMT-${i + 1}`,
+        amount: amt,
+        currency: (p.currency || "EUR").toUpperCase(),
+        creditorName: sanitizeEpcText(p.creditorName || p.sellerName || "Supplier", 70),
+        creditorIban: iban,
+        creditorBic: normalizeIban(p.creditorBic || p.payeeBic || ""),
+        remittance: sanitizeEpcText(p.remittance || `Invoice ${p.invoiceId || i + 1}`, 140)
+      });
+    }
+
+    if (validPayments.length === 0) {
+      throw new Error("No payable positive-amount invoices with valid IBANs selected");
+    }
+
+    const ctrlSum = round2(validPayments.reduce((acc, x) => acc + x.amount, 0)).toFixed(2);
+    const nowIso = new Date().toISOString().slice(0, 19);
+    const execDate = formatIsoDate(config.executionDate) || nowIso.slice(0, 10);
+    const msgId = sanitizeEpcText(config.messageId || `MSG-${Date.now()}`, 35);
+    const pmtInfId = sanitizeEpcText(config.paymentInfoId || `BATCH-${Date.now()}`, 35);
+
+    const txXml = validPayments.map((tx) => {
+      const agtBlock = tx.creditorBic
+        ? `\n        <CdtrAgt><FinInstnId><BICFI>${escapeXml(tx.creditorBic)}</BICFI></FinInstnId></CdtrAgt>`
+        : "";
+      return `      <CdtTrfTxInf>
+        <PmtId>
+          <EndToEndId>${escapeXml(tx.endToEndId)}</EndToEndId>
+        </PmtId>
+        <Amt>
+          <InstdAmt Ccy="${escapeXml(tx.currency)}">${tx.amount.toFixed(2)}</InstdAmt>
+        </Amt>${agtBlock}
+        <Cdtr>
+          <Nm>${escapeXml(tx.creditorName)}</Nm>
+        </Cdtr>
+        <CdtrAcct>
+          <Id><IBAN>${escapeXml(tx.creditorIban)}</IBAN></Id>
+        </CdtrAcct>
+        <RmtInf>
+          <Ustrd>${escapeXml(tx.remittance)}</Ustrd>
+        </RmtInf>
+      </CdtTrfTxInf>`;
+    }).join("\n");
+
+    const dbtrAgtXml = debtorBic
+      ? `<FinInstnId><BICFI>${escapeXml(debtorBic)}</BICFI></FinInstnId>`
+      : `<FinInstnId><Othr><Id>NOTPROVIDED</Id></Othr></FinInstnId>`;
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">
+  <CstmrCdtTrfInitn>
+    <GrpHdr>
+      <MsgId>${escapeXml(msgId)}</MsgId>
+      <CreDtTm>${nowIso}</CreDtTm>
+      <NbOfTxs>${validPayments.length}</NbOfTxs>
+      <CtrlSum>${ctrlSum}</CtrlSum>
+      <InitgPty>
+        <Nm>${escapeXml(debtorName)}</Nm>
+      </InitgPty>
+    </GrpHdr>
+    <PmtInf>
+      <PmtInfId>${escapeXml(pmtInfId)}</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <BtchBookg>true</BtchBookg>
+      <NbOfTxs>${validPayments.length}</NbOfTxs>
+      <CtrlSum>${ctrlSum}</CtrlSum>
+      <PmtTpInf>
+        <SvcLvl><Cd>SEPA</Cd></SvcLvl>
+      </PmtTpInf>
+      <ReqdExctnDt>
+        <Dt>${escapeXml(execDate)}</Dt>
+      </ReqdExctnDt>
+      <Dbtr>
+        <Nm>${escapeXml(debtorName)}</Nm>
+      </Dbtr>
+      <DbtrAcct>
+        <Id><IBAN>${escapeXml(debtorIban)}</IBAN></Id>
+      </DbtrAcct>
+      <DbtrAgt>
+        ${dbtrAgtXml}
+      </DbtrAgt>
+      <ChrgBr>SLEV</ChrgBr>
+${txXml}
+    </PmtInf>
+  </CstmrCdtTrfInitn>
+</Document>`;
+
+    return {
+      xml,
+      transactionCount: validPayments.length,
+      controlSum: Number(ctrlSum),
+      messageId: msgId
+    };
+  }
+
+  // =========================================================================
+  // 9. OUTGOING EN 16931 XRECHNUNG 3.0 / PEPPOL BIS 3.0 (UBL 2.1) GENERATOR
+  // =========================================================================
+  function generateXRechnungUbl(invData) {
+    const invId = String(invData.invoiceId || "").trim();
+    const issueDate = formatIsoDate(invData.issueDate) || new Date().toISOString().slice(0, 10);
+    const dueDate = formatIsoDate(invData.dueDate) || issueDate;
+    const ccy = (invData.currency || "EUR").toUpperCase();
+    const buyerRef = String(invData.buyerReference || "N/A").trim();
+    const iban = normalizeIban(invData.payeeIban);
+    if (!invId) throw new Error("Invoice ID is required");
+    if (!validateIbanMod97(iban)) throw new Error(`Seller Payee IBAN fails MOD-97: ${iban}`);
+
+    const lines = (invData.lines && invData.lines.length)
+      ? invData.lines
+      : [{ description: invData.description || "Consulting Services", quantity: 1, unitPrice: parseAmount(invData.netAmount || 0), taxPercent: parseAmount(invData.taxPercent ?? 19) }];
+
+    let sumNet = 0;
+    const taxBuckets = {};
+    const lineXmlBlocks = lines.map((ln, idx) => {
+      const qty = parseAmount(ln.quantity ?? 1);
+      const price = parseAmount(ln.unitPrice ?? 0);
+      const pct = parseAmount(ln.taxPercent ?? 19);
+      const net = round2(qty * price);
+      sumNet = round2(sumNet + net);
+      const key = pct.toFixed(2);
+      taxBuckets[key] = round2((taxBuckets[key] || 0) + net);
+      const taxCatId = pct === 0 ? "Z" : "S";
+
+      return `  <cac:InvoiceLine>
+    <cbc:ID>${idx + 1}</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">${qty.toFixed(2)}</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="${escapeXml(ccy)}">${net.toFixed(2)}</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>${escapeXml(ln.description || `Item ${idx + 1}`)}</cbc:Name>
+      <cac:ClassifiedTaxCategory>
+        <cbc:ID>${taxCatId}</cbc:ID>
+        <cbc:Percent>${pct.toFixed(2)}</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="${escapeXml(ccy)}">${price.toFixed(2)}</cbc:PriceAmount>
+    </cac:Price>
+  </cac:InvoiceLine>`;
+    });
+
+    let sumTax = 0;
+    const subtotalXml = Object.entries(taxBuckets).map(([pctStr, taxable]) => {
+      const pct = parseFloat(pctStr);
+      const taxAmt = round2(taxable * (pct / 100));
+      sumTax = round2(sumTax + taxAmt);
+      const taxCatId = pct === 0 ? "Z" : "S";
+      return `    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="${escapeXml(ccy)}">${taxable.toFixed(2)}</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="${escapeXml(ccy)}">${taxAmt.toFixed(2)}</cbc:TaxAmount>
+      <cac:TaxCategory>
+        <cbc:ID>${taxCatId}</cbc:ID>
+        <cbc:Percent>${pct.toFixed(2)}</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:TaxCategory>
+    </cac:TaxSubtotal>`;
+    }).join("\n");
+
+    const sumGross = round2(sumNet + sumTax);
+    const sellerCountry = (invData.sellerCountry || "DE").toUpperCase().slice(0, 2);
+    const buyerCountry = (invData.buyerCountry || "DE").toUpperCase().slice(0, 2);
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+  <cbc:ID>${escapeXml(invId)}</cbc:ID>
+  <cbc:IssueDate>${escapeXml(issueDate)}</cbc:IssueDate>
+  <cbc:DueDate>${escapeXml(dueDate)}</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode>${escapeXml(ccy)}</cbc:DocumentCurrencyCode>
+  <cbc:BuyerReference>${escapeXml(buyerRef)}</cbc:BuyerReference>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cac:PostalAddress>
+        <cbc:StreetName>${escapeXml(invData.sellerStreet || "Hauptstr. 1")}</cbc:StreetName>
+        <cbc:CityName>${escapeXml(invData.sellerCity || "Berlin")}</cbc:CityName>
+        <cbc:PostalZone>${escapeXml(invData.sellerZip || "10115")}</cbc:PostalZone>
+        <cac:Country><cbc:IdentificationCode>${escapeXml(sellerCountry)}</cbc:IdentificationCode></cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>${escapeXml(invData.sellerVat || "DE123456789")}</cbc:CompanyID>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>${escapeXml(invData.sellerName || "Supplier GmbH")}</cbc:RegistrationName>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cac:PostalAddress>
+        <cbc:StreetName>${escapeXml(invData.buyerStreet || "Kundenweg 10")}</cbc:StreetName>
+        <cbc:CityName>${escapeXml(invData.buyerCity || "Munich")}</cbc:CityName>
+        <cbc:PostalZone>${escapeXml(invData.buyerZip || "80331")}</cbc:PostalZone>
+        <cac:Country><cbc:IdentificationCode>${escapeXml(buyerCountry)}</cbc:IdentificationCode></cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>${escapeXml(invData.buyerVat || "DE987654321")}</cbc:CompanyID>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>${escapeXml(invData.buyerName || "Customer AG")}</cbc:RegistrationName>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:PaymentMeans>
+    <cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>
+    <cac:PayeeFinancialAccount>
+      <cbc:ID>${escapeXml(iban)}</cbc:ID>
+    </cac:PayeeFinancialAccount>
+  </cac:PaymentMeans>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="${escapeXml(ccy)}">${sumTax.toFixed(2)}</cbc:TaxAmount>
+${subtotalXml}
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="${escapeXml(ccy)}">${sumNet.toFixed(2)}</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="${escapeXml(ccy)}">${sumNet.toFixed(2)}</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="${escapeXml(ccy)}">${sumGross.toFixed(2)}</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="${escapeXml(ccy)}">${sumGross.toFixed(2)}</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+${lineXmlBlocks.join("\n")}
+</Invoice>`;
+  }
+
+  // =========================================================================
+  // 10. ACCOUNTING EXPORTERS (DATEV CSV, QUICKBOOKS .QBO, UTF-8 BOM CSV)
+  // =========================================================================
+  function toCsvCell(val, sep) {
+    const s = String(val ?? "");
+    if (s.includes('"') || s.includes("\n") || s.includes("\r") || s.includes(sep)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function exportTransactionsCsv(txs, preset) {
+    const isEu = preset === "DATEV" || preset === "EU_CSV";
+    const sep = isEu ? ";" : ",";
+    const fmtNum = (n) => {
+      const fixed = Number(n || 0).toFixed(2);
+      return isEu ? fixed.replace(".", ",") : fixed;
+    };
+
+    if (preset === "DATEV") {
+      const header = ["Umsatz", "Soll/Haben-Kennzeichen", "WKZ Umsatz", "Konto", "Gegenkonto", "Belegdatum", "Belegfeld 1", "Buchungstext"];
+      const rows = [header.join(sep)];
+      for (const tx of txs) {
+        const sh = tx.direction === "CRDT" ? "S" : "H";
+        const ddmm = tx.bookingDate ? (tx.bookingDate.slice(8, 10) + tx.bookingDate.slice(5, 7)) : "";
+        const text = [tx.counterpartyName, tx.remittanceInfo].filter(Boolean).join(" - ").slice(0, 60);
+        rows.push([
+          fmtNum(Math.abs(tx.amount)),
+          sh,
+          tx.currency || "EUR",
+          "1200",
+          tx.direction === "CRDT" ? "8400" : "3400",
+          ddmm,
+          (tx.endToEndId || "").slice(0, 36),
+          text
+        ].map((c) => toCsvCell(c, sep)).join(sep));
+      }
+      return "\uFEFF" + rows.join("\r\n");
+    }
+
+    if (preset === "XERO") {
+      const header = ["*Date", "*Amount", "Payee", "Description", "Reference"];
+      const rows = [header.join(",")];
+      for (const tx of txs) {
+        rows.push([
+          tx.bookingDate,
+          Number(tx.signedAmount).toFixed(2),
+          tx.counterpartyName,
+          tx.remittanceInfo,
+          tx.endToEndId
+        ].map((c) => toCsvCell(c, ",")).join(","));
+      }
+      return "\uFEFF" + rows.join("\r\n");
+    }
+
+    const header = [
+      "BookingDate", "ValueDate", "Direction", "SignedAmount", "Currency",
+      "CounterpartyName", "CounterpartyIBAN", "EndToEndId", "RemittanceInfo", "AccountIBAN"
+    ];
+    const rows = [header.join(sep)];
+    for (const tx of txs) {
+      rows.push([
+        tx.bookingDate,
+        tx.valueDate,
+        tx.direction,
+        fmtNum(tx.signedAmount),
+        tx.currency,
+        tx.counterpartyName,
+        tx.counterpartyIban,
+        tx.endToEndId,
+        tx.remittanceInfo,
+        tx.accountIban
+      ].map((c) => toCsvCell(c, sep)).join(sep));
+    }
+    return "\uFEFF" + rows.join("\r\n");
+  }
+
+  function exportQuickBooksQbo(txs, acctInfo) {
+    const ccy = (acctInfo && acctInfo.currency) || (txs[0] && txs[0].currency) || "EUR";
+    const acctId = normalizeIban((acctInfo && acctInfo.accountIban) || (txs[0] && txs[0].accountIban) || "000123456789").slice(-18);
+    const nowDt = new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 14);
+    const dates = txs.map((t) => (t.bookingDate || "").replace(/-/g, "")).filter((d) => d.length === 8).sort();
+    const dtStart = dates[0] || nowDt.slice(0, 8);
+    const dtEnd = dates[dates.length - 1] || nowDt.slice(0, 8);
+
+    const stmtTrns = txs.map((tx, idx) => {
+      const trnType = tx.signedAmount >= 0 ? "CREDIT" : "DEBIT";
+      const dtPosted = (tx.bookingDate || "").replace(/-/g, "") || dtStart;
+      const fitId = sanitizeEpcText(tx.endToEndId || `${dtPosted}-${idx + 1}`, 32).replace(/\s+/g, "");
+      const name = sanitizeEpcText(tx.counterpartyName || "Counterparty", 32);
+      const memo = sanitizeEpcText(tx.remittanceInfo || tx.bankTxCode || "", 80);
+      return `<STMTTRN>
+<TRNTYPE>${trnType}
+<DTPOSTED>${dtPosted}120000
+<TRNAMT>${Number(tx.signedAmount).toFixed(2)}
+<FITID>${fitId}
+<NAME>${name}
+<MEMO>${memo}
+</STMTTRN>`;
+    }).join("\n");
+
+    const endBal = (acctInfo && typeof acctInfo.closingBalance === "number")
+      ? acctInfo.closingBalance.toFixed(2)
+      : round2(txs.reduce((a, b) => a + b.signedAmount, 0)).toFixed(2);
+
+    return `OFXHEADER:100
+DATA:OFXSGML
+VERSION:102
+SECURITY:NONE
+ENCODING:USASCII
+CHARSET:1252
+COMPRESSION:NONE
+OLDFILEUID:NONE
+NEWFILEUID:NONE
+
+<OFX>
+<SIGNONMSGSRSV1>
+<SONRS>
+<STATUS><CODE>0<SEVERITY>INFO</STATUS>
+<DTSERVER>${nowDt}
+<LANGUAGE>ENG
+<INTU.BID>3000
+</SONRS>
+</SIGNONMSGSRSV1>
+<BANKMSGSRSV1>
+<STMTTRNRS>
+<TRNUID>1
+<STATUS><CODE>0<SEVERITY>INFO</STATUS>
+<STMTRS>
+<CURDEF>${ccy}
+<BANKACCTFROM>
+<BANKID>999999999
+<ACCTID>${acctId}
+<ACCTTYPE>CHECKING
+</BANKACCTFROM>
+<BANKTRANLIST>
+<DTSTART>${dtStart}000000
+<DTEND>${dtEnd}235959
+${stmtTrns}
+</BANKTRANLIST>
+<LEDGERBAL>
+<BALAMT>${endBal}
+<DTASOF>${dtEnd}235959
+</LEDGERBAL>
+</STMTRS>
+</STMTTRNRS>
+</BANKMSGSRSV1>
+</OFX>`;
+  }
+
+  // =========================================================================
+  // 11. OFFLINE CRYPTOGRAPHIC LICENSE VERIFIER (ECDSA P-256 WebCrypto, 0 Net)
+  // =========================================================================
+  function b64UrlToBytes(b64u) {
+    const pad = "=".repeat((4 - (b64u.length % 4)) % 4);
+    const b64 = (b64u + pad).replace(/-/g, "+").replace(/_/g, "/");
+    if (typeof atob === "function") {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    return new Uint8Array(Buffer.from(b64, "base64"));
+  }
+
+  async function verifyOfflineLicenseToken(tokenStr, customPubKeyB64) {
+    try {
+      const clean = String(tokenStr || "").trim();
+      if (!clean.startsWith("EL1.")) return { valid: false, reason: "Invalid token prefix" };
+      const parts = clean.split(".");
+      if (parts.length !== 3) return { valid: false, reason: "Malformed license token" };
+
+      const payloadBytes = b64UrlToBytes(parts[1]);
+      const sigBytes = b64UrlToBytes(parts[2]);
+      const payloadJson = JSON.parse(new TextDecoder("utf-8").decode(payloadBytes));
+
+      if (payloadJson.exp && Date.now() > Number(payloadJson.exp) * 1000) {
+        return { valid: false, reason: "License expired" };
+      }
+
+      const spkiB64 = customPubKeyB64 || DEFAULT_PUBLIC_KEY_B64;
+      const spkiBytes = b64UrlToBytes(spkiB64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""));
+      let subtle = globalThis.crypto && globalThis.crypto.subtle;
+      if (!subtle && typeof require === "function") {
+        try { subtle = require("node:crypto").webcrypto.subtle; } catch (_e) {}
+      }
+      if (!subtle) return { valid: false, reason: "WebCrypto unavailable" };
+
+      const pubKey = await subtle.importKey(
+        "spki",
+        spkiBytes,
+        { name: "ECDSA", namedCurve: "P-256" },
+        false,
+        ["verify"]
+      );
+
+      const signedInput = new TextEncoder().encode("EL1." + parts[1]);
+      const ok = await subtle.verify(
+        { name: "ECDSA", hash: { name: "SHA-256" } },
+        pubKey,
+        sigBytes,
+        signedInput
+      );
+      if (!ok) return { valid: false, reason: "Cryptographic signature mismatch" };
+      return { valid: true, tier: payloadJson.tier || "PRO", holder: payloadJson.sub || "Licensed User", exp: payloadJson.exp || null };
+    } catch (err) {
+      return { valid: false, reason: err && err.message ? err.message : "Verification error" };
+    }
+  }
+
+  // =========================================================================
+  // 12. BUILT-IN REALISTIC SAMPLE FILES FOR 1-CLICK LIVE DEMO
+  // =========================================================================
+  const SAMPLES = {
+    camt053_v08: `<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08">
+  <BkToCstmrStmt>
+    <GrpHdr><MsgId>DEUTDEFF-20261221-01</MsgId><CreDtTm>2026-12-21T08:00:00Z</CreDtTm></GrpHdr>
+    <Stmt>
+      <Id>2026-12-001</Id>
+      <Acct>
+        <Id><IBAN>DE89370400440532013000</IBAN></Id>
+        <Ccy>EUR</Ccy>
+        <Ownr><Nm>AlpenTech Design GmbH</Nm></Ownr>
+      </Acct>
+      <Bal>
+        <Tp><CdOrPrtry><Cd>OPBD</Cd></CdOrPrtry></Tp>
+        <Amt Ccy="EUR">14500.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Dt><Dt>2026-12-01</Dt></Dt>
+      </Bal>
+      <Bal>
+        <Tp><CdOrPrtry><Cd>CLBD</Cd></CdOrPrtry></Tp>
+        <Amt Ccy="EUR">21891.25</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Dt><Dt>2026-12-21</Dt></Dt>
+      </Bal>
+      <Ntry>
+        <Amt Ccy="EUR">6545.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-12-05</Dt></BookgDt>
+        <ValDt><Dt>2026-12-05</Dt></ValDt>
+        <BkTxCd><Domn><Fmly><SubFmlyCd>RCDT</SubFmlyCd></Fmly></Domn></BkTxCd>
+        <NtryDtls>
+          <TxDtls>
+            <Refs><EndToEndId>INV-2026-1042</EndToEndId></Refs>
+            <Amt Ccy="EUR">6545.00</Amt>
+            <CdtDbtInd>CRDT</CdtDbtInd>
+            <RltdPties>
+              <Dbtr><Pty><Nm>Müller Medizintechnik AG</Nm></Pty></Dbtr>
+              <DbtrAcct><Id><IBAN>DE44500105175407324931</IBAN></Id></DbtrAcct>
+            </RltdPties>
+            <RmtInf><Ustrd>Rechnung INV-2026-1042 Q4 Retainer</Ustrd></RmtInf>
+          </TxDtls>
+        </NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">1428.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-12-11</Dt></BookgDt>
+        <ValDt><Dt>2026-12-11</Dt></ValDt>
+        <BkTxCd><Domn><Fmly><SubFmlyCd>ICDT</SubFmlyCd></Fmly></Domn></BkTxCd>
+        <NtryDtls>
+          <TxDtls>
+            <Refs><EndToEndId>XR-2026-881</EndToEndId></Refs>
+            <Amt Ccy="EUR">1428.00</Amt>
+            <CdtDbtInd>DBIT</CdtDbtInd>
+            <RltdPties>
+              <Cdtr><Pty><Nm>CloudHost Berlin GmbH</Nm></Pty></Cdtr>
+              <CdtrAcct><Id><IBAN>DE12500105170648489890</IBAN></Id></CdtrAcct>
+            </RltdPties>
+            <RmtInf><Ustrd>XRechnung XR-2026-881 Dedicated Cluster</Ustrd></RmtInf>
+          </TxDtls>
+        </NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">725.50</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-12-18</Dt></BookgDt>
+        <ValDt><Dt>2026-12-18</Dt></ValDt>
+        <BkTxCd><Domn><Fmly><SubFmlyCd>ICDT</SubFmlyCd></Fmly></Domn></BkTxCd>
+        <NtryDtls>
+          <TxDtls>
+            <Refs><EndToEndId>FX-2026-309</EndToEndId></Refs>
+            <Amt Ccy="EUR">725.50</Amt>
+            <CdtDbtInd>DBIT</CdtDbtInd>
+            <RltdPties>
+              <Cdtr><Pty><Nm>Atelier Lyon SARL</Nm></Pty></Cdtr>
+              <CdtrAcct><Id><IBAN>FR7630006000011234567890189</IBAN></Id></CdtrAcct>
+            </RltdPties>
+            <RmtInf><Ustrd>Factur-X FX-2026-309 Packaging Localization</Ustrd></RmtInf>
+          </TxDtls>
+        </NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">4200.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-12-19</Dt></BookgDt>
+        <ValDt><Dt>2026-12-19</Dt></ValDt>
+        <BkTxCd><Domn><Fmly><SubFmlyCd>RCDT</SubFmlyCd></Fmly></Domn></BkTxCd>
+        <NtryDtls>
+          <TxDtls>
+            <Refs><EndToEndId>INV-2026-1049</EndToEndId></Refs>
+            <Amt Ccy="EUR">4200.00</Amt>
+            <CdtDbtInd>CRDT</CdtDbtInd>
+            <RltdPties>
+              <Dbtr><Pty><Nm>RheinMain Logistics GmbH</Nm></Pty></Dbtr>
+              <DbtrAcct><Id><IBAN>DE27100777770209299700</IBAN></Id></DbtrAcct>
+            </RltdPties>
+            <RmtInf><Ustrd>Begleichung Rechnung INV-2026-1049</Ustrd></RmtInf>
+          </TxDtls>
+        </NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">890.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-12-20</Dt></BookgDt>
+        <ValDt><Dt>2026-12-20</Dt></ValDt>
+        <BkTxCd><Domn><Fmly><SubFmlyCd>ICDT</SubFmlyCd></Fmly></Domn></BkTxCd>
+        <NtryDtls>
+          <TxDtls>
+            <Refs><EndToEndId>STB-2026-12</EndToEndId></Refs>
+            <Amt Ccy="EUR">890.00</Amt>
+            <CdtDbtInd>DBIT</CdtDbtInd>
+            <RltdPties>
+              <Cdtr><Pty><Nm>Steuerkanzlei Weber PartG</Nm></Pty></Cdtr>
+              <CdtrAcct><Id><IBAN>DE89370400440532013000</IBAN></Id></CdtrAcct>
+            </RltdPties>
+            <RmtInf><Ustrd>DATEV Buchhaltung Monatsabschluss 12/2026</Ustrd></RmtInf>
+          </TxDtls>
+        </NtryDtls>
+      </Ntry>
+      <Ntry>
+        <Amt Ccy="EUR">310.25</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-12-21</Dt></BookgDt>
+        <ValDt><Dt>2026-12-21</Dt></ValDt>
+        <BkTxCd><Domn><Fmly><SubFmlyCd>ICDT</SubFmlyCd></Fmly></Domn></BkTxCd>
+        <NtryDtls>
+          <TxDtls>
+            <Refs><EndToEndId>AWS-EU-202612</EndToEndId></Refs>
+            <Amt Ccy="EUR">310.25</Amt>
+            <CdtDbtInd>DBIT</CdtDbtInd>
+            <RltdPties>
+              <Cdtr><Pty><Nm>AWS EMEA SARL</Nm></Pty></Cdtr>
+              <CdtrAcct><Id><IBAN>LU280019400644750000</IBAN></Id></CdtrAcct>
+            </RltdPties>
+            <RmtInf><Ustrd>Frankfurt eu-central-1 Cloud Infrastructure</Ustrd></RmtInf>
+          </TxDtls>
+        </NtryDtls>
+      </Ntry>
+    </Stmt>
+  </BkToCstmrStmt>
+</Document>`,
+
+    xrechnung_ubl: `<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
+  <cbc:ID>XR-2027-0019</cbc:ID>
+  <cbc:IssueDate>2026-12-20</cbc:IssueDate>
+  <cbc:DueDate>2027-01-19</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cbc:BuyerReference>04011000-12345-03</cbc:BuyerReference>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cac:PostalAddress><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
+      <cac:PartyTaxScheme><cbc:CompanyID>DE298410552</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+      <cac:PartyLegalEntity><cbc:RegistrationName>Nordic Precision GmbH</cbc:RegistrationName></cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cac:PartyTaxScheme><cbc:CompanyID>DE811902441</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+      <cac:PartyLegalEntity><cbc:RegistrationName>AlpenTech Design GmbH</cbc:RegistrationName></cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:PaymentMeans>
+    <cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>
+    <cac:PayeeFinancialAccount>
+      <cbc:ID>DE44500105175407324931</cbc:ID>
+      <cac:FinancialInstitutionBranch><cbc:ID>INGDDEFFXXX</cbc:ID></cac:FinancialInstitutionBranch>
+    </cac:PayeeFinancialAccount>
+  </cac:PaymentMeans>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="EUR">456.00</cbc:TaxAmount>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">2400.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="EUR">2400.00</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="EUR">2856.00</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="EUR">2856.00</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="HUR">20.00</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">2400.00</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>ISO 27001 Compliance Audit &amp; Penetration Test</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19.00</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">120.00</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+</Invoice>`,
+
+    facturx_cii: `<?xml version="1.0" encoding="UTF-8"?>
+<rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"
+                          xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100"
+                          xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100">
+  <rsm:ExchangedDocument>
+    <ram:ID>FX-2027-0104</ram:ID>
+    <ram:TypeCode>380</ram:TypeCode>
+    <ram:IssueDateTime><udt:DateTimeString format="102">20261221</udt:DateTimeString></ram:IssueDateTime>
+  </rsm:ExchangedDocument>
+  <rsm:SupplyChainTradeTransaction>
+    <ram:IncludedSupplyChainTradeLineItem>
+      <ram:AssociatedDocumentLineDocument><ram:LineID>1</ram:LineID></ram:AssociatedDocumentLineDocument>
+      <ram:SpecifiedTradeProduct><ram:Name>UX Design &amp; French Factur-X Template Setup</ram:Name></ram:SpecifiedTradeProduct>
+      <ram:SpecifiedLineTradeAgreement><ram:NetPriceProductTradePrice><ram:ChargeAmount>950.00</ram:ChargeAmount></ram:NetPriceProductTradePrice></ram:SpecifiedLineTradeAgreement>
+      <ram:SpecifiedLineTradeDelivery><ram:BilledQuantity unitCode="C62">1.00</ram:BilledQuantity></ram:SpecifiedLineTradeDelivery>
+      <ram:SpecifiedLineTradeSettlement>
+        <ram:ApplicableTradeTax><ram:TypeCode>VAT</ram:TypeCode><ram:CategoryCode>S</ram:CategoryCode><ram:RateApplicablePercent>20.00</ram:RateApplicablePercent></ram:ApplicableTradeTax>
+        <ram:SpecifiedTradeSettlementLineMonetarySummation><ram:LineTotalAmount>950.00</ram:LineTotalAmount></ram:SpecifiedTradeSettlementLineMonetarySummation>
+      </ram:SpecifiedLineTradeSettlement>
+    </ram:IncludedSupplyChainTradeLineItem>
+    <ram:ApplicableHeaderTradeAgreement>
+      <ram:BuyerReference>PO-FR-9921</ram:BuyerReference>
+      <ram:SellerTradeParty>
+        <ram:Name>Studio Lumière SAS</ram:Name>
+        <ram:PostalTradeAddress><ram:CountryID>FR</ram:CountryID></ram:PostalTradeAddress>
+        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">FR40303265045</ram:ID></ram:SpecifiedTaxRegistration>
+      </ram:SellerTradeParty>
+      <ram:BuyerTradeParty>
+        <ram:Name>AlpenTech Design GmbH</ram:Name>
+        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">DE811902441</ram:ID></ram:SpecifiedTaxRegistration>
+      </ram:BuyerTradeParty>
+    </ram:ApplicableHeaderTradeAgreement>
+    <ram:ApplicableHeaderTradeSettlement>
+      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>
+      <ram:SpecifiedTradeSettlementPaymentMeans>
+        <ram:TypeCode>58</ram:TypeCode>
+        <ram:PayeePartyCreditorFinancialAccount><ram:IBANID>FR7630006000011234567890189</ram:IBANID></ram:PayeePartyCreditorFinancialAccount>
+        <ram:PayeeSpecifiedCreditorFinancialInstitution><ram:BICID>AGRIFRPPXXX</ram:BICID></ram:PayeeSpecifiedCreditorFinancialInstitution>
+      </ram:SpecifiedTradeSettlementPaymentMeans>
+      <ram:SpecifiedTradePaymentTerms>
+        <ram:DueDateDateTime><udt:DateTimeString format="102">20270120</udt:DateTimeString></ram:DueDateDateTime>
+      </ram:SpecifiedTradePaymentTerms>
+      <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+        <ram:LineTotalAmount>950.00</ram:LineTotalAmount>
+        <ram:TaxBasisTotalAmount>950.00</ram:TaxBasisTotalAmount>
+        <ram:TaxTotalAmount currencyID="EUR">190.00</ram:TaxTotalAmount>
+        <ram:GrandTotalAmount>1140.00</ram:GrandTotalAmount>
+        <ram:DuePayableAmount>1140.00</ram:DuePayableAmount>
+      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+    </ram:ApplicableHeaderTradeSettlement>
+  </rsm:SupplyChainTradeTransaction>
+</rsm:CrossIndustryInvoice>`,
+
+    xrechnung_paid_ubl: `<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
+  <cbc:ID>XR-2026-881</cbc:ID>
+  <cbc:IssueDate>2026-12-09</cbc:IssueDate>
+  <cbc:DueDate>2026-12-23</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cbc:BuyerReference>IT-CLUSTER-12</cbc:BuyerReference>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cac:PostalAddress><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
+      <cac:PartyTaxScheme><cbc:CompanyID>DE301998214</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+      <cac:PartyLegalEntity><cbc:RegistrationName>CloudHost Berlin GmbH</cbc:RegistrationName></cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cac:PartyLegalEntity><cbc:RegistrationName>AlpenTech Design GmbH</cbc:RegistrationName></cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:PaymentMeans>
+    <cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>
+    <cac:PayeeFinancialAccount><cbc:ID>DE12500105170648489890</cbc:ID></cac:PayeeFinancialAccount>
+  </cac:PaymentMeans>
+  <cac:TaxTotal><cbc:TaxAmount currencyID="EUR">228.00</cbc:TaxAmount></cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">1200.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="EUR">1200.00</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="EUR">1428.00</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="EUR">1428.00</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">1.00</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1200.00</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Dedicated Bare-Metal Kubernetes Cluster (Dec 2026)</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19.00</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="EUR">1200.00</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+</Invoice>`,
+
+    mt940_sample: `:20:STARTUMS
+:25:NL91ABNA0417164300
+:28C:00124/001
+:60F:C261201EUR8450,00
+:61:2612041204C1785,00NTRFPNL-2026-901
+:86:/IBAN/NL20INGB0001234567/NAME/Van Dijk Industrial BV/REMI/Factuur NL-2026-901
+:61:2612141214D640,00NTRFPEPPOL-BE-442
+:86:?20Peppol Invoice BE-442?31BE68539007547034?32 Antwerpen Port Services NV
+:62F:C261221EUR9595,00`
+  };
+
+  const EuroLedger = {
+    validateIbanMod97,
+    normalizeIban,
+    sanitizeEpcText,
+    parseCamt053,
+    parseMt940,
+    parseEInvoiceXml,
+    extractXmlFromHybridPdf,
+    ingestFile,
+    reconcileInvoicesWithTransactions,
+    generateSepaPain001,
+    generateXRechnungUbl,
+    exportTransactionsCsv,
+    exportQuickBooksQbo,
+    verifyOfflineLicenseToken,
+    SAMPLES
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = EuroLedger;
+  }
+  root.EuroLedger = EuroLedger;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+
+(function () {
+  "use strict";
+
+  const I18N = {
+    EN: {
+      zero: "\uD83D\uDD12 100% Browser-Local (0 Bytes Uploaded)",
+      tabAudit: "1. Bank & E-Invoice Audit",
+      tabSepa: "2. SEPA pain.001 Batch XML",
+      tabXr: "3. XRechnung 3.0 Generator",
+      tabLic: "4. Offline License & Pro",
+      hdrIngest: "Drop Bank Statements & EU E-Invoices (Local RAM Only)",
+      subIngest: "Auto-detects ISO 20022 CAMT.053 (.02/.04/.08/.10), SWIFT MT940, XRechnung/Peppol UBL 2.1, Factur-X CII, and hybrid ZUGFeRD PDF/A-3.",
+      dropTitle: "Click to select or drag & drop .xml, .pdf (ZUGFeRD/Factur-X), .sta, .mt940 files",
+      licFree: "FREE PREVIEW (5 ROWS)",
+      licPro: "PRO UNLOCKED"
+    },
+    DE: {
+      zero: "\uD83D\uDD12 100% Lokal im Browser (0 Bytes Upload — DSGVO-sicher)",
+      tabAudit: "1. Kontoauszug & E-Rechnung Audit",
+      tabSepa: "2. SEPA pain.001 Sammelüberweisung",
+      tabXr: "3. XRechnung 3.0 Generator (ab 2027)",
+      tabLic: "4. Offline-Lizenz & Pro",
+      hdrIngest: "CAMT.053 / MT940 Kontoauszüge & E-Rechnungen hier ablegen",
+      subIngest: "Erkennt automatisch ISO 20022 CAMT.053, SWIFT MT940, XRechnung 3.0, Peppol UBL & ZUGFeRD / Factur-X PDF/A-3 ohne Server-Upload.",
+      dropTitle: "Klicken oder .xml, .pdf (ZUGFeRD/Factur-X), .sta, .mt940 Dateien hineinziehen",
+      licFree: "VORSCHAU (5 ZEILEN)",
+      licPro: "PRO AKTIVIERT"
+    },
+    FR: {
+      zero: "\uD83D\uDD12 100% Local Navigateur (0 Octet Envoyé — RGPD)",
+      tabAudit: "1. Audit Relevés & Factur-X",
+      tabSepa: "2. Virement SEPA pain.001 XML",
+      tabXr: "3. Générateur Facture UBL / Peppol",
+      tabLic: "4. Licence Hors-Ligne & Pro",
+      hdrIngest: "Déposez vos relevés CAMT.053 / MT940 et factures Factur-X / Peppol",
+      subIngest: "Détection automatique CAMT.053, MT940, Factur-X PDF/A-3 (CII) et Peppol UBL 2.1 directement en mémoire locale.",
+      dropTitle: "Cliquez ou glissez-déposez vos fichiers .xml, .pdf (Factur-X), .sta, .mt940",
+      licFree: "APERÇU GRATUIT (5 LIGNES)",
+      licPro: "PRO ACTIVÉ"
+    },
+    KO: {
+      zero: "\uD83D\uDD12 100% 브라우저 로컬 처리 (서버 전송 0바이트)",
+      tabAudit: "1. 은행원장·전자송장 자동 대사",
+      tabSepa: "2. SEPA pain.001 일괄이체 생성",
+      tabXr: "3. 독일 XRechnung 3.0 발행기",
+      tabLic: "4. 오프라인 ECDSA 라이선스",
+      hdrIngest: "유럽 은행 원장(CAMT.053/MT940) 및 전자송장(XRechnung/ZUGFeRD PDF) 로컬 분석",
+      subIngest: "서버 업로드 없이 브라우저 메모리에서 잔액 수학 검증, 미지급 송장 자동 대사, DATEV/QuickBooks 변환을 즉시 수행합니다.",
+      dropTitle: "클릭하거나 .xml, .pdf (ZUGFeRD/Factur-X), .sta, .mt940 파일을 끌어다 놓으세요",
+      licFree: "무료 미리보기 (5행 제한)",
+      licPro: "PRO 무제한 잠금해제됨"
+    }
+  };
+
+  const state = {
+    lang: "FR",
+    activeTab: "audit",
+    previewLimit: 5,
+    license: { unlocked: false, tier: "FREE", holder: "", token: "" },
+    statements: [],
+    transactions: [],
+    rawInvoices: [],
+    reconciledInvoices: [],
+    sepaRows: [],
+    xrLines: [
+      { description: "ISO 20022 & EN 16931 Compliance Architecture", quantity: 12, unitPrice: 145, taxPercent: 19 },
+      { description: "Technical Documentation Print Pack", quantity: 2, unitPrice: 60, taxPercent: 7 }
+    ]
+  };
+
+  function safeGetStorage(key) {
+    try { return window.localStorage.getItem(key); } catch (_e) { return null; }
+  }
+  function safeSetStorage(key, val) {
+    try {
+      if (val === null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key, val);
+    } catch (_e) {}
+  }
+
+  function showToast(msg, kind) {
+    const box = document.getElementById("toastContainer");
+    const el = document.createElement("div");
+    el.className = "toast " + (kind || "");
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 3600);
+  }
+
+  function escapeHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function downloadTextFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("Copied XML to clipboard", "ok");
+      }).catch(function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("Copied XML to clipboard", "ok");
+    } catch (_e) {
+      showToast("Copy unavailable in this view", "err");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    const tabs = ["audit", "sepa", "xrechnung", "license"];
+    for (let i = 0; i < tabs.length; i++) {
+      const t = tabs[i];
+      const sec = document.getElementById("view-" + t);
+      if (sec) sec.classList.toggle("hidden", t !== tabName);
+    }
+    const btns = document.querySelectorAll(".tab-btn");
+    btns.forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+    });
+    if (tabName === "sepa") renderSepaView();
+    if (tabName === "xrechnung") renderXRechnungView();
+  }
+
+  function syncSepaRowsFromInvoices() {
+    state.reconciledInvoices = EuroLedger.reconcileInvoicesWithTransactions(
+      state.rawInvoices,
+      state.transactions
+    );
+    const unpaid = state.reconciledInvoices.filter(function (inv) {
+      return inv.reconciliationStatus !== "PAID" && inv.payableAmount > 0;
+    });
+    state.sepaRows = unpaid.map(function (inv) {
+      return {
+        checked: inv.ibanValid,
+        invoiceId: inv.invoiceId,
+        creditorName: inv.sellerName,
+        creditorIban: inv.payeeIban,
+        creditorBic: inv.payeeBic || "",
+        amount: inv.payableAmount,
+        currency: inv.currency || "EUR",
+        remittance: "Invoice " + inv.invoiceId + (inv.buyerReference ? " Ref " + inv.buyerReference : "")
+      };
+    });
+  }
+
+  async function loadSampleSuite() {
+    state.statements = [];
+    state.transactions = [];
+    state.rawInvoices = [];
+    const camt = await EuroLedger.ingestFile("DeutscheBank_CAMT053_Dec2026.xml", EuroLedger.SAMPLES.camt053_v08);
+    state.statements.push.apply(state.statements, camt.statements);
+    state.transactions.push.apply(state.transactions, camt.transactions);
+
+    const i1 = await EuroLedger.ingestFile("XRechnung_XR-2026-881_CloudHost.xml", EuroLedger.SAMPLES.xrechnung_paid_ubl);
+    const i2 = await EuroLedger.ingestFile("XRechnung_XR-2027-0019_NordicPrecision.xml", EuroLedger.SAMPLES.xrechnung_ubl);
+    const i3 = await EuroLedger.ingestFile("FacturX_FX-2027-0104_StudioLumiere.xml", EuroLedger.SAMPLES.facturx_cii);
+    state.rawInvoices.push(i1.invoice, i2.invoice, i3.invoice);
+
+    syncSepaRowsFromInvoices();
+    renderAll();
+    showToast("Loaded CAMT.053 (6 txs) + 3 EN 16931 E-Invoices locally", "ok");
+  }
+
+  async function addMt940Sample() {
+    const mt = await EuroLedger.ingestFile("ABN_AMRO_NL_Dec2026.sta", EuroLedger.SAMPLES.mt940_sample);
+    state.statements.push.apply(state.statements, mt.statements);
+    state.transactions.push.apply(state.transactions, mt.transactions);
+    syncSepaRowsFromInvoices();
+    renderAll();
+    showToast("Added SWIFT MT940 Dutch statement (2 SEPA txs)", "ok");
+  }
+
+  async function handleFiles(fileList) {
+    if (!fileList || !fileList.length) return;
+    let okCount = 0;
+    for (let i = 0; i < fileList.length; i++) {
+      const f = fileList[i];
+      try {
+        const buf = await f.arrayBuffer();
+        const res = await EuroLedger.ingestFile(f.name, new Uint8Array(buf));
+        if (res.kind === "BANK_STATEMENT") {
+          state.statements.push.apply(state.statements, res.statements);
+          state.transactions.push.apply(state.transactions, res.transactions);
+        } else if (res.kind === "EINVOICE") {
+          state.rawInvoices.push(res.invoice);
+        }
+        okCount++;
+      } catch (err) {
+        showToast(f.name + ": " + (err && err.message ? err.message : "Parse error"), "err");
+      }
+    }
+    if (okCount > 0) {
+      syncSepaRowsFromInvoices();
+      renderAll();
+      showToast("Parsed " + okCount + " file(s) in local browser RAM (0 bytes uploaded)", "ok");
+    }
+  }
+
+  function renderLanguageChrome() {
+    const d = I18N[state.lang] || I18N.EN;
+    document.getElementById("lblZeroBadge").textContent = d.zero;
+    document.getElementById("tabLblAudit").textContent = d.tabAudit;
+    document.getElementById("tabLblSepa").textContent = d.tabSepa;
+    document.getElementById("tabLblXr").textContent = d.tabXr;
+    document.getElementById("tabLblLic").textContent = d.tabLic;
+    document.getElementById("hdrIngest").textContent = d.hdrIngest;
+    document.getElementById("subIngest").textContent = d.subIngest;
+    document.getElementById("lblDropTitle").textContent = d.dropTitle;
+
+    const topLic = document.getElementById("btnTopLicense");
+    const licBadge = document.getElementById("licCurrentStatusBadge");
+    if (state.license.unlocked) {
+      topLic.textContent = "\u2713 " + d.licPro + " (" + state.license.tier + ")";
+      topLic.classList.add("unlocked");
+      licBadge.textContent = d.licPro + " — " + state.license.holder;
+      licBadge.className = "badge badge-ok";
+    } else {
+      topLic.textContent = "\uD83D\uDD11 " + d.licFree;
+      topLic.classList.remove("unlocked");
+      licBadge.textContent = d.licFree;
+      licBadge.className = "badge badge-warn";
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-lang") === state.lang);
+    });
+  }
+
+  function renderAuditView() {
+    const totalTxs = state.transactions.length;
+    const totalInvs = state.reconciledInvoices.length;
+    document.getElementById("badgeAuditCount").textContent = String(totalTxs + totalInvs);
+
+    const unpaidList = state.reconciledInvoices.filter(function (x) { return x.reconciliationStatus !== "PAID" && x.payableAmount > 0; });
+    const paidList = state.reconciledInvoices.filter(function (x) { return x.reconciliationStatus === "PAID"; });
+    document.getElementById("badgeSepaCount").textContent = String(unpaidList.length);
+
+    // KPI 1: Balance reconciliation
+    if (state.statements.length === 0) {
+      document.getElementById("kpiValBal").textContent = "0.00 EUR";
+      document.getElementById("kpiFootBal").innerHTML = "Drop CAMT.053 or MT940";
+    } else {
+      const allRec = state.statements.every(function (s) { return s.reconciled; });
+      const latestClosing = state.statements.reduce(function (a, s) { return a + (s.closingBalance || 0); }, 0);
+      document.getElementById("kpiValBal").textContent = latestClosing.toFixed(2) + " EUR";
+      document.getElementById("kpiFootBal").innerHTML = allRec
+        ? '<span class="badge badge-ok">OPBD + CRDT - DBIT = CLBD Verified (' + state.statements.length + ')</span>'
+        : '<span class="badge badge-err">Discrepancy Detected!</span>';
+    }
+
+    // KPI 2: Flow
+    let credits = 0;
+    let debits = 0;
+    state.transactions.forEach(function (t) {
+      if (t.direction === "CRDT") credits += t.amount;
+      else debits += t.amount;
+    });
+    document.getElementById("kpiValFlow").textContent = "+" + credits.toFixed(0) + " / -" + debits.toFixed(0) + " EUR";
+    document.getElementById("kpiFootFlow").textContent = totalTxs + " bank ledger entries parsed";
+
+    // KPI 3: Invoices
+    const validInvs = state.reconciledInvoices.filter(function (i) { return i.status === "VALID"; }).length;
+    document.getElementById("kpiValInv").textContent = validInvs + " / " + totalInvs + " Valid";
+    document.getElementById("kpiFootInv").innerHTML =
+      '<span class="badge badge-ok">' + paidList.length + ' Paid</span> ' +
+      '<span class="badge badge-warn">' + unpaidList.length + ' Unpaid</span>';
+
+    // KPI 4: SEPA batch sum
+    const unpaidSum = unpaidList.reduce(function (a, b) { return a + b.payableAmount; }, 0);
+    document.getElementById("kpiValSepa").textContent = unpaidSum.toFixed(2) + " EUR";
+    document.getElementById("kpiFootSepa").textContent = unpaidList.length + " unpaid invoice(s) -> pain.001.001.09";
+
+    // Visual Bars
+    const maxBar = Math.max(credits, debits, unpaidSum, 1);
+    const barsHtml = [
+      { label: "Bank Credits (CRDT)", val: credits, color: "#10b981" },
+      { label: "Bank Debits (DBIT)", val: debits, color: "#0284c7" },
+      { label: "Unpaid E-Invoices (SEPA Queue)", val: unpaidSum, color: "#4f46e5" }
+    ].map(function (b) {
+      const pct = Math.min(100, Math.round((b.val / maxBar) * 100));
+      return '<div class="bar-chart-row">' +
+        '<div style="width:210px;font-weight:600;">' + escapeHtml(b.label) + '</div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + b.color + ';"></div></div>' +
+        '<div class="mono" style="width:120px;text-align:right;font-weight:700;">' + b.val.toFixed(2) + ' EUR</div>' +
+      '</div>';
+    }).join("");
+    document.getElementById("visualBarsContainer").innerHTML = barsHtml;
+
+    // Invoices Table
+    const invTbody = document.getElementById("tbodyInvoices");
+    if (state.reconciledInvoices.length === 0) {
+      invTbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">No E-Invoices loaded yet. Drop XRechnung/Peppol XML or ZUGFeRD/Factur-X PDF/A-3 files above.</td></tr>';
+    } else {
+      invTbody.innerHTML = state.reconciledInvoices.map(function (inv) {
+        const ibanBadge = inv.ibanValid
+          ? '<span class="badge badge-ok">MOD-97 OK</span>'
+          : '<span class="badge badge-err">Invalid IBAN</span>';
+        const auditBadge = inv.status === "VALID"
+          ? '<span class="badge badge-ok">EN 16931 OK</span>'
+          : '<span class="badge badge-warn" title="' + escapeHtml(inv.validationIssues.join("; ")) + '">Warning</span>';
+        const matchBadge = inv.reconciliationStatus === "PAID"
+          ? '<span class="badge badge-ok">PAID (' + escapeHtml(inv.matchedTxDate) + ')</span>'
+          : '<span class="badge badge-warn">UNPAID &bull; SEPA Ready</span>';
+        return '<tr>' +
+          '<td class="mono"><strong>' + escapeHtml(inv.invoiceId) + '</strong><div style="font-size:11px;color:var(--muted);">Due ' + escapeHtml(inv.dueDate) + '</div></td>' +
+          '<td style="font-size:11.5px;">' + escapeHtml(inv.standard) + '</td>' +
+          '<td><strong>' + escapeHtml(inv.sellerName) + '</strong><div class="mono" style="font-size:11px;color:var(--muted);">' + escapeHtml(inv.sellerVat) + '</div></td>' +
+          '<td class="mono">' + escapeHtml(inv.payeeIban) + '<div>' + ibanBadge + '</div></td>' +
+          '<td class="amt-neg">' + inv.payableAmount.toFixed(2) + ' ' + escapeHtml(inv.currency) + '<div style="font-size:10.5px;color:var(--muted);font-weight:400;">VAT ' + inv.taxTotal.toFixed(2) + '</div></td>' +
+          '<td>' + auditBadge + '</td>' +
+          '<td>' + matchBadge + '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    // Bank Transactions Table ("Window, Not Wall": 5 rows in Free mode, unlimited in Pro)
+    const txTbody = document.getElementById("tbodyTransactions");
+    const gateBanner = document.getElementById("windowGateBanner");
+    if (totalTxs === 0) {
+      txTbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">No bank transactions loaded yet.</td></tr>';
+      gateBanner.classList.add("hidden");
+    } else {
+      const visibleRows = state.license.unlocked
+        ? state.transactions
+        : state.transactions.slice(0, state.previewLimit);
+
+      txTbody.innerHTML = visibleRows.map(function (tx) {
+        const isCrdt = tx.direction === "CRDT";
+        return '<tr>' +
+          '<td class="mono">' + escapeHtml(tx.bookingDate) + '</td>' +
+          '<td><span class="badge ' + (isCrdt ? 'badge-ok' : 'badge-info') + '">' + escapeHtml(tx.direction) + '</span></td>' +
+          '<td class="' + (isCrdt ? 'amt-pos' : 'amt-neg') + '">' + (tx.signedAmount >= 0 ? "+" : "") + tx.signedAmount.toFixed(2) + ' ' + escapeHtml(tx.currency) + '</td>' +
+          '<td><strong>' + escapeHtml(tx.counterpartyName || "—") + '</strong></td>' +
+          '<td class="mono">' + escapeHtml(tx.counterpartyIban || "—") + '</td>' +
+          '<td class="mono">' + escapeHtml(tx.endToEndId || "—") + '</td>' +
+          '<td style="max-width:260px;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(tx.remittanceInfo || "") + '</td>' +
+        '</tr>';
+      }).join("");
+
+      if (!state.license.unlocked && totalTxs > state.previewLimit) {
+        gateBanner.classList.remove("hidden");
+        document.getElementById("lblGateTitle").textContent =
+          "Free Preview Window: Showing first " + state.previewLimit + " of " + totalTxs + " verified rows (" + (totalTxs - state.previewLimit) + " additional row(s) locked).";
+      } else {
+        gateBanner.classList.add("hidden");
+      }
+    }
+  }
+
+  function exportLedger(preset, filename, mime) {
+    if (state.transactions.length === 0) {
+      showToast("Load a CAMT.053 or MT940 statement first", "err");
+      return;
+    }
+    const rowsToExport = state.license.unlocked
+      ? state.transactions
+      : state.transactions.slice(0, state.previewLimit);
+
+    if (!state.license.unlocked && state.transactions.length > state.previewLimit) {
+      showToast("Free Preview exports first 5 rows — unlock Pro in Tab 4 for full batch", "");
+    }
+    const content = preset === "QBO"
+      ? EuroLedger.exportQuickBooksQbo(rowsToExport, state.statements[0])
+      : EuroLedger.exportTransactionsCsv(rowsToExport, preset);
+    downloadTextFile(filename, content, mime);
+    if (state.license.unlocked || state.transactions.length <= state.previewLimit) {
+      showToast("Downloaded " + filename + " (" + rowsToExport.length + " rows)", "ok");
+    }
+  }
+
+  function renderSepaView() {
+    const tbody = document.getElementById("tbodySepaRows");
+    if (state.sepaRows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:16px;">No unpaid invoices queued. Click "+ Add Manual Payment Row" or load e-invoices in Tab 1.</td></tr>';
+    } else {
+      tbody.innerHTML = state.sepaRows.map(function (r, idx) {
+        const okIban = EuroLedger.validateIbanMod97(r.creditorIban);
+        return '<tr>' +
+          '<td><input type="checkbox" class="sepa-chk" data-idx="' + idx + '" ' + (r.checked ? "checked" : "") + '></td>' +
+          '<td><input type="text" class="sepa-fld mono-input" data-idx="' + idx + '" data-key="invoiceId" value="' + escapeHtml(r.invoiceId) + '" style="width:125px;padding:5px;"></td>' +
+          '<td><input type="text" class="sepa-fld" data-idx="' + idx + '" data-key="creditorName" value="' + escapeHtml(r.creditorName) + '" style="width:170px;padding:5px;"></td>' +
+          '<td><input type="text" class="sepa-fld mono-input" data-idx="' + idx + '" data-key="creditorIban" value="' + escapeHtml(r.creditorIban) + '" style="width:210px;padding:5px;border-color:' + (okIban ? '#dce2ec' : '#dc2626') + ';"></td>' +
+          '<td style="text-align:right;"><input type="number" step="0.01" class="sepa-fld mono-input" data-idx="' + idx + '" data-key="amount" value="' + Number(r.amount).toFixed(2) + '" style="width:105px;padding:5px;text-align:right;"></td>' +
+          '<td><input type="text" class="sepa-fld" data-idx="' + idx + '" data-key="remittance" value="' + escapeHtml(r.remittance) + '" style="width:200px;padding:5px;"></td>' +
+        '</tr>';
+      }).join("");
+    }
+    updateSepaXmlPreview();
+  }
+
+  function buildCurrentSepaResult() {
+    const cfg = {
+      debtorName: document.getElementById("sepaDebtorName").value,
+      debtorIban: document.getElementById("sepaDebtorIban").value,
+      debtorBic: document.getElementById("sepaDebtorBic").value,
+      executionDate: document.getElementById("sepaExecDate").value
+    };
+    let selected = state.sepaRows.filter(function (r) { return r.checked; });
+    if (!state.license.unlocked && selected.length > 1) {
+      // Free mode previews full XML for first payment; Pro unlocks multi-invoice batching
+      selected = selected.slice(0, 1);
+    }
+    return {
+      result: EuroLedger.generateSepaPain001(cfg, selected),
+      totalChecked: state.sepaRows.filter(function (r) { return r.checked; }).length
+    };
+  }
+
+  function updateSepaXmlPreview() {
+    const statusEl = document.getElementById("sepaSummaryStatus");
+    const badgeEl = document.getElementById("sepaMod97Badge");
+    const preEl = document.getElementById("sepaXmlPreview");
+    try {
+      const built = buildCurrentSepaResult();
+      const res = built.result;
+      const cappedNote = (!state.license.unlocked && built.totalChecked > 1)
+        ? " [Free Preview: 1 of " + built.totalChecked + " payments included — Unlock Pro for Unlimited Batch]"
+        : "";
+      statusEl.textContent = "NbOfTxs: " + res.transactionCount + " | CtrlSum: " + res.controlSum.toFixed(2) + " EUR" + cappedNote;
+      badgeEl.className = "badge badge-ok";
+      badgeEl.textContent = "MOD-97 IBAN & pain.001.001.09 Valid";
+      preEl.textContent = res.xml;
+    } catch (err) {
+      statusEl.textContent = "Validation Blocked: " + (err && err.message ? err.message : "Invalid input");
+      badgeEl.className = "badge badge-err";
+      badgeEl.textContent = "Check IBAN / Amounts";
+      preEl.textContent = "<!-- Fix highlighted IBAN or select at least 1 positive payment row -->";
+    }
+  }
+
+  function renderXRechnungView() {
+    const tbody = document.getElementById("tbodyXrLines");
+    tbody.innerHTML = state.xrLines.map(function (ln, idx) {
+      const lineNet = (Number(ln.quantity || 0) * Number(ln.unitPrice || 0)).toFixed(2);
+      return '<tr>' +
+        '<td><input type="text" class="xr-line-fld" data-idx="' + idx + '" data-key="description" value="' + escapeHtml(ln.description) + '" style="width:100%;padding:6px;"></td>' +
+        '<td><input type="number" step="0.01" class="xr-line-fld mono-input" data-idx="' + idx + '" data-key="quantity" value="' + Number(ln.quantity) + '" style="width:100%;padding:6px;"></td>' +
+        '<td><input type="number" step="0.01" class="xr-line-fld mono-input" data-idx="' + idx + '" data-key="unitPrice" value="' + Number(ln.unitPrice).toFixed(2) + '" style="width:100%;padding:6px;"></td>' +
+        '<td><select class="xr-line-fld" data-idx="' + idx + '" data-key="taxPercent" style="width:100%;padding:6px;">' +
+          [19, 7, 20, 21, 0].map(function (p) {
+            return '<option value="' + p + '" ' + (Number(ln.taxPercent) === p ? "selected" : "") + '>' + p + '%</option>';
+          }).join("") +
+        '</select></td>' +
+        '<td class="amt-neg">' + lineNet + ' EUR</td>' +
+        '<td style="text-align:center;"><button type="button" class="btn xr-del-btn" data-idx="' + idx + '" style="padding:4px 8px;">&times;</button></td>' +
+      '</tr>';
+    }).join("");
+    updateXRechnungPreview();
+  }
+
+  function buildCurrentXRechnungXml() {
+    return EuroLedger.generateXRechnungUbl({
+      invoiceId: document.getElementById("xrId").value,
+      issueDate: document.getElementById("xrIssueDate").value,
+      dueDate: document.getElementById("xrDueDate").value,
+      buyerReference: document.getElementById("xrBuyerRef").value,
+      sellerName: document.getElementById("xrSellerName").value,
+      sellerVat: document.getElementById("xrSellerVat").value,
+      payeeIban: document.getElementById("xrPayeeIban").value,
+      sellerCity: document.getElementById("xrSellerCity").value,
+      buyerName: document.getElementById("xrBuyerName").value,
+      buyerVat: document.getElementById("xrBuyerVat").value,
+      lines: state.xrLines
+    });
+  }
+
+  function updateXRechnungPreview() {
+    const totalsEl = document.getElementById("xrTotalsReadout");
+    const badgeEl = document.getElementById("xrRoundTripBadge");
+    const preEl = document.getElementById("xrXmlPreview");
+    try {
+      const xml = buildCurrentXRechnungXml();
+      const verified = EuroLedger.parseEInvoiceXml(xml, "generated_xrechnung.xml");
+      totalsEl.textContent = "Net: " + verified.netTotal.toFixed(2) + " EUR | VAT: " + verified.taxTotal.toFixed(2) + " EUR | Gross Payable: " + verified.payableAmount.toFixed(2) + " EUR";
+      badgeEl.className = verified.status === "VALID" ? "badge badge-ok" : "badge badge-warn";
+      badgeEl.textContent = verified.status === "VALID" ? "EN 16931 XRechnung 3.0 Verified" : verified.validationIssues.join(", ");
+      preEl.textContent = xml;
+    } catch (err) {
+      totalsEl.textContent = "Validation Error: " + (err && err.message ? err.message : "Invalid field");
+      badgeEl.className = "badge badge-err";
+      badgeEl.textContent = "Fix Required Field / IBAN";
+      preEl.textContent = "<!-- Enter valid Seller Payee IBAN (MOD-97) and Invoice Number -->";
+    }
+  }
+
+  function renderAll() {
+    renderLanguageChrome();
+    renderAuditView();
+    if (state.activeTab === "sepa") renderSepaView();
+    if (state.activeTab === "xrechnung") renderXRechnungView();
+  }
+
+  async function tryActivateToken(tokenStr, silent) {
+    const res = await EuroLedger.verifyOfflineLicenseToken(tokenStr);
+    const fb = document.getElementById("licVerifyFeedback");
+    if (res.valid) {
+      state.license = { unlocked: true, tier: res.tier, holder: res.holder, token: tokenStr.trim() };
+      safeSetStorage("euroledger_license_v1", tokenStr.trim());
+      fb.innerHTML = '<span style="color:var(--ok);font-weight:700;">\u2713 Verified ECDSA P-256 Signature Offline! Holder: ' + escapeHtml(res.holder) + ' (' + escapeHtml(res.tier) + ')</span>';
+      renderAll();
+      if (!silent) showToast("Pro License Unlocked Offline (" + res.tier + ")", "ok");
+    } else {
+      if (!silent) {
+        fb.innerHTML = '<span style="color:var(--err);font-weight:700;">\u2717 ' + escapeHtml(res.reason) + '</span>';
+        showToast("License invalid: " + res.reason, "err");
+      }
+    }
+  }
+
+  function bindEvents() {
+    // Language buttons
+    document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.lang = btn.getAttribute("data-lang") || "EN";
+        renderAll();
+      });
+    });
+
+    // Top license pill & gate button
+    document.getElementById("btnTopLicense").addEventListener("click", function () { switchTab("license"); });
+    document.getElementById("btnGateUnlock").addEventListener("click", function () { switchTab("license"); });
+
+    // Navigation tabs
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchTab(btn.getAttribute("data-tab"));
+      });
+    });
+
+    // Sample & clear buttons
+    document.getElementById("btnLoadDemoSuite").addEventListener("click", function () { loadSampleSuite(); });
+    document.getElementById("btnLoadMt940").addEventListener("click", function () { addMt940Sample(); });
+    document.getElementById("btnClearWorkspace").addEventListener("click", function () {
+      state.statements = [];
+      state.transactions = [];
+      state.rawInvoices = [];
+      state.reconciledInvoices = [];
+      state.sepaRows = [];
+      renderAll();
+      showToast("Cleared local workspace RAM", "");
+    });
+
+    // File picker & drag-and-drop
+    const fileInput = document.getElementById("fileInput");
+    const dz = document.getElementById("dropzoneBox");
+    document.getElementById("btnPickFiles").addEventListener("click", function (e) {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    dz.addEventListener("click", function () { fileInput.click(); });
+    fileInput.addEventListener("change", function () {
+      handleFiles(fileInput.files);
+      fileInput.value = "";
+    });
+    dz.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      dz.classList.add("dragover");
+    });
+    dz.addEventListener("dragleave", function () { dz.classList.remove("dragover"); });
+    dz.addEventListener("drop", function (e) {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+    });
+
+    // Jump to SEPA
+    document.getElementById("btnSendUnpaidToSepa").addEventListener("click", function () {
+      switchTab("sepa");
+    });
+
+    // Exporters
+    document.getElementById("btnExpDatev").addEventListener("click", function () {
+      exportLedger("DATEV", "DATEV_Buchungsstapel_EuroLedger.csv", "text/csv;charset=utf-8");
+    });
+    document.getElementById("btnExpQbo").addEventListener("click", function () {
+      exportLedger("QBO", "QuickBooks_EuroLedger.qbo", "application/vnd.intu.qbo");
+    });
+    document.getElementById("btnExpXero").addEventListener("click", function () {
+      exportLedger("XERO", "Xero_BankStatement_EuroLedger.csv", "text/csv;charset=utf-8");
+    });
+    document.getElementById("btnExpStdCsv").addEventListener("click", function () {
+      exportLedger("STD", "EuroLedger_Reconciled_Transactions.csv", "text/csv;charset=utf-8");
+    });
+
+    // SEPA controls
+    ["sepaDebtorName", "sepaDebtorIban", "sepaDebtorBic", "sepaExecDate"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", updateSepaXmlPreview);
+    });
+    document.getElementById("tbodySepaRows").addEventListener("input", function (e) {
+      const t = e.target;
+      const idx = Number(t.getAttribute("data-idx"));
+      if (Number.isNaN(idx) || !state.sepaRows[idx]) return;
+      if (t.classList.contains("sepa-chk")) {
+        state.sepaRows[idx].checked = t.checked;
+      } else if (t.classList.contains("sepa-fld")) {
+        const k = t.getAttribute("data-key");
+        state.sepaRows[idx][k] = k === "amount" ? parseFloat(t.value || "0") : t.value;
+      }
+      updateSepaXmlPreview();
+    });
+    document.getElementById("btnAddCustomSepaRow").addEventListener("click", function () {
+      state.sepaRows.push({
+        checked: true,
+        invoiceId: "PMT-" + (state.sepaRows.length + 1),
+        creditorName: "Supplier GmbH",
+        creditorIban: "DE44500105175407324931",
+        creditorBic: "",
+        amount: 250.00,
+        currency: "EUR",
+        remittance: "Consulting Retainer"
+      });
+      renderSepaView();
+    });
+    document.getElementById("btnDownloadSepaXml").addEventListener("click", function () {
+      try {
+        const built = buildCurrentSepaResult();
+        downloadTextFile("SEPA_pain001_batch_" + built.result.messageId + ".xml", built.result.xml, "application/xml;charset=utf-8");
+        showToast("Downloaded SEPA pain.001.001.09 XML (" + built.result.transactionCount + " tx)", "ok");
+      } catch (err) {
+        showToast(err && err.message ? err.message : "Fix SEPA errors first", "err");
+      }
+    });
+    document.getElementById("btnCopySepaXml").addEventListener("click", function () {
+      try {
+        const built = buildCurrentSepaResult();
+        copyText(built.result.xml);
+      } catch (err) {
+        showToast(err && err.message ? err.message : "Fix SEPA errors first", "err");
+      }
+    });
+
+    // XRechnung controls
+    ["xrId", "xrIssueDate", "xrDueDate", "xrBuyerRef", "xrSellerName", "xrSellerVat", "xrPayeeIban", "xrBuyerName", "xrBuyerVat", "xrSellerCity"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", updateXRechnungPreview);
+    });
+    document.getElementById("tbodyXrLines").addEventListener("input", function (e) {
+      const t = e.target;
+      const idx = Number(t.getAttribute("data-idx"));
+      if (Number.isNaN(idx) || !state.xrLines[idx]) return;
+      const k = t.getAttribute("data-key");
+      if (k) {
+        state.xrLines[idx][k] = k === "description" ? t.value : parseFloat(t.value || "0");
+        renderXRechnungView();
+      }
+    });
+    document.getElementById("tbodyXrLines").addEventListener("click", function (e) {
+      const btn = e.target.closest(".xr-del-btn");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-idx"));
+      if (state.xrLines.length <= 1) {
+        showToast("At least 1 invoice line is required", "err");
+        return;
+      }
+      state.xrLines.splice(idx, 1);
+      renderXRechnungView();
+    });
+    document.getElementById("btnAddXrLine").addEventListener("click", function () {
+      state.xrLines.push({ description: "Additional Engineering Hours", quantity: 5, unitPrice: 120, taxPercent: 19 });
+      renderXRechnungView();
+    });
+    document.getElementById("btnDownloadXrXml").addEventListener("click", function () {
+      try {
+        const xml = buildCurrentXRechnungXml();
+        const idVal = document.getElementById("xrId").value.trim() || "XRechnung";
+        downloadTextFile(idVal + "_XRechnung3_UBL.xml", xml, "application/xml;charset=utf-8");
+        showToast("Downloaded EN 16931 XRechnung 3.0 XML", "ok");
+      } catch (err) {
+        showToast(err && err.message ? err.message : "Invalid XRechnung field", "err");
+      }
+    });
+    document.getElementById("btnIngestGeneratedXr").addEventListener("click", function () {
+      try {
+        const xml = buildCurrentXRechnungXml();
+        const inv = EuroLedger.parseEInvoiceXml(xml, "Generated_XRechnung.xml");
+        state.rawInvoices.push(inv);
+        syncSepaRowsFromInvoices();
+        switchTab("audit");
+        renderAll();
+        showToast("Added generated XRechnung " + inv.invoiceId + " to Audit Ledger", "ok");
+      } catch (err) {
+        showToast(err && err.message ? err.message : "Invalid XRechnung", "err");
+      }
+    });
+
+    // License verification
+    document.getElementById("btnVerifyLicense").addEventListener("click", function () {
+      const val = document.getElementById("inputLicenseKey").value;
+      tryActivateToken(val, false);
+    });
+    document.getElementById("btnResetLicense").addEventListener("click", function () {
+      state.license = { unlocked: false, tier: "FREE", holder: "", token: "" };
+      safeSetStorage("euroledger_license_v1", null);
+      document.getElementById("inputLicenseKey").value = "";
+      document.getElementById("licVerifyFeedback").textContent = "Reset to Free 5-Row Preview Window.";
+      renderAll();
+      showToast("Reset to Free 5-Row Preview Mode", "");
+    });
+  }
+
+  async function boot() {
+    bindEvents();
+    const savedToken = safeGetStorage("euroledger_license_v1");
+    if (savedToken) {
+      document.getElementById("inputLicenseKey").value = savedToken;
+      await tryActivateToken(savedToken, true);
+    }
+    await loadSampleSuite();
+  }
+
+  boot();
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EuroLedger Local — Zero-Upload Privacy Policy (GDPR / DSGVO / RGPD)</title>
+  <meta name="google-site-verification" content="WluEgm01tvEFHZDQYzS9RyHeMqW_MfYLrIGz1O-HeZk" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 36px auto; padding: 0 18px; color: #0f172a; line-height: 1.6; }
+    h1 { font-size: 24px; } h2 { font-size: 17px; margin-top: 24px; }
+    .box { background: #ecfdf5; border: 1px solid #6ee7b7; padding: 14px 16px; border-radius: 8px; font-weight: 600; color: #065f46; }
+  </style>
+</head>
+<body>
+  <h1>EuroLedger Local — Privacy &amp; Data Handling Policy</h1>
+  <div class="box">Zero-Upload Architecture Guarantee: EuroLedger Local processes 100% of bank statements (CAMT.053, MT940) and e-invoices (XRechnung, Peppol, ZUGFeRD/Factur-X PDF/A-3) strictly inside your local browser memory. Zero bytes of financial files are ever transmitted to any external server.</div>
+  <h2>1. Google Sheets Add-on Permissions</h2>
+  <p>The EuroLedger Local Google Sheets Add-on requests only <code>spreadsheets.currentonly</code> and <code>script.container.ui</code>. It intentionally omits <code>script.external_request</code>, making external network transmission from Google Apps Script technically impossible.</p>
+  <h2>2. Microsoft Edge &amp; Chrome Extension Permissions</h2>
+  <p>The browser extension declares empty <code>permissions: []</code> and empty <code>host_permissions: []</code>, operating strictly as an offline local tab workstation.</p>
+  <h2>3. Offline Cryptographic Licensing</h2>
+  <p>License tokens (<code>EL1.*</code>) are verified locally using the browser's built-in WebCrypto <code>ECDSA P-256</code> public key without contacting a license check server, and stored solely in local browser storage (<code>localStorage</code> / Google Apps Script <code>UserProperties</code>).</p>
+  <p>Last updated: December 2026 &bull; Contact: <a href="https://github.com/Judas-lab">github.com/Judas-lab</a></p>
+</body>
+</html>
