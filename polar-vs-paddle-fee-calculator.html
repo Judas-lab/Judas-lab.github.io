@@ -1,94 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Polar.sh vs Paddle Fee &amp; Payout Calculator (2027)</title>
-  <meta name="description" content="Compare Polar.sh vs Paddle Merchant of Record fees, transaction fixed costs, and annual net profit retention.">
-  <link rel="canonical" href="https://Judas-lab.github.io/polar-vs-paddle-fee-calculator.html">
-  <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are SaaS founders migrating off Lemon Squeezy in 2026-2027?", "acceptedAnswer": {"@type": "Answer", "text": "Lemon Squeezy halted new store signups in November 2026 ahead of its March 31, 2027 renewal transition, prompting indie SaaS teams to compare Merchant of Record alternatives such as Creem, Paddle, and Polar.sh."}}, {"@type": "Question", "name": "Why do fixed $0.40-$0.50 transaction fees matter on low-priced plans?", "acceptedAnswer": {"@type": "Answer", "text": "On a $9 monthly plan, a 5% + $0.50 fee equals $0.95 (10.56% effective fee), whereas moving customers to an $89 annual plan drops the effective fee to 5.56%."}}]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="WluEgm01tvEFHZDQYzS9RyHeMqW_MfYLrIGz1O-HeZk">
+<title>Polar vs Paddle payout calculator | JudasLabs</title>
+<meta name="description" content="Model net receipts for different transaction rates and volumes.">
+<link rel="canonical" href="https://judas-lab.github.io/polar-vs-paddle-fee-calculator.html">
+<link rel="stylesheet" href="style.css">
+<style>
+body{overflow-wrap:anywhere}.grid{grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr))}
+.nav,.registry{display:flex;flex-wrap:wrap;gap:8px 18px}.nav a{margin:0}
+.registry{font-size:.93rem;margin:14px 0}.registry span a,footer a{color:#afc5eb}
+.scroll{overflow:auto;max-width:100%}.scroll th,.scroll td{white-space:nowrap}
+.cta{background:#67dfca;color:#0b1020!important;line-height:1.45}.cta:hover{background:#9bf4dd}
+:focus-visible{outline:3px solid #f7ca61;outline-offset:3px}summary{color:var(--accent);cursor:pointer}
+details{margin:16px 0}details .grid{margin-top:12px}.note,small{font-size:.9rem;color:var(--muted)}
+aside{border-top:1px solid var(--border);margin-top:32px;padding-top:14px;font-size:.9rem}
+output{display:block;font-size:1.14rem;color:var(--accent2);font-weight:600;margin:16px 0 8px}
+.grid .card{margin-bottom:0}.card p:last-child{margin-bottom:0}.card h2{margin-top:0}
+@media(max-width:580px){.wrap{padding:14px}.card{padding:15px}h1{font-size:1.65rem}.nav{gap:8px 12px}}
+</style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="index.html">JudasLabs B2B Benchmarks</a>
-      <nav class="nav">
-        <a href="index.html">All Calculators</a>
-        <a href="lemon-squeezy-alternatives-fee-calculator.html">SaaS MoR Fees</a>
-        <a href="llm-api-cost-calculator-2027.html">2027 LLM API Costs</a>
-        <a href="b2b-lead-scraping-roi-calculator.html">B2B Data ROI</a>
-      </nav>
-    </header>
-    
-        <span class="badge">2027 Merchant of Record Benchmark</span>
-        <h1>Polar.sh vs Paddle Fee &amp; Payout Calculator (2027)</h1>
-        <p class="sub">Compare Polar.sh vs Paddle Merchant of Record fees, transaction fixed costs, and annual net profit retention.</p>
-        <div class="card">
-          <div class="grid">
-            <div>
-              <label for="px">Subscription / Product Price (USD)</label>
-              <input id="px" type="number" min="1" step="0.5" value="39">
-            </div>
-            <div>
-              <label for="tx">Monthly Transactions (Paid Orders / Mo)</label>
-              <input id="tx" type="number" min="1" step="1" value="250">
-            </div>
-          </div>
-          <table>
-            <thead>
-              <tr><th>Platform</th><th>Published Base Rate</th><th>Monthly Fees</th><th>Net Monthly Payout</th><th>Annual Savings vs Gumroad</th></tr>
-            </thead>
-            <tbody id="morBody"></tbody>
-          </table>
-        </div>
-        <div class="card">
-          <strong>Building an AI or Data Micro-SaaS?</strong>
-          <p style="margin:6px 0 12px;color:var(--muted)">Pair low-fee Merchant of Record billing with zero-proxy B2B public registry data pipelines via Apify Pay-Per-Event & MCP.</p>
-          <a class="cta" href="https://apify.com/judaslabs">Explore Live B2B Data APIs ($1.60-$2.00 / 1k) &rarr;</a>
-        </div>
-        <script>
-        const providers = [
-          { name: "Creem (MoR)", pct: 0.039, fix: 0.40 },
-          { name: "Stripe + Billing + Tax", pct: 0.041, fix: 0.30 },
-          { name: "Paddle (MoR)", pct: 0.050, fix: 0.50 },
-          { name: "Polar.sh (Intl Avg)", pct: 0.055, fix: 0.50 },
-          { name: "Gumroad (Direct)", pct: 0.100, fix: 0.50 }
-        ];
-        function calc() {
-          const px = Math.max(0.5, parseFloat(document.getElementById('px').value) || 0);
-          const tx = Math.max(1, parseInt(document.getElementById('tx').value) || 1);
-          const gross = px * tx;
-          const gumFee = tx * (px * 0.10 + 0.50);
-          let rows = providers.map(p => {
-            const fee = tx * (px * p.pct + p.fix);
-            const net = Math.max(0, gross - fee);
-            const saveYr = (gumFee - fee) * 12;
-            const effPct = ((fee / gross) * 100).toFixed(2);
-            return { ...p, fee, net, saveYr, effPct };
-          });
-          rows.sort((a, b) => b.net - a.net);
-          document.getElementById('morBody').innerHTML = rows.map((r, i) => `
-            <tr>
-              <td class="${i===0?'win':''}">${r.name} ${i===0?'★':''}</td>
-              <td>${(r.pct*100).toFixed(1)}% + $${r.fix.toFixed(2)} (${r.effPct}% eff.)</td>
-              <td>$${r.fee.toFixed(2)}</td>
-              <td class="${i===0?'win':''}">$${r.net.toFixed(2)} / mo</td>
-              <td>+$${Math.max(0, r.saveYr).toFixed(0)} / yr</td>
-            </tr>
-          `).join('');
-        }
-        document.getElementById('px').addEventListener('input', calc);
-        document.getElementById('tx').addEventListener('input', calc);
-        calc();
-        </script>
-        
-    <h2>Frequently Asked Questions</h2>
-    <div class="card"><strong>Why are SaaS founders migrating off Lemon Squeezy in 2026-2027?</strong><p style="margin:8px 0 0;color:var(--muted)">Lemon Squeezy halted new store signups in November 2026 ahead of its March 31, 2027 renewal transition, prompting indie SaaS teams to compare Merchant of Record alternatives such as Creem, Paddle, and Polar.sh.</p></div><div class="card"><strong>Why do fixed $0.40-$0.50 transaction fees matter on low-priced plans?</strong><p style="margin:8px 0 0;color:var(--muted)">On a $9 monthly plan, a 5% + $0.50 fee equals $0.95 (10.56% effective fee), whereas moving customers to an $89 annual plan drops the effective fee to 5.56%.</p></div>
-    <footer>
-      Updated December 2026 for 2027 pricing schedules. Rates reflect published vendor documentation; verify your exact tier before billing changes.
-      Built by <a href="https://apify.com/judaslabs">JudasLabs B2B Data APIs</a>.
-    </footer>
-  </div>
-</body>
-</html>
+<body><div class="wrap">
+<header><a class="brand" href="./">JudasLabs B2B Benchmarks</a>
+<nav aria-label="Calculator categories" class="nav">
+<a href="./">All calculators</a>
+<a href="./#registry">Public data</a>
+<a href="./#billing">SaaS fees</a>
+<a href="./#models">LLM costs</a>
+</nav></header>
+<main><span class="badge">SaaS payment fees</span>
+<h1>Polar vs Paddle payout calculator</h1>
+<p class="sub">Model net receipts for different transaction rates and volumes.</p>
+<section class="card"><div class="grid"><div><label for="px">Price per order ($)</label><input id="px" type="number" min="0.01" step="any" value="39" required></div><div><label for="tx">Paid orders per month</label><input id="tx" type="number" min="1" step="1" value="250" required></div></div><p class="note">Rates are editable examples. Enter your own processing, billing and tax service fees. The estimate excludes refunds, taxes collected and currency conversion.</p><details><summary>Edit fee assumptions</summary><div class="grid"><div><label for="pct0">Creem (%)</label><input id="pct0" type="number" min="0" step="any" value="3.9" required></div><div><label for="fee0">Creem fixed ($)</label><input id="fee0" type="number" min="0" step="any" value="0.4" required></div><div><label for="pct1">Stripe with billing and tax (%)</label><input id="pct1" type="number" min="0" step="any" value="4.1" required></div><div><label for="fee1">Stripe with billing and tax fixed ($)</label><input id="fee1" type="number" min="0" step="any" value="0.3" required></div><div><label for="pct2">Paddle (%)</label><input id="pct2" type="number" min="0" step="any" value="5" required></div><div><label for="fee2">Paddle fixed ($)</label><input id="fee2" type="number" min="0" step="any" value="0.5" required></div><div><label for="pct3">Polar (%)</label><input id="pct3" type="number" min="0" step="any" value="5.5" required></div><div><label for="fee3">Polar fixed ($)</label><input id="fee3" type="number" min="0" step="any" value="0.5" required></div><div><label for="pct4">Gumroad (%)</label><input id="pct4" type="number" min="0" step="any" value="10" required></div><div><label for="fee4">Gumroad fixed ($)</label><input id="fee4" type="number" min="0" step="any" value="0.5" required></div></div></details><output id="estimate" aria-live="polite"></output><div class="scroll" role="region" aria-label="Cost comparison" tabindex="0"><table><thead><tr><th scope="col">Provider</th><th scope="col">Effective rate</th><th scope="col">Fees / month</th><th scope="col">Net receipts / month</th><th scope="col">Annual savings vs Gumroad</th></tr></thead><tbody id="morBody"></tbody></table></div></section><section class="card"><h2>Budget for product data</h2><p>Building a subscription around public records? Estimate data collection separately from payment fees.</p><a class="cta" href="b2b-lead-scraping-roi-calculator.html">Compare data collection costs →</a><div class="registry"><div><a class="" href="https://apify.com/judaslabs/eu-ted-tenders-scraper">EU TED tenders</a> <span> · <a class="" href="eu-public-tenders-lead-cost-calculator.html">Estimate costs</a></span></div><div><a class="" href="https://apify.com/judaslabs/nppes-npi-doctors-clinics-leads">US doctors and clinics</a> <span> · <a class="" href="us-doctor-clinic-npi-leads-calculator.html">Estimate costs</a></span></div><div><a class="" href="https://apify.com/judaslabs/usaspending-federal-contracts-scraper">US federal awards</a> <span> · <a class="" href="us-federal-govcon-leads-calculator.html">Estimate costs</a></span></div><div><a class="" href="https://apify.com/judaslabs/sec-edgar-filings-insider-scraper">SEC filings</a> <span> · <a class="" href="sec-edgar-8k-research-automation-calculator.html">Estimate costs</a></span></div><div><a class="" href="https://apify.com/judaslabs/fda-510k-recalls-intelligence">FDA clearances and recalls</a> <span> · <a class="" href="fda-510k-medical-device-leads-calculator.html">Estimate costs</a></span></div></div></section><noscript>Enable JavaScript to compare the inputs on this page.</noscript>
+<script>
+(function(){
+'use strict';
+
+const el=id=>document.getElementById(id);
+const read=id=>Number(el(id).value);
+const dollars=(n,precision=2)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:precision,maximumFractionDigits:precision});
+function render(id,rows){
+  el(id).innerHTML=rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+
+const controls=Array.from(document.querySelectorAll('input,select'));
+function update(){
+  if(controls.some(c=>!c.validity.valid || !Number.isFinite(Number(c.value)) || Number(c.value)>1e12)){
+    el('estimate').textContent='Check the highlighted inputs. Enter valid numbers up to one trillion.';
+    el('morBody').innerHTML='';
+    return;
+  }
+const names=["Creem", "Stripe with billing and tax", "Paddle", "Polar", "Gumroad"];
+const annual=false;
+
+    const px=read('px'),n=read('tx'), gross=px*n;
+    const data=names.map((name,i)=>{
+      const fixed=read('fee'+i),fee=n*(px*read('pct'+i)/100+fixed);
+      return {name,fee,extra:n*fixed*11};
+    });
+    const reference=data[4].fee;
+    el('estimate').textContent=dollars(gross)+(annual?' billed per year':' billed per month');
+    render('morBody',data.sort((a,b)=>a.fee-b.fee).map(x=>annual?
+      [x.name,dollars(x.fee+x.extra),dollars(x.fee),dollars(x.extra)]:
+      [x.name,(100*x.fee/gross).toFixed(2)+'%',dollars(x.fee),dollars(gross-x.fee),dollars((reference-x.fee)*12)]));
+
+}
+controls.forEach(c=>c.addEventListener('input',update));
+controls.forEach(c=>c.addEventListener('change',update));
+update();
+})();
+</script></main>
+<footer>Estimates in USD. Check the plan and event rates before starting a paid run. Calculations stay in this browser.
+<p><a class="" href="privacy.html">Privacy</a> · <a class="" href="extension.html">Registry extension</a> · <a class="" href="https://github.com/Judas-lab/b2b-public-data-mcp">MCP setup</a> · <a class="" href="https://apify.com/judaslabs">JudasLabs on Apify</a></p></footer>
+</div></body></html>

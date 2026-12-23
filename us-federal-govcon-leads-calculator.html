@@ -1,84 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>US Federal Contract Awards &amp; Subcontracting Lead Cost Calculator</title>
-  <meta name="description" content="Compare enterprise GovCon subscriptions ($5,000+/yr) against on-demand USAspending award extraction at $2.00 per 1,000 awards.">
-  <link rel="canonical" href="https://Judas-lab.github.io/us-federal-govcon-leads-calculator.html">
-  <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do official registry HTTP APIs cost 95% less than browser scrapers?", "acceptedAnswer": {"@type": "Answer", "text": "Official public JSON endpoints (EU TED, openFDA, CMS NPPES, USAspending, SEC EDGAR) require zero residential proxy bandwidth and run in 128MB containers in under 2 seconds."}}, {"@type": "Question", "name": "Can Claude Desktop, Cursor, or n8n call this API directly?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every JudasLabs Actor supports Apify Pay-Per-Event and hosted Streamable HTTP MCP out of the box."}}]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="WluEgm01tvEFHZDQYzS9RyHeMqW_MfYLrIGz1O-HeZk">
+<title>USAspending federal contract cost calculator | JudasLabs</title>
+<meta name="description" content="Estimate the cost of collecting award records by agency, recipient and date for contractor research.">
+<link rel="canonical" href="https://judas-lab.github.io/us-federal-govcon-leads-calculator.html">
+<link rel="stylesheet" href="style.css">
+<style>
+body{overflow-wrap:anywhere}.grid{grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr))}
+.nav,.registry{display:flex;flex-wrap:wrap;gap:8px 18px}.nav a{margin:0}
+.registry{font-size:.93rem;margin:14px 0}.registry span a,footer a{color:#afc5eb}
+.scroll{overflow:auto;max-width:100%}.scroll th,.scroll td{white-space:nowrap}
+.cta{background:#67dfca;color:#0b1020!important;line-height:1.45}.cta:hover{background:#9bf4dd}
+:focus-visible{outline:3px solid #f7ca61;outline-offset:3px}summary{color:var(--accent);cursor:pointer}
+details{margin:16px 0}details .grid{margin-top:12px}.note,small{font-size:.9rem;color:var(--muted)}
+aside{border-top:1px solid var(--border);margin-top:32px;padding-top:14px;font-size:.9rem}
+output{display:block;font-size:1.14rem;color:var(--accent2);font-weight:600;margin:16px 0 8px}
+.grid .card{margin-bottom:0}.card p:last-child{margin-bottom:0}.card h2{margin-top:0}
+@media(max-width:580px){.wrap{padding:14px}.card{padding:15px}h1{font-size:1.65rem}.nav{gap:8px 12px}}
+</style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="index.html">JudasLabs B2B Benchmarks</a>
-      <nav class="nav">
-        <a href="index.html">All Calculators</a>
-        <a href="lemon-squeezy-alternatives-fee-calculator.html">SaaS MoR Fees</a>
-        <a href="llm-api-cost-calculator-2027.html">2027 LLM API Costs</a>
-        <a href="b2b-lead-scraping-roi-calculator.html">B2B Data ROI</a>
-      </nav>
-    </header>
-    
-        <span class="badge">B2B Data Automation ROI</span>
-        <h1>US Federal Contract Awards &amp; Subcontracting Lead Cost Calculator</h1>
-        <p class="sub">Compare enterprise GovCon subscriptions ($5,000+/yr) against on-demand USAspending award extraction at $2.00 per 1,000 awards.</p>
-        <div class="card">
-          <div class="grid">
-            <div>
-              <label for="rows">Records / Leads Needed per Month</label>
-              <input id="rows" type="number" min="100" step="500" value="5000">
-            </div>
-            <div>
-              <label for="hrRate">Team / Va Hourly Cost (USD/hr)</label>
-              <input id="hrRate" type="number" min="5" step="1" value="25">
-            </div>
-          </div>
-          <table>
-            <thead>
-              <tr><th>Acquisition Method</th><th>Time Spent</th><th>Monthly Cost</th><th>Cost per 1,000 Records</th></tr>
-            </thead>
-            <tbody id="roiBody"></tbody>
-          </table>
-          <a class="cta" href="https://apify.com/judaslabs/usaspending-federal-contracts-scraper">Run This Live Public Registry API ($5 Free Monthly Credit) &rarr;</a>
-        </div>
-        <script>
-        const ppeRate = 2.0;
-        function calcRoi() {
-          const r = Math.max(100, parseFloat(document.getElementById('rows').value) || 1000);
-          const hr = Math.max(1, parseFloat(document.getElementById('hrRate').value) || 25);
-          const manualHrs = r / 45.0; // ~45 verified records copy-pasted per hour
-          const manualCost = manualHrs * hr;
-          const brokerCost = r * 0.35; // typical B2B list broker $0.35/lead
-          const headlessCost = (r / 1000.0) * 8.50; // Playwright + residential proxy overhead
-          const ppeCost = (r / 1000.0) * ppeRate;
-          const methods = [
-            { name: "Pure-HTTP Official Registry API (JudasLabs PPE)", hrs: "< 2 mins (Automated)", cost: ppeCost, per1k: ppeRate, win: true },
-            { name: "DIY Headless Browser + Residential Proxies", hrs: "4-6 hrs/mo maintenance", cost: headlessCost, per1k: 8.50, win: false },
-            { name: "Static B2B List Broker CSV", hrs: "1-2 hrs cleanup", cost: brokerCost, per1k: 350.0, win: false },
-            { name: "Manual SDR / VA Copy-Pasting", hrs: manualHrs.toFixed(1) + " hrs/mo", cost: manualCost, per1k: (manualCost / r) * 1000, win: false }
-          ];
-          document.getElementById('roiBody').innerHTML = methods.map(m => `
-            <tr>
-              <td class="${m.win?'win':''}">${m.name} ${m.win?'★':''}</td>
-              <td>${m.hrs}</td>
-              <td class="${m.win?'win':''}">$${m.cost.toFixed(2)} / mo</td>
-              <td>$${m.per1k.toFixed(2)} / 1k</td>
-            </tr>
-          `).join('');
-        }
-        document.getElementById('rows').addEventListener('input', calcRoi);
-        document.getElementById('hrRate').addEventListener('input', calcRoi);
-        calcRoi();
-        </script>
-        
-    <h2>Frequently Asked Questions</h2>
-    <div class="card"><strong>Why do official registry HTTP APIs cost 95% less than browser scrapers?</strong><p style="margin:8px 0 0;color:var(--muted)">Official public JSON endpoints (EU TED, openFDA, CMS NPPES, USAspending, SEC EDGAR) require zero residential proxy bandwidth and run in 128MB containers in under 2 seconds.</p></div><div class="card"><strong>Can Claude Desktop, Cursor, or n8n call this API directly?</strong><p style="margin:8px 0 0;color:var(--muted)">Yes. Every JudasLabs Actor supports Apify Pay-Per-Event and hosted Streamable HTTP MCP out of the box.</p></div>
-    <footer>
-      Updated December 2026 for 2027 pricing schedules. Rates reflect published vendor documentation; verify your exact tier before billing changes.
-      Built by <a href="https://apify.com/judaslabs">JudasLabs B2B Data APIs</a>.
-    </footer>
-  </div>
-</body>
-</html>
+<body><div class="wrap">
+<header><a class="brand" href="./">JudasLabs B2B Benchmarks</a>
+<nav aria-label="Calculator categories" class="nav">
+<a href="./">All calculators</a>
+<a href="./#registry">Public data</a>
+<a href="./#billing">SaaS fees</a>
+<a href="./#models">LLM costs</a>
+</nav></header>
+<main><span class="badge">Public data costs</span>
+<h1>USAspending federal contract cost calculator</h1>
+<p class="sub">Estimate the cost of collecting award records by agency, recipient and date for contractor research.</p>
+<section class="card"><div class="grid"><div><label for="rows">Returned records per month</label><input id="rows" type="number" min="1" step="1" value="5000" required></div><div><label for="tier">Apify plan</label><select id="tier"><option value="0">Free</option><option value="1">Starter</option><option value="2">Scale</option><option value="3">Business</option></select></div><div><label for="runs">Planned runs per month</label><input id="runs" type="number" min="1" step="1" value="1" required></div></div><output id="estimate" aria-live="polite"></output><p id="breakdown" class="note"></p><details><summary>Adjust comparison costs</summary><div class="grid"><div><label for="hrRate">Research cost per hour ($)</label><input id="hrRate" type="number" min="0" step="any" value="25" required></div><div><label for="speed">Records researched per hour</label><input id="speed" type="number" min="1" step="any" value="45" required></div><div><label for="broker">List quote per record ($)</label><input id="broker" type="number" min="0" step="any" value="0.35" required></div><div><label for="browser">Browser automation per 1,000 ($)</label><input id="browser" type="number" min="0" step="any" value="8.5" required></div></div></details><div class="scroll" role="region" aria-label="Cost comparison" tabindex="0"><table><thead><tr><th scope="col">Method</th><th scope="col">Monthly estimate</th><th scope="col">Per 1,000 records</th></tr></thead><tbody id="roiBody"></tbody></table></div><p class="note">Usage before credits. The estimate includes $0.00005 per run and excludes plan subscriptions, tax and downstream tools. Each returned record counts, including repeated results. The other methods use editable examples. Public sources may also offer free downloads.</p></section><section class="card"><h2>Try a small USAspending search</h2><p>Use separate date ranges for repeat exports. An award describes funding already granted. Check open solicitations separately.</p><p class="note">Maximum requested records per run · 5,000. Actual totals depend on the search and the source.</p><a class="cta" href="https://apify.com/judaslabs/usaspending-federal-contracts-scraper">View US federal awards on Apify →</a><p><a class="" href="https://www.usaspending.gov/">Search USAspending directly</a> · <a class="" href="https://apify.com/judaslabs/usaspending-federal-contracts-scraper/pricing">Check Apify pricing</a></p></section><p><a class="" href="https://github.com/Judas-lab/b2b-public-data-mcp">Connect these searches to an MCP client</a></p><noscript>Enable JavaScript to compare the inputs on this page.</noscript>
+<script>
+(function(){
+'use strict';
+
+const el=id=>document.getElementById(id);
+const read=id=>Number(el(id).value);
+const dollars=(n,precision=2)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:precision,maximumFractionDigits:precision});
+function render(id,rows){
+  el(id).innerHTML=rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+
+const controls=Array.from(document.querySelectorAll('input,select'));
+function update(){
+  if(controls.some(c=>!c.validity.valid || !Number.isFinite(Number(c.value)) || Number(c.value)>1e12)){
+    el('estimate').textContent='Check the highlighted inputs. Enter valid numbers up to one trillion.';
+    el('roiBody').innerHTML='';
+    return;
+  }
+const choices=[[2.0, 10000, "https://apify.com/judaslabs/eu-ted-tenders-scraper", "EU TED tenders", "Start with one country and one CPV category. Check deadlines for each lot in the original notice before making a decision.", "https://ted.europa.eu/"], [1.6, 5000, "https://apify.com/judaslabs/fda-510k-recalls-intelligence", "FDA clearances and recalls", "Keep clearance searches and recall searches separate. Review each linked FDA record before using the results.", "https://open.fda.gov/"], [2.0, 1200, "https://apify.com/judaslabs/nppes-npi-doctors-clinics-leads", "US doctors and clinics", "Start with a city, state and specialty. Split larger searches into distinct groups and remove duplicate NPIs. NPI registration alone does not confirm current licensing, contact accuracy or a new practice opening.", "https://download.cms.gov/nppes/NPI_Files.html"], [2.0, 5000, "https://apify.com/judaslabs/usaspending-federal-contracts-scraper", "US federal awards", "Use separate date ranges for repeat exports. An award describes funding already granted. Check open solicitations separately.", "https://www.usaspending.gov/"], [2.0, 5000, "https://apify.com/judaslabs/sec-edgar-filings-insider-scraper", "SEC filings", "Choose a form type and filing window. Open the source document to confirm transaction amounts and prices. This search returns filing details and links.", "https://www.sec.gov/edgar/search/"]];
+    const index=3;
+    const [base,limit,link,label,advice,source]=choices[index];
+    if(el('launch')){
+      el('launch').href=link;el('launch').textContent='View '+label+' on Apify →';
+      el('pricing').href=link+'/pricing'; el('direct').href=source; el('hint').textContent=advice;
+    }
+    const rate=base*[1,0.9,0.8,0.7][read('tier')];
+    const n=read('rows'), runs=Math.max(read('runs'),Math.ceil(n/limit));
+    const starts=runs*0.00005, cost=n*rate/1000+starts, manual=n/read('speed')*read('hrRate');
+    const money=x=>dollars(x, x>0 && x<0.01?5:2);
+    const desc=money(cost)+' in Apify usage · '+runs.toLocaleString('en-US')+' run'+(runs===1?'':'s');
+    el('estimate').textContent=desc+(runs>read('runs')?' (raised to the minimum for the selected volume)':'');
+    const methods=[['JudasLabs via Apify',cost],['Browser automation',n/1000*read('browser')],['List provider',n*read('broker')],['Manual research',manual]];
+    render('roiBody',methods.map(([name,amount])=>[name,money(amount),money(amount*1000/n)]));
+    el('breakdown').textContent=n.toLocaleString('en-US')+' results at '+dollars(rate)+' per 1,000 plus '+dollars(starts,5)+' in start fees. Each run requests up to '+limit.toLocaleString('en-US')+' records.';
+
+}
+controls.forEach(c=>c.addEventListener('input',update));
+controls.forEach(c=>c.addEventListener('change',update));
+update();
+})();
+</script></main>
+<footer>Estimates in USD. Check the plan and event rates before starting a paid run. Calculations stay in this browser.
+<p><a class="" href="privacy.html">Privacy</a> · <a class="" href="extension.html">Registry extension</a> · <a class="" href="https://github.com/Judas-lab/b2b-public-data-mcp">MCP setup</a> · <a class="" href="https://apify.com/judaslabs">JudasLabs on Apify</a></p></footer>
+</div></body></html>
