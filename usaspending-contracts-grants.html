@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search USAspending for federal contracts and grants | JudasLabs</title>
+<meta name="description" content="Compare US software contracts with MIT grant awards using two bounded searches. Match IDs, check legal recipients and avoid counting the same award twice.">
+<link rel="canonical" href="https://judas-lab.github.io/usaspending-contracts-grants.html">
+<meta property="og:title" content="Search USAspending for federal contracts and grants"><meta property="og:description" content="Compare US software contracts with MIT grant awards using two bounded searches. Match IDs, check legal recipients and avoid counting the same award twice."><meta property="og:type" content="article"><meta property="og:url" content="https://judas-lab.github.io/usaspending-contracts-grants.html">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding:1rem}body{background:#0b1120;color:#edf4ff;font:16px/1.6 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}main,header,footer{width:min(100% - 2.3rem,990px);margin:auto}header,nav,.actions,footer{display:flex;align-items:center;gap:12px 23px;flex-wrap:wrap}header,footer{padding:20px 0;justify-content:space-between;border-bottom:1px solid #283952}header>a{font-weight:740;color:#f1f6ff}a{color:#96c6ff;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:3px solid #fbd374;outline-offset:4px}h1,h2,h3{line-height:1.17;letter-spacing:-.03em;text-wrap:balance;margin:.65rem 0}h1{font-size:clamp(2rem,4.6vw,3.2rem);max-width:880px}h2{font-size:1.44rem}h3{font-size:1.12rem}.tag{color:#80e6d3;letter-spacing:.12em;font-weight:750;font-size:.77rem;text-transform:uppercase}.intro{margin:37px 0 20px}.intro p{font-size:1.07rem;max-width:810px}p,dd{color:#c3d1e6;margin:.65rem 0 1.05rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:18px 0 12px}article,aside{padding:clamp(17px,3vw,25px);border:1px solid #344b65;border-radius:16px;background:#121e32;min-width:0}article{display:flex;flex-direction:column;background:linear-gradient(145deg,#112a3b,#121e32 67%)}article:nth-child(2){background:linear-gradient(145deg,#1b2746,#121e32 67%)}article:nth-child(2) .tag{color:#b1ccff}.actions{margin-top:auto;padding-top:17px;font-weight:650;gap:10px 16px;font-size:.91rem}.try{background:#7ce9d3;color:#0b1a2a;border-radius:8px;padding:10px 15px}.try:hover{background:#b0f6e6;text-decoration:none}.note,footer,nav{font-size:.9rem;color:#afc2dd}section{margin:35px 0}aside{margin:24px 0;background:#122135;border-left:4px solid #77dcc9}aside p,article p:last-child{margin-bottom:0}summary{cursor:pointer;color:#add0ff;font-weight:600;padding:8px 0}details[open] summary{color:#7ce9d3}pre{background:#0a1424;border-radius:8px;padding:14px;white-space:pre-wrap;font-size:.86rem;margin:4px 0;overflow-wrap:anywhere}dl{margin-top:16px}dl div{display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:12px;padding:12px 0;border-bottom:1px solid #283952}dd{margin:0}dt code{color:#81e6d4}section details{border-bottom:1px solid #283952;padding:5px 0}ol{list-style:none;display:flex;gap:8px 24px;flex-wrap:wrap;padding:0;font-size:.91rem;color:#c9d9f5}li span{margin-right:6px;font-variant-numeric:tabular-nums;color:#77dfcc;font-weight:680}footer{border-top:1px solid #283952;border-bottom:0;padding:22px 0 38px}footer nav{gap:7px 16px}@media(max-width:700px){.pair,dl div{grid-template-columns:minmax(0,1fr)}dl div{gap:4px}header,nav{gap:7px 14px}.intro{margin-top:24px}ol{display:grid;gap:3px}article .actions{font-size:.88rem}}
+</style></head>
+<body><header><a href="./">JudasLabs</a><nav aria-label="Main"><a href="./#guides">All guides</a><a href="us-federal-govcon-leads-calculator.html">Cost calculator</a><a href="https://www.usaspending.gov/">USAspending ↗</a></nav></header>
+<main><div class="intro"><span class="tag">USAspending · Search guide</span><h1>Search USAspending for federal contracts and grants</h1><p>Choose a keyword to research which agencies buy a service. Choose a recipient name to investigate grants to an institution. Before comparing amounts, check the award category, date window and reporting basis.</p></div>
+<ol><li><span>01</span> Select an award type</li><li><span>02</span> Check recipient and agency</li><li><span>03</span> Compare award IDs</li></ol>
+<div class="pair"><article id="find-us-federal-software-contracts-from-the-last-90-days"><span class="tag">Example 01</span>
+<h2>Federal software contracts</h2><p>The software search targets contract activity over 90 days. Use previous awards to identify buyers and check for open solicitations separately.</p>
+<details><summary>View input JSON</summary><pre><code>{
+  &quot;awardCategory&quot;: &quot;contracts&quot;,
+  &quot;keywords&quot;: [
+    &quot;software&quot;
+  ],
+  &quot;sortBy&quot;: &quot;Award Amount&quot;,
+  &quot;lookbackDays&quot;: 90,
+  &quot;maxItems&quot;: 5
+}</code></pre></details>
+<div class="actions"><a class="try" href="./#try-find-us-federal-software-contracts-from-the-last-90-days">Try sample CSV</a><a href="https://apify.com/judaslabs/usaspending-federal-contracts-scraper/examples/find-us-federal-software-contracts-from-the-last-90-days">Apify example ↗</a></div>
+</article>
+<article id="find-mit-federal-grants-on-usaspending"><span class="tag">Example 02</span>
+<h2>Federal research grants to MIT</h2><p>The grant search uses the full recipient name over 365 days. Confirm the recipient identifier before grouping affiliated entities.</p>
+<details><summary>View input JSON</summary><pre><code>{
+  &quot;awardCategory&quot;: &quot;grants&quot;,
+  &quot;recipientName&quot;: &quot;MASSACHUSETTS INSTITUTE OF TECHNOLOGY&quot;,
+  &quot;sortBy&quot;: &quot;Award Amount&quot;,
+  &quot;lookbackDays&quot;: 365,
+  &quot;keywords&quot;: [],
+  &quot;maxItems&quot;: 5
+}</code></pre></details>
+<div class="actions"><a class="try" href="./#try-find-mit-federal-grants-on-usaspending">Try sample CSV</a><a href="https://apify.com/judaslabs/usaspending-federal-contracts-scraper/examples/find-mit-federal-grants-on-usaspending">Apify example ↗</a></div>
+</article></div>
+<p class="note">Each preview uses fictional data in your browser. Both presets request up to five results. Opening an example does not run it. Check <a href="us-federal-govcon-leads-calculator.html">estimated costs</a> and current Apify pricing before a live run.</p>
+<aside><span class="tag">Worked example</span><h2>An award increases between exports</h2><p>A fictional award appears as $100,000 in one export and $120,000 in the next. If the ID and amount definition match, the later snapshot shows a $20,000 increase. Adding the two snapshots would double count the original award. Review transactions before interpreting the change.</p></aside>
+<section><h2>What to check in the export</h2><dl><div><dt><code>awardId</code></dt><dd>Preserve the identifier when refreshing a sheet so amendments can be reviewed.</dd></div><div><dt><code>recipientName</code></dt><dd>Check the legal recipient and distinguish prime awards from subawards.</dd></div><div><dt><code>awardAmountUsd</code></dt><dd>Keep the measure and period with each amount. Compare outlays separately when studying payments.</dd></div></dl><p>Check the award ID and reporting period before comparing amounts. An award value is not a payment record. <a href="https://www.usaspending.gov/">Check USAspending ↗</a></p></section>
+<section><h2>Common questions</h2><details><summary>How do I find recently awarded federal software contracts?</summary><p>The example searches USAspending contracts for software over 90 days. It sorts by Award Amount and requests up to five results.</p></details>
+<details><summary>Are these opportunities still open for bids?</summary><p>USAspending reports awards. Use these results to research past buyers and recipients. Look up a current solicitation separately to verify whether bids are still open.</p></details>
+<details><summary>Can I total the award amounts as payments?</summary><p>An award amount and a payment are different measures. Check the award ID, modifications, reporting period and outlays before building a spending total.</p></details>
+<details><summary>How does the MIT grant example identify the recipient?</summary><p>The preset uses the full name MASSACHUSETTS INSTITUTE OF TECHNOLOGY, the grants category and a 365-day window. It leaves keywords empty and requests up to five results by award amount.</p></details>
+<details><summary>Does a name match prove a grant belongs to MIT?</summary><p>Check the recipient identifier and the legal name on each USAspending award. Related entities can have similar names. Review subawards separately if they matter to your analysis.</p></details>
+<details><summary>How can I compare two grant exports?</summary><p>Match award IDs first and flag changes to existing awards. Check the transaction history before adding amounts. Five results do not represent all funding received by an institution.</p></details></section>
+</main><footer><nav aria-label="More guides"><a href="npi-clinic-provider-search.html">CMS NPPES</a><a href="ted-notices-by-country-cpv.html">EU TED</a><a href="sec-edgar-8-k-10-q-search.html">SEC EDGAR</a><a href="openfda-clearances-recalls.html">openFDA</a></nav><a href="privacy.html">Privacy</a></footer></body></html>
