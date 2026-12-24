@@ -20,12 +20,22 @@ aside{border-top:1px solid var(--border);margin-top:32px;padding-top:14px;font-s
 output{display:block;font-size:1.14rem;color:var(--accent2);font-weight:600;margin:16px 0 8px}
 .grid .card{margin-bottom:0}.card p:last-child{margin-bottom:0}.card h2{margin-top:0}
 @media(max-width:580px){.wrap{padding:14px}.card{padding:15px}h1{font-size:1.65rem}.nav{gap:8px 12px}}
+
+#try-data{margin:26px 0 30px;padding:clamp(15px,3vw,28px);border:1px solid #38546e;border-radius:18px;background:linear-gradient(120deg,#102538,#101a2f 58%);color:#eef5ff;scroll-margin:16px}
+#try-data *{box-sizing:border-box}#try-data h2{margin:6px 0 10px;font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2}#try-data p{margin:8px 0 12px;line-height:1.5}#try-data .jtag{color:#79e6d1;letter-spacing:.12em;font-size:.75rem;font-weight:750;text-transform:uppercase}
+#try-data .jnote{color:#b9cbe1;font-size:.9rem}#try-data .jlayout{display:grid;grid-template-columns:minmax(235px,1fr) minmax(0,1.72fr);gap:24px;margin-top:18px}#try-data .jlayout>div{min-width:0}
+#try-data label{display:block;margin:0 0 10px;color:#dbe9fa;font-size:.91rem;font-weight:600}#try-data :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;min-width:0;color:#f4f8ff;background:#0b1527;border:1px solid #47617d;border-radius:8px;font:inherit;font-weight:400;margin:5px 0 0;padding:9px 10px;min-height:42px}#try-data textarea{font:13px/1.45 ui-monospace,monospace;resize:vertical;min-height:135px}#try-data [hidden]{display:none!important}
+#try-data .jchecks,#try-data .jactions{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;margin:10px 0}#try-data .jchecks label{font-size:.85rem;display:flex;align-items:center;gap:6px;margin:0;font-weight:400}#try-data input[type=checkbox]{width:16px;height:16px;accent-color:#63dfc8;margin:0}
+#try-data button,#try-data .jvisit{display:inline-flex;align-items:center;justify-content:center;min-height:41px;padding:9px 14px;margin:0;border-radius:8px;font:inherit;font-size:.9rem;font-weight:650;cursor:pointer;text-decoration:none;background:#1d344d;border:1px solid #466585;color:#ecf5ff;line-height:1.4;width:auto}#try-data .jvisit{background:#7ce9d3;color:#081928;border-color:#7ce9d3}#try-data button:hover,#try-data .jvisit:hover{filter:brightness(1.14)}#try-data button:disabled{opacity:.6;cursor:default}
+#try-data .jscroll{overflow:auto;border:1px solid #36516e;border-radius:10px;background:#0c182a}#try-data table{width:100%;border-collapse:collapse;margin:0;font-size:.85rem;text-align:left}#try-data th,#try-data td{white-space:nowrap;padding:10px 12px;border:0;border-bottom:1px solid #253951;text-align:left;color:#e8f1ff}#try-data th{font:600 .81rem ui-monospace,monospace;background:#1b3047;color:#b9d6f4}#try-data tr:last-child td{border:0}#try-data #jcount{margin:0 0 8px;color:#78e7d3;font-weight:650}#try-data #jerror{color:#ffcd92;font-size:.91rem}#try-data #jerror:empty,#try-data #jmsg:empty{margin:0}#try-data summary{color:#a4cdff}#try-data .jfoot{margin-top:16px;padding-top:10px;border-top:1px solid #37506a}
+@media(max-width:780px){#try-data .jlayout{grid-template-columns:minmax(0,1fr);gap:10px}#try-data .jactions{gap:8px}#try-data select{font-size:1rem}#try-data .jactions button{flex:1 1 auto}}
 </style>
 </head>
 <body><div class="wrap">
 <header><a class="brand" href="./">JudasLabs B2B Benchmarks</a>
 <nav aria-label="Calculator categories" class="nav">
 <a href="./">All calculators</a>
+<a href="#try-data">Free demo</a>
 <a href="./#registry">Public data</a>
 <a href="./#billing">SaaS fees</a>
 <a href="./#models">LLM costs</a>
@@ -33,7 +43,374 @@ output{display:block;font-size:1.14rem;color:var(--accent2);font-weight:600;marg
 <main>
 <h1>Public data, SaaS fee and LLM cost calculators</h1>
 <p class="sub">Compare the costs of collecting public records, processing subscriptions and running AI models. Use the calculators without an account.</p>
-<h2>Public datasets on Apify</h2><div class="grid"><section class="card"><span class="badge">CMS NPPES</span><h2><a class="" href="https://apify.com/judaslabs/nppes-npi-doctors-clinics-leads">US doctors and clinics</a></h2><p class="note">USD 1.40–2.00 per 1,000 results, plus a start fee. Rates vary by plan.</p><a class="" href="us-doctor-clinic-npi-leads-calculator.html">Estimate costs</a> · <a class="" href="https://apify.com/judaslabs/nppes-npi-doctors-clinics-leads">View on Apify →</a></section><section class="card"><span class="badge">TED</span><h2><a class="" href="https://apify.com/judaslabs/eu-ted-tenders-scraper">EU TED tenders</a></h2><p class="note">USD 1.40–2.00 per 1,000 results, plus a start fee. Rates vary by plan.</p><a class="" href="eu-public-tenders-lead-cost-calculator.html">Estimate costs</a> · <a class="" href="https://apify.com/judaslabs/eu-ted-tenders-scraper">View on Apify →</a></section><section class="card"><span class="badge">SEC EDGAR</span><h2><a class="" href="https://apify.com/judaslabs/sec-edgar-filings-insider-scraper">SEC filings</a></h2><p class="note">USD 1.40–2.00 per 1,000 results, plus a start fee. Rates vary by plan.</p><a class="" href="sec-edgar-8k-research-automation-calculator.html">Estimate costs</a> · <a class="" href="https://apify.com/judaslabs/sec-edgar-filings-insider-scraper">View on Apify →</a></section><section class="card"><span class="badge">USAspending</span><h2><a class="" href="https://apify.com/judaslabs/usaspending-federal-contracts-scraper">US federal awards</a></h2><p class="note">USD 1.40–2.00 per 1,000 results, plus a start fee. Rates vary by plan.</p><a class="" href="us-federal-govcon-leads-calculator.html">Estimate costs</a> · <a class="" href="https://apify.com/judaslabs/usaspending-federal-contracts-scraper">View on Apify →</a></section><section class="card"><span class="badge">openFDA</span><h2><a class="" href="https://apify.com/judaslabs/fda-510k-recalls-intelligence">FDA clearances and recalls</a></h2><p class="note">USD 1.12–1.60 per 1,000 results, plus a start fee. Rates vary by plan.</p><a class="" href="fda-510k-medical-device-leads-calculator.html">Estimate costs</a> · <a class="" href="https://apify.com/judaslabs/fda-510k-recalls-intelligence">View on Apify →</a></section></div><h2 id="registry">Public data costs</h2><div class="grid"><div class="card"><strong><a class="" href="b2b-lead-scraping-roi-calculator.html">B2B public data cost calculator</a></strong><p class="note">Pick a registry and compare the cost of exported records, a list quote and manual research.</p></div><div class="card"><strong><a class="" href="eu-public-tenders-lead-cost-calculator.html">EU tender monitoring cost calculator</a></strong><p class="note">Filter public notices by procurement category and country. Compare the cost of following an active shortlist with manual searches.</p></div><div class="card"><strong><a class="" href="fda-510k-medical-device-leads-calculator.html">FDA 510(k) and recall monitoring cost calculator</a></strong><p class="note">Estimate the cost of collecting clearance records or recall reports for a device category over time.</p></div><div class="card"><strong><a class="" href="us-doctor-clinic-npi-leads-calculator.html">US doctor and clinic list cost calculator</a></strong><p class="note">Compare the cost of collecting NPPES records by specialty and location with a list quote or manual research.</p></div><div class="card"><strong><a class="" href="us-federal-govcon-leads-calculator.html">USAspending federal contract cost calculator</a></strong><p class="note">Estimate the cost of collecting award records by agency, recipient and date for contractor research.</p></div><div class="card"><strong><a class="" href="sec-edgar-8k-research-automation-calculator.html">SEC EDGAR filing search cost calculator</a></strong><p class="note">Plan a monthly budget for 8-K notices, Form 4 filings or annual report searches.</p></div><div class="card"><strong><a class="" href="http-vs-playwright-scraping-margin-calculator.html">Browser automation vs registry API cost calculator</a></strong><p class="note">Enter your own browser automation cost per 1,000 records. Compare it with a managed public data export.</p></div></div><h2 id="billing">SaaS payment fees</h2><div class="grid"><div class="card"><strong><a class="" href="lemon-squeezy-alternatives-fee-calculator.html">Lemon Squeezy alternatives fee calculator</a></strong><p class="note">Estimate what five alternative payment providers would cost for the same monthly orders.</p></div><div class="card"><strong><a class="" href="creem-vs-paddle-fee-calculator.html">Creem vs Paddle fee calculator</a></strong><p class="note">Compare the impact of each provider’s percentage and fixed fees at your order size.</p></div><div class="card"><strong><a class="" href="polar-vs-paddle-fee-calculator.html">Polar vs Paddle payout calculator</a></strong><p class="note">Model net receipts for different transaction rates and volumes.</p></div><div class="card"><strong><a class="" href="creem-vs-stripe-tax-calculator.html">Creem vs Stripe Billing and Tax calculator</a></strong><p class="note">Estimate the effect of bundling processing and billing. Update the combined Stripe rate for your own setup.</p></div><div class="card"><strong><a class="" href="gumroad-vs-creem-fee-calculator.html">Gumroad vs Creem and Paddle fee calculator</a></strong><p class="note">Use your actual Gumroad rate, including any extra processing fees, to estimate the annual difference.</p></div><div class="card"><strong><a class="" href="micro-saas-9-dollar-plan-fee-calculator.html">USD 9 micro-SaaS plan fee calculator</a></strong><p class="note">See how much of a USD 9 monthly subscription goes to fixed charges and percentage fees across five example plans.</p></div><div class="card"><strong><a class="" href="micro-saas-19-dollar-plan-fee-calculator.html">USD 19 micro-SaaS plan fee calculator</a></strong><p class="note">See how much of a USD 19 monthly subscription goes to fixed charges and percentage fees across five example plans.</p></div><div class="card"><strong><a class="" href="micro-saas-29-dollar-plan-fee-calculator.html">USD 29 micro-SaaS plan fee calculator</a></strong><p class="note">See how much of a USD 29 monthly subscription goes to fixed charges and percentage fees across five example plans.</p></div><div class="card"><strong><a class="" href="micro-saas-49-dollar-plan-fee-calculator.html">USD 49 micro-SaaS plan fee calculator</a></strong><p class="note">See how much of a USD 49 monthly subscription goes to fixed charges and percentage fees across five example plans.</p></div><div class="card"><strong><a class="" href="micro-saas-99-dollar-plan-fee-calculator.html">USD 99 micro-SaaS plan fee calculator</a></strong><p class="note">See how much of a USD 99 monthly subscription goes to fixed charges and percentage fees across five example plans.</p></div><div class="card"><strong><a class="" href="chrome-extension-payment-fee-calculator.html">Chrome extension payment fee calculator</a></strong><p class="note">Model payment fees for a paid extension. Count paid orders only, excluding free installs.</p></div><div class="card"><strong><a class="" href="annual-vs-monthly-saas-fee-savings-calculator.html">Annual vs monthly billing fee calculator</a></strong><p class="note">Compare a single annual payment with twelve monthly payments at the same annual subscription price.</p></div></div><h2 id="models">LLM costs</h2><div class="grid"><div class="card"><strong><a class="" href="llm-api-cost-calculator-2027.html">LLM token cost calculator for 2027 planning</a></strong><p class="note">Enter your provider’s input and output prices. Compare one month of calls across sample budgets.</p></div><div class="card"><strong><a class="" href="gemini-flash-2027-price-increase-calculator.html">Gemini Flash price change calculator</a></strong><p class="note">Model what doubling a token rate would cost. Replace the example rates with your own before comparing plans.</p></div><div class="card"><strong><a class="" href="ai-saas-token-margin-calculator.html">AI SaaS inference cost per customer</a></strong><p class="note">Estimate monthly inference spend per active customer. Include follow-up messages in the call count.</p></div><div class="card"><strong><a class="" href="batch-vs-realtime-llm-cost-calculator.html">Batch vs real-time inference calculator</a></strong><p class="note">Compare a percentage discount for batch jobs against the cost of running each call immediately.</p></div><div class="card"><strong><a class="" href="rag-document-parsing-token-cost-calculator.html">RAG and PDF extraction cost calculator</a></strong><p class="note">Include retrieved chunks and prompts in the input count. Model one call per document or per chunk.</p></div><div class="card"><strong><a class="" href="ai-customer-support-agent-token-calculator.html">AI support ticket cost calculator</a></strong><p class="note">Estimate the cost of drafting replies. Multiply monthly tickets by the average number of calls per ticket.</p></div><div class="card"><strong><a class="" href="b2b-lead-enrichment-llm-cost-calculator.html">B2B lead enrichment token cost calculator</a></strong><p class="note">Compare token costs per 1,000 calls. Price registry data separately using the linked calculators.</p></div><div class="card"><strong><a class="" href="mcp-agent-tool-call-cost-calculator.html">MCP agent token budget calculator</a></strong><p class="note">Enter the total number of model calls across tool-use steps. External tool fees are separate.</p></div><div class="card"><strong><a class="" href="sec-8k-filing-analyzer-token-cost-calculator.html">SEC EDGAR 8-K and 10-K analysis cost calculator</a></strong><p class="note">Estimate the token cost of summarizing filings. Include both the filing excerpts and your prompt.</p></div><div class="card"><strong><a class="" href="flash-lite-vs-frontier-routing-calculator.html">Model routing cost calculator</a></strong><p class="note">Estimate the effect of splitting requests between low-cost and higher-cost models at the same workload.</p></div></div><aside>NEW • EuroLedger Local (2027 EU E-Invoicing &amp; ISO 20022 Workstation) · 100% Browser-Local CAMT.053, XRechnung 3.0, ZUGFeRD PDF/A-3 &amp; SEPA pain.001 — <a class="" href="euroledger/">Launch English</a> | <a class="" href="euroledger/de/">Deutsch (E-Rechnung 2027)</a> | <a class="" href="euroledger/fr/">Français (Factur-X)</a></aside></main>
+<section id="try-data" aria-labelledby="jtitle" hidden>
+<div class="jtag">Free demo · 5 registries · 10 examples</div>
+<h2 id="jtitle">Preview a public data export</h2>
+<p>Pick a search, try removing duplicates and download a sample CSV. Everything runs in this browser with fictional records. No sign-in, API call or charge.</p>
+<label>Choose a use case<select id="jcase"><option value="0">Find dental clinics in Austin by NPI</option><option value="1">Find dermatologists in New York City by NPI</option><option value="2">Find German IT services notices on TED</option><option value="3">Find French construction notices on TED</option><option value="4">Find FDA 510(k) decisions for ultrasound devices</option><option value="5">Check FDA food recalls for Listeria</option><option value="6">Find US federal software contracts from the last 90 days</option><option value="7">Find MIT federal grants on USAspending</option><option value="8">Find share repurchase disclosures in SEC 8-K filings</option><option value="9">Find Apple 10-Q filings in SEC EDGAR</option></select></label>
+<p id="jgoal" class="jnote"></p>
+<div class="jlayout"><div>
+<label><span id="jla"></span><input id="ja" maxlength="120" autocomplete="off" spellcheck="false"></label>
+<label id="jsecond"><span id="jlb"></span><input id="jb" maxlength="120" autocomplete="off" spellcheck="false"></label>
+<label>Result limit<select id="jn"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<p class="jnote">Edits update the Actor input JSON. The sample records stay fictional and fixed for each example.</p>
+<p id="jerror" role="alert"></p><div class="jactions"><button id="jcopy" type="button">Copy input JSON</button><button id="jreset" type="button">Reset</button></div>
+<p class="jnote" id="jmsg" role="status"></p>
+<details id="jdetail"><summary>View input JSON</summary><textarea id="jout" aria-label="Actor input JSON" rows="10" readonly spellcheck="false"></textarea></details>
+</div><div>
+<div class="jtag" id="jsource"></div>
+<div class="jchecks"><label><input type="checkbox" id="junique" checked>Remove duplicate IDs</label><label><input type="checkbox" id="jseen">Skip previously saved ID</label></div>
+<p id="jcount" aria-live="polite"></p>
+<div class="jscroll" tabindex="0" role="region" aria-label="Scrollable sample results"><table id="jtable" aria-label="Fictional records with selected output fields"></table></div>
+<p class="jnote">Sample only. ID B repeats and ID A represents a saved record. These two filters apply only to the sample CSV.</p>
+<div class="jactions"><button id="jexport" type="button">Download sample CSV</button><a id="jcost">Estimate costs</a></div>
+<p class="jnote" id="jtip"></p></div></div>
+<div class="jfoot"><div class="jactions"><a id="jvisit" class="jvisit">View on Apify →</a><a href="https://github.com/Judas-lab/b2b-public-data-mcp">MCP setup guide</a></div>
+<p class="jnote">For live records, review the Actor’s pricing, paste the JSON into its input editor and check the filters first. Opening a listing does not start a run. Live runs may incur charges.</p></div>
+</section>
+<h2>Public datasets on Apify</h2><div class="grid"><section class="card"><span class="badge">CMS NPPES</span><h2><a class="" href="https://apify.com/judaslabs/nppes-npi-doctors-clinics-leads">US doctors and clinics</a></h2><p class="note">USD 1.40–2.00 per 1,000 results, plus a start fee. Rates vary by plan.</p><a href="#try-find-dental-clinics-in-austin-by-npi">Try sample</a> · <a class="" href="us-doctor-clinic-npi-leads-calculator.html">Estimate costs</a> · <a class="" href="https://apify.com/judaslabs/nppes-npi-doctors-clinics-leads">View on Apify →</a></section><section class="card"><span class="badge">TED</span><h2><a class="" href="https://apify.com/judaslabs/eu-ted-tenders-scraper">EU TED tenders</a></h2><p class="note">USD 1.40–2.00 per 1,000 results, plus a start fee. Rates vary by plan.</p><a href="#try-find-german-it-services-notices-on-ted">Try sample</a> · <a class="" href="eu-public-tenders-lead-cost-calculator.html">Estimate costs</a> · <a class="" href="https://apify.com/judaslabs/eu-ted-tenders-scraper">View on Apify →</a></section><section class="card"><span class="badge">SEC EDGAR</span><h2><a class="" href="https://apify.com/judaslabs/sec-edgar-filings-insider-scraper">SEC filings</a></h2><p class="note">USD 1.40–2.00 per 1,000 results, plus a start fee. Rates vary by plan.</p><a href="#try-find-share-repurchase-disclosures-in-sec-8-k-filings">Try sample</a> · <a class="" href="sec-edgar-8k-research-automation-calculator.html">Estimate costs</a> · <a class="" href="https://apify.com/judaslabs/sec-edgar-filings-insider-scraper">View on Apify →</a></section><section class="card"><span class="badge">USAspending</span><h2><a class="" href="https://apify.com/judaslabs/usaspending-federal-contracts-scraper">US federal awards</a></h2><p class="note">USD 1.40–2.00 per 1,000 results, plus a start fee. Rates vary by plan.</p><a href="#try-find-us-federal-software-contracts-from-the-last-90-days">Try sample</a> · <a class="" href="us-federal-govcon-leads-calculator.html">Estimate costs</a> · <a class="" href="https://apify.com/judaslabs/usaspending-federal-contracts-scraper">View on Apify →</a></section><section class="card"><span class="badge">openFDA</span><h2><a class="" href="https://apify.com/judaslabs/fda-510k-recalls-intelligence">FDA clearances and recalls</a></h2><p class="note">USD 1.12–1.60 per 1,000 results, plus a start fee. Rates vary by plan.</p><a href="#try-find-fda-510-k-decisions-for-ultrasound-devices">Try sample</a> · <a class="" href="fda-510k-medical-device-leads-calculator.html">Estimate costs</a> · <a class="" href="https://apify.com/judaslabs/fda-510k-recalls-intelligence">View on Apify →</a></section></div><h2 id="registry">Public data costs</h2><div class="grid"><div class="card"><strong><a class="" href="b2b-lead-scraping-roi-calculator.html">B2B public data cost calculator</a></strong><p class="note">Pick a registry and compare the cost of exported records, a list quote and manual research.</p></div><div class="card"><strong><a class="" href="eu-public-tenders-lead-cost-calculator.html">EU tender monitoring cost calculator</a></strong><p class="note">Filter public notices by procurement category and country. Compare the cost of following an active shortlist with manual searches.</p></div><div class="card"><strong><a class="" href="fda-510k-medical-device-leads-calculator.html">FDA 510(k) and recall monitoring cost calculator</a></strong><p class="note">Estimate the cost of collecting clearance records or recall reports for a device category over time.</p></div><div class="card"><strong><a class="" href="us-doctor-clinic-npi-leads-calculator.html">US doctor and clinic list cost calculator</a></strong><p class="note">Compare the cost of collecting NPPES records by specialty and location with a list quote or manual research.</p></div><div class="card"><strong><a class="" href="us-federal-govcon-leads-calculator.html">USAspending federal contract cost calculator</a></strong><p class="note">Estimate the cost of collecting award records by agency, recipient and date for contractor research.</p></div><div class="card"><strong><a class="" href="sec-edgar-8k-research-automation-calculator.html">SEC EDGAR filing search cost calculator</a></strong><p class="note">Plan a monthly budget for 8-K notices, Form 4 filings or annual report searches.</p></div><div class="card"><strong><a class="" href="http-vs-playwright-scraping-margin-calculator.html">Browser automation vs registry API cost calculator</a></strong><p class="note">Enter your own browser automation cost per 1,000 records. Compare it with a managed public data export.</p></div></div><h2 id="billing">SaaS payment fees</h2><div class="grid"><div class="card"><strong><a class="" href="lemon-squeezy-alternatives-fee-calculator.html">Lemon Squeezy alternatives fee calculator</a></strong><p class="note">Estimate what five alternative payment providers would cost for the same monthly orders.</p></div><div class="card"><strong><a class="" href="creem-vs-paddle-fee-calculator.html">Creem vs Paddle fee calculator</a></strong><p class="note">Compare the impact of each provider’s percentage and fixed fees at your order size.</p></div><div class="card"><strong><a class="" href="polar-vs-paddle-fee-calculator.html">Polar vs Paddle payout calculator</a></strong><p class="note">Model net receipts for different transaction rates and volumes.</p></div><div class="card"><strong><a class="" href="creem-vs-stripe-tax-calculator.html">Creem vs Stripe Billing and Tax calculator</a></strong><p class="note">Estimate the effect of bundling processing and billing. Update the combined Stripe rate for your own setup.</p></div><div class="card"><strong><a class="" href="gumroad-vs-creem-fee-calculator.html">Gumroad vs Creem and Paddle fee calculator</a></strong><p class="note">Use your actual Gumroad rate, including any extra processing fees, to estimate the annual difference.</p></div><div class="card"><strong><a class="" href="micro-saas-9-dollar-plan-fee-calculator.html">USD 9 micro-SaaS plan fee calculator</a></strong><p class="note">See how much of a USD 9 monthly subscription goes to fixed charges and percentage fees across five example plans.</p></div><div class="card"><strong><a class="" href="micro-saas-19-dollar-plan-fee-calculator.html">USD 19 micro-SaaS plan fee calculator</a></strong><p class="note">See how much of a USD 19 monthly subscription goes to fixed charges and percentage fees across five example plans.</p></div><div class="card"><strong><a class="" href="micro-saas-29-dollar-plan-fee-calculator.html">USD 29 micro-SaaS plan fee calculator</a></strong><p class="note">See how much of a USD 29 monthly subscription goes to fixed charges and percentage fees across five example plans.</p></div><div class="card"><strong><a class="" href="micro-saas-49-dollar-plan-fee-calculator.html">USD 49 micro-SaaS plan fee calculator</a></strong><p class="note">See how much of a USD 49 monthly subscription goes to fixed charges and percentage fees across five example plans.</p></div><div class="card"><strong><a class="" href="micro-saas-99-dollar-plan-fee-calculator.html">USD 99 micro-SaaS plan fee calculator</a></strong><p class="note">See how much of a USD 99 monthly subscription goes to fixed charges and percentage fees across five example plans.</p></div><div class="card"><strong><a class="" href="chrome-extension-payment-fee-calculator.html">Chrome extension payment fee calculator</a></strong><p class="note">Model payment fees for a paid extension. Count paid orders only, excluding free installs.</p></div><div class="card"><strong><a class="" href="annual-vs-monthly-saas-fee-savings-calculator.html">Annual vs monthly billing fee calculator</a></strong><p class="note">Compare a single annual payment with twelve monthly payments at the same annual subscription price.</p></div></div><h2 id="models">LLM costs</h2><div class="grid"><div class="card"><strong><a class="" href="llm-api-cost-calculator-2027.html">LLM token cost calculator for 2027 planning</a></strong><p class="note">Enter your provider’s input and output prices. Compare one month of calls across sample budgets.</p></div><div class="card"><strong><a class="" href="gemini-flash-2027-price-increase-calculator.html">Gemini Flash price change calculator</a></strong><p class="note">Model what doubling a token rate would cost. Replace the example rates with your own before comparing plans.</p></div><div class="card"><strong><a class="" href="ai-saas-token-margin-calculator.html">AI SaaS inference cost per customer</a></strong><p class="note">Estimate monthly inference spend per active customer. Include follow-up messages in the call count.</p></div><div class="card"><strong><a class="" href="batch-vs-realtime-llm-cost-calculator.html">Batch vs real-time inference calculator</a></strong><p class="note">Compare a percentage discount for batch jobs against the cost of running each call immediately.</p></div><div class="card"><strong><a class="" href="rag-document-parsing-token-cost-calculator.html">RAG and PDF extraction cost calculator</a></strong><p class="note">Include retrieved chunks and prompts in the input count. Model one call per document or per chunk.</p></div><div class="card"><strong><a class="" href="ai-customer-support-agent-token-calculator.html">AI support ticket cost calculator</a></strong><p class="note">Estimate the cost of drafting replies. Multiply monthly tickets by the average number of calls per ticket.</p></div><div class="card"><strong><a class="" href="b2b-lead-enrichment-llm-cost-calculator.html">B2B lead enrichment token cost calculator</a></strong><p class="note">Compare token costs per 1,000 calls. Price registry data separately using the linked calculators.</p></div><div class="card"><strong><a class="" href="mcp-agent-tool-call-cost-calculator.html">MCP agent token budget calculator</a></strong><p class="note">Enter the total number of model calls across tool-use steps. External tool fees are separate.</p></div><div class="card"><strong><a class="" href="sec-8k-filing-analyzer-token-cost-calculator.html">SEC EDGAR 8-K and 10-K analysis cost calculator</a></strong><p class="note">Estimate the token cost of summarizing filings. Include both the filing excerpts and your prompt.</p></div><div class="card"><strong><a class="" href="flash-lite-vs-frontier-routing-calculator.html">Model routing cost calculator</a></strong><p class="note">Estimate the effect of splitting requests between low-cost and higher-cost models at the same workload.</p></div></div><aside>NEW • EuroLedger Local (2027 EU E-Invoicing &amp; ISO 20022 Workstation) · 100% Browser-Local CAMT.053, XRechnung 3.0, ZUGFeRD PDF/A-3 &amp; SEPA pain.001 — <a class="" href="euroledger/">Launch English</a> | <a class="" href="euroledger/de/">Deutsch (E-Rechnung 2027)</a> | <a class="" href="euroledger/fr/">Français (Factur-X)</a></aside></main>
 <footer>Estimates in USD. Check the plan and event rates before starting a paid run. Calculations stay in this browser.
 <p><a class="" href="privacy.html">Privacy</a> · <a class="" href="extension.html">Registry extension</a> · <a class="" href="https://github.com/Judas-lab/b2b-public-data-mcp">MCP setup</a> · <a class="" href="https://apify.com/judaslabs">JudasLabs on Apify</a></p></footer>
-</div></body></html>
+</div><script>
+(function(cases,specs,makeInput,fakeRows,keepRows,toCSV){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  let current,tableRows;
+  function render(){
+    const spec=specs[current.s];
+    $('jmsg').textContent=''; $('jerror').textContent='';
+    try{const input=makeInput(current,[$('ja').value,$('jb').value],$('jn').value);$('jout').value=JSON.stringify(input,null,2);$('jcopy').disabled=false}
+    catch(error){$('jout').value='';$('jerror').textContent=error.message;$('jcopy').disabled=true}
+    const rows=keepRows(fakeRows(Number($('jcase').value)),$('junique').checked,$('jseen').checked,Number($('jn').value));
+    tableRows=[spec.keys,...rows];
+    $('jcount').textContent='4 input rows → '+rows.length+' export '+(rows.length===1?'row':'rows');
+    const table=$('jtable');table.replaceChildren();
+    const head=table.createTHead(),body=table.createTBody();
+    tableRows.forEach((r,n)=>{const tr=(n?body:head).insertRow();r.forEach(value=>{const cell=document.createElement(n?'td':'th');if(!n)cell.scope='col';cell.textContent=value;tr.append(cell)})});
+  }
+  function load(i){
+    current=cases[i];const spec=specs[current.s];$('jcase').value=String(i);
+    $('jgoal').textContent=current.goal;$('jsource').textContent=spec.source+' · Sample data';
+    $('jtip').textContent=spec.note;$('jcost').href=spec.calc;$('jvisit').href=spec.url;
+    $('jsecond').hidden=current.fields.length<2;$('jb').value='';
+    current.fields.forEach(([label,key],index)=>{const letter=index?'b':'a';$('jl'+letter).textContent=label;$('j'+letter).value=String(current.input[key])});
+    $('jn').value=String(current.input.maxItems);$('junique').checked=true;$('jseen').checked=false;render();
+  }
+  function fromHash(){
+    const idx=cases.findIndex(c=>'#try-'+c.slug===location.hash);
+    if(idx>=0){load(idx);$('try-data').scrollIntoView({block:'start'})}
+    else if(location.hash==='#try-data')$('try-data').scrollIntoView({block:'start'});
+  }
+  for(const id of ['ja','jb','jn','junique','jseen'])$(id).addEventListener('input',render);
+  $('jcase').addEventListener('change',()=>{load(Number($('jcase').value));history.replaceState(null,'','#try-'+current.slug)});
+  $('jreset').addEventListener('click',()=>load(Number($('jcase').value)));
+  $('jcopy').addEventListener('click',async()=>{
+    if(!$('jout').value)return;
+    try{await navigator.clipboard.writeText($('jout').value);$('jmsg').textContent='Input JSON copied.'}
+    catch{$('jdetail').open=true;$('jout').focus();$('jout').select();$('jmsg').textContent='Use Ctrl+C or ⌘C to copy the selected JSON.'}
+  });
+  $('jexport').addEventListener('click',()=>{
+    const url=URL.createObjectURL(new Blob([toCSV(tableRows)],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='sample-'+current.slug+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  });
+  load(0);$('try-data').hidden=false;window.addEventListener('hashchange',fromHash);fromHash();
+})(
+[
+  {
+    "title": "Find dental clinics in Austin by NPI",
+    "slug": "find-dental-clinics-in-austin-by-npi",
+    "s": 0,
+    "input": {
+      "providerType": "NPI-2",
+      "specialty": "Dentist",
+      "city": "Austin",
+      "state": "TX",
+      "maxItems": 5
+    },
+    "fields": [
+      [
+        "City",
+        "city"
+      ],
+      [
+        "State code",
+        "state"
+      ]
+    ],
+    "goal": "Build a list of dental practices by location. Filter for organizations to avoid mixing clinics with individual dentists."
+  },
+  {
+    "title": "Find dermatologists in New York City by NPI",
+    "slug": "find-dermatologists-in-new-york-city-by-npi",
+    "s": 0,
+    "input": {
+      "providerType": "NPI-1",
+      "specialty": "Dermatology",
+      "city": "New York",
+      "state": "NY",
+      "maxItems": 5
+    },
+    "fields": [
+      [
+        "City",
+        "city"
+      ],
+      [
+        "State code",
+        "state"
+      ]
+    ],
+    "goal": "Look for individual clinicians by specialty. Compare practice addresses before grouping providers into a clinic."
+  },
+  {
+    "title": "Find German IT services notices on TED",
+    "slug": "find-german-it-services-notices-on-ted",
+    "s": 1,
+    "input": {
+      "buyerCountries": [
+        "DE"
+      ],
+      "cpvCodes": [
+        "72000000"
+      ],
+      "scope": "ALL",
+      "lookbackDays": 90,
+      "keywords": [],
+      "maxItems": 5
+    },
+    "fields": [
+      [
+        "Buyer country code",
+        "buyerCountries"
+      ],
+      [
+        "CPV code",
+        "cpvCodes"
+      ]
+    ],
+    "goal": "Start with the IT services classification and a buyer country. Inspect notice types before shortlisting buyers."
+  },
+  {
+    "title": "Find French construction notices on TED",
+    "slug": "find-french-construction-notices-on-ted",
+    "s": 1,
+    "input": {
+      "buyerCountries": [
+        "FR"
+      ],
+      "cpvCodes": [
+        "45000000"
+      ],
+      "scope": "ALL",
+      "lookbackDays": 90,
+      "keywords": [],
+      "maxItems": 5
+    },
+    "fields": [
+      [
+        "Buyer country code",
+        "buyerCountries"
+      ],
+      [
+        "CPV code",
+        "cpvCodes"
+      ]
+    ],
+    "goal": "Review construction notices for a single market. Check the procurement documents for each lot and deadline."
+  },
+  {
+    "title": "Find FDA 510(k) decisions for ultrasound devices",
+    "slug": "find-fda-510-k-decisions-for-ultrasound-devices",
+    "s": 4,
+    "input": {
+      "datasetType": "510k_clearances",
+      "keyword": "ultrasound",
+      "lookbackDays": 365,
+      "maxItems": 5
+    },
+    "fields": [
+      [
+        "Device keyword",
+        "keyword"
+      ]
+    ],
+    "goal": "Compare device names and applicants in recent 510(k) decisions. Confirm the product code in the source record."
+  },
+  {
+    "title": "Check FDA food recalls for Listeria",
+    "slug": "check-fda-food-recalls-for-listeria",
+    "s": 4,
+    "input": {
+      "datasetType": "food_recalls",
+      "keyword": "Listeria",
+      "lookbackDays": 365,
+      "maxItems": 5
+    },
+    "fields": [
+      [
+        "Recall keyword",
+        "keyword"
+      ]
+    ],
+    "goal": "Screen food recall reports for a keyword, then review the affected products, distribution and status in the source."
+  },
+  {
+    "title": "Find US federal software contracts from the last 90 days",
+    "slug": "find-us-federal-software-contracts-from-the-last-90-days",
+    "s": 3,
+    "input": {
+      "awardCategory": "contracts",
+      "keywords": [
+        "software"
+      ],
+      "sortBy": "Award Amount",
+      "lookbackDays": 90,
+      "maxItems": 5
+    },
+    "fields": [
+      [
+        "Contract keyword",
+        "keywords"
+      ]
+    ],
+    "goal": "Find agencies awarding software contracts. Group by award ID before comparing recipients."
+  },
+  {
+    "title": "Find MIT federal grants on USAspending",
+    "slug": "find-mit-federal-grants-on-usaspending",
+    "s": 3,
+    "input": {
+      "awardCategory": "grants",
+      "recipientName": "MASSACHUSETTS INSTITUTE OF TECHNOLOGY",
+      "sortBy": "Award Amount",
+      "lookbackDays": 365,
+      "keywords": [],
+      "maxItems": 5
+    },
+    "fields": [
+      [
+        "Recipient name",
+        "recipientName"
+      ]
+    ],
+    "goal": "Search grant awards for one recipient. Check the legal entity and agency before aggregating awards."
+  },
+  {
+    "title": "Find share repurchase disclosures in SEC 8-K filings",
+    "slug": "find-share-repurchase-disclosures-in-sec-8-k-filings",
+    "s": 2,
+    "input": {
+      "forms": [
+        "8-K"
+      ],
+      "query": "\"share repurchase\"",
+      "lookbackDays": 90,
+      "maxItems": 5
+    },
+    "fields": [
+      [
+        "Filing search phrase",
+        "query"
+      ]
+    ],
+    "goal": "Search 8-K text for a quoted phrase. Inspect the document to distinguish a new authorization from prior activity."
+  },
+  {
+    "title": "Find Apple 10-Q filings in SEC EDGAR",
+    "slug": "find-apple-10-q-filings-in-sec-edgar",
+    "s": 2,
+    "input": {
+      "forms": [
+        "10-Q"
+      ],
+      "cik": "0000320193",
+      "lookbackDays": 730,
+      "query": "",
+      "maxItems": 5
+    },
+    "fields": [
+      [
+        "Company CIK (10 digits)",
+        "cik"
+      ]
+    ],
+    "goal": "Use a ten-digit company identifier and a form type to narrow the search. Compare filing dates and reporting periods."
+  }
+],
+[
+  {
+    "source": "CMS NPPES",
+    "keys": [
+      "npi",
+      "providerName",
+      "primarySpecialty",
+      "city",
+      "state",
+      "addressPurpose"
+    ],
+    "note": "Distinguish an individual (NPI-1) from an organization (NPI-2). Confirm the location and taxonomy in NPPES. A listing does not verify a phone number, email address or decision-maker.",
+    "url": "https://apify.com/judaslabs/nppes-npi-doctors-clinics-leads",
+    "calc": "us-doctor-clinic-npi-leads-calculator.html"
+  },
+  {
+    "source": "EU TED",
+    "keys": [
+      "noticeId",
+      "buyerCountry",
+      "title",
+      "cpvCodes",
+      "buyerName"
+    ],
+    "note": "Check the notice type, lot and deadline on TED before treating a notice as an open opportunity. The ALL scope may include awards.",
+    "url": "https://apify.com/judaslabs/eu-ted-tenders-scraper",
+    "calc": "eu-public-tenders-lead-cost-calculator.html"
+  },
+  {
+    "source": "SEC EDGAR",
+    "keys": [
+      "accessionNumber",
+      "formType",
+      "companyName",
+      "filingDate",
+      "items8K",
+      "cik"
+    ],
+    "note": "Open the filing and inspect the relevant section. A search hit alone does not establish a transaction or its size. Keep the CIK as text.",
+    "url": "https://apify.com/judaslabs/sec-edgar-filings-insider-scraper",
+    "calc": "sec-edgar-8k-research-automation-calculator.html"
+  },
+  {
+    "source": "USAspending",
+    "keys": [
+      "awardId",
+      "recipientName",
+      "awardingAgency",
+      "awardAmountUsd",
+      "awardCategory",
+      "description"
+    ],
+    "note": "Check the award ID and reporting period before comparing amounts. An award value is not a payment record.",
+    "url": "https://apify.com/judaslabs/usaspending-federal-contracts-scraper",
+    "calc": "us-federal-govcon-leads-calculator.html"
+  },
+  {
+    "source": "openFDA",
+    "keys": [
+      "recordId",
+      "recordType",
+      "productName",
+      "company",
+      "statusOrDecision"
+    ],
+    "note": "Read the underlying FDA record for the decision, scope and latest status. A device clearance and a recall are different record types.",
+    "url": "https://apify.com/judaslabs/fda-510k-recalls-intelligence",
+    "calc": "fda-510k-medical-device-leads-calculator.html"
+  }
+],
+function(c,values,limit){let q={...c.input};if(!/^[1-5]$/.test(String(limit)))throw Error('Choose a result limit from 1 to 5.');q.maxItems=Number(limit);c.fields.forEach(([label,k],i)=>{let v=values[i].trim();if(!v||v.length>120)throw Error('Enter 1–120 characters for '+label.toLowerCase()+'.');if(k==='state'||k==='buyerCountries'){if(!/^[a-z]{2}$/i.test(v))throw Error('Use two letters for the '+label.toLowerCase()+'.');v=v.toUpperCase()}if(k==='cpvCodes'&&!/^\d{8}$/.test(v))throw Error('Use an eight-digit CPV code.');if(k==='cik'&&!/^\d{10}$/.test(v))throw Error('Enter a ten-digit CIK including leading zeros.');q[k]=Array.isArray(q[k])?[v]:v});return q},
+function(i){return [0,1,1,2].map(n=>{const mark=['A','B','C'][n],id='DEMO-'+mark,org='Example '+mark,city=['Austin','New York'][i],area=['TX','NY'][i];if(i<2)return [id,org+(!i?' Dental Group':' Practitioner'),!i?'Dentist':'Dermatology',city,area,'LOCATION'];if(i<4)return [id,i===2?'DE':'FR',(i===2?['Cloud support','IT consulting','Software maintenance']:['Public works','School renovation','Bridge construction'])[n],i===2?'72000000':'45000000',org+' Authority'];if(i<6)return [id,i===4?'510(k)':'Food recall',(i===4?['Ultrasound probe','Ultrasound console','Ultrasound scanner']:['Sample salad','Sample cheese','Sample dip'])[n],org+(i===4?' Devices':' Foods'),i===4?'Substantially equivalent':['Ongoing','Completed','Terminated'][n]];if(i<8)return [id,org+(i===6?' Software':' University'),'Sample Agency '+mark,[250000,135000,86000][n],i===6?'contracts':'grants',i===6?'Software support':'Research project'];return [id,i===8?'8-K':'10-Q',i===8?org+' Industries':'Example Issuer','2025-0'+(9-n*3)+'-15',i===8?'8.01':'',i===8?'DEMO-CIK-'+mark:'DEMO-CIK-A']})},
+function(rows,unique,seen,cap){const ids=new Set();return rows.filter(r=>{if(seen&&r[0]===rows[0][0])return false;if(unique&&ids.has(r[0]))return false;ids.add(r[0]);return true}).slice(0,cap)},
+function(rows){return rows.map(row=>row.map(cell=>'"'+String(cell).replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n'}
+);
+</script>
+</body></html>
