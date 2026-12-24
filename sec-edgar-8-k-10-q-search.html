@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search SEC EDGAR by 8-K phrase or 10-Q issuer | JudasLabs</title>
+<meta name="description" content="Find share repurchase references in 8-K filings or Apple quarterly reports by CIK. Learn to distinguish repeated hits, filings and fiscal reporting periods.">
+<link rel="canonical" href="https://judas-lab.github.io/sec-edgar-8-k-10-q-search.html">
+<meta property="og:title" content="Search SEC EDGAR by 8-K phrase or 10-Q issuer"><meta property="og:description" content="Find share repurchase references in 8-K filings or Apple quarterly reports by CIK. Learn to distinguish repeated hits, filings and fiscal reporting periods."><meta property="og:type" content="article"><meta property="og:url" content="https://judas-lab.github.io/sec-edgar-8-k-10-q-search.html">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding:1rem}body{background:#0b1120;color:#edf4ff;font:16px/1.6 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}main,header,footer{width:min(100% - 2.3rem,990px);margin:auto}header,nav,.actions,footer{display:flex;align-items:center;gap:12px 23px;flex-wrap:wrap}header,footer{padding:20px 0;justify-content:space-between;border-bottom:1px solid #283952}header>a{font-weight:740;color:#f1f6ff}a{color:#96c6ff;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:3px solid #fbd374;outline-offset:4px}h1,h2,h3{line-height:1.17;letter-spacing:-.03em;text-wrap:balance;margin:.65rem 0}h1{font-size:clamp(2rem,4.6vw,3.2rem);max-width:880px}h2{font-size:1.44rem}h3{font-size:1.12rem}.tag{color:#80e6d3;letter-spacing:.12em;font-weight:750;font-size:.77rem;text-transform:uppercase}.intro{margin:37px 0 20px}.intro p{font-size:1.07rem;max-width:810px}p,dd{color:#c3d1e6;margin:.65rem 0 1.05rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:18px 0 12px}article,aside{padding:clamp(17px,3vw,25px);border:1px solid #344b65;border-radius:16px;background:#121e32;min-width:0}article{display:flex;flex-direction:column;background:linear-gradient(145deg,#112a3b,#121e32 67%)}article:nth-child(2){background:linear-gradient(145deg,#1b2746,#121e32 67%)}article:nth-child(2) .tag{color:#b1ccff}.actions{margin-top:auto;padding-top:17px;font-weight:650;gap:10px 16px;font-size:.91rem}.try{background:#7ce9d3;color:#0b1a2a;border-radius:8px;padding:10px 15px}.try:hover{background:#b0f6e6;text-decoration:none}.note,footer,nav{font-size:.9rem;color:#afc2dd}section{margin:35px 0}aside{margin:24px 0;background:#122135;border-left:4px solid #77dcc9}aside p,article p:last-child{margin-bottom:0}summary{cursor:pointer;color:#add0ff;font-weight:600;padding:8px 0}details[open] summary{color:#7ce9d3}pre{background:#0a1424;border-radius:8px;padding:14px;white-space:pre-wrap;font-size:.86rem;margin:4px 0;overflow-wrap:anywhere}dl{margin-top:16px}dl div{display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:12px;padding:12px 0;border-bottom:1px solid #283952}dd{margin:0}dt code{color:#81e6d4}section details{border-bottom:1px solid #283952;padding:5px 0}ol{list-style:none;display:flex;gap:8px 24px;flex-wrap:wrap;padding:0;font-size:.91rem;color:#c9d9f5}li span{margin-right:6px;font-variant-numeric:tabular-nums;color:#77dfcc;font-weight:680}footer{border-top:1px solid #283952;border-bottom:0;padding:22px 0 38px}footer nav{gap:7px 16px}@media(max-width:700px){.pair,dl div{grid-template-columns:minmax(0,1fr)}dl div{gap:4px}header,nav{gap:7px 14px}.intro{margin-top:24px}ol{display:grid;gap:3px}article .actions{font-size:.88rem}}
+</style></head>
+<body><header><a href="./">JudasLabs</a><nav aria-label="Main"><a href="./#guides">All guides</a><a href="sec-edgar-8k-research-automation-calculator.html">Cost calculator</a><a href="https://www.sec.gov/edgar/search/">SEC EDGAR ↗</a></nav></header>
+<main><div class="intro"><span class="tag">SEC EDGAR · Search guide</span><h1>Search SEC EDGAR by 8-K phrase or 10-Q issuer</h1><p>Use a phrase to locate a disclosure across companies. Use a company identifier and form type to follow one issuer. Keep the accession number when you open the filing so you can return to the same source.</p></div>
+<ol><li><span>01</span> Choose phrase or issuer</li><li><span>02</span> Group by accession</li><li><span>03</span> Read the filing</li></ol>
+<div class="pair"><article id="find-share-repurchase-disclosures-in-sec-8-k-filings"><span class="tag">Example 01</span>
+<h2>Share repurchases in 8-Ks</h2><p>The quoted phrase narrows the text search. Look at the item and attached exhibits to understand whether the filing mentions prior activity or a new authorization.</p>
+<details><summary>View input JSON</summary><pre><code>{
+  &quot;forms&quot;: [
+    &quot;8-K&quot;
+  ],
+  &quot;query&quot;: &quot;\&quot;share repurchase\&quot;&quot;,
+  &quot;lookbackDays&quot;: 90,
+  &quot;maxItems&quot;: 5
+}</code></pre></details>
+<div class="actions"><a class="try" href="./#try-find-share-repurchase-disclosures-in-sec-8-k-filings">Try sample CSV</a><a href="https://apify.com/judaslabs/sec-edgar-filings-insider-scraper/examples/find-share-repurchase-disclosures-in-sec-8-k-filings">Apify example ↗</a></div>
+</article>
+<article id="find-apple-10-q-filings-in-sec-edgar"><span class="tag">Example 02</span>
+<h2>Apple quarterly reports</h2><p>The ten-digit CIK keeps the search focused on one issuer. An empty text query avoids adding a phrase filter to the quarterly report search.</p>
+<details><summary>View input JSON</summary><pre><code>{
+  &quot;forms&quot;: [
+    &quot;10-Q&quot;
+  ],
+  &quot;cik&quot;: &quot;0000320193&quot;,
+  &quot;lookbackDays&quot;: 730,
+  &quot;query&quot;: &quot;&quot;,
+  &quot;maxItems&quot;: 5
+}</code></pre></details>
+<div class="actions"><a class="try" href="./#try-find-apple-10-q-filings-in-sec-edgar">Try sample CSV</a><a href="https://apify.com/judaslabs/sec-edgar-filings-insider-scraper/examples/find-apple-10-q-filings-in-sec-edgar">Apify example ↗</a></div>
+</article></div>
+<p class="note">Each preview uses fictional data in your browser. Both presets request up to five results. Opening an example does not run it. Check <a href="sec-edgar-8k-research-automation-calculator.html">estimated costs</a> and current Apify pricing before a live run.</p>
+<aside><span class="tag">Worked example</span><h2>Two mentions, one filing</h2><p>A company discusses a repurchase program in an 8-K and repeats it in an exhibit. If both hits share an accession number, retain one filing with two source references. Keep a later amendment as a separate filing and link the two in your notes.</p></aside>
+<section><h2>What to check in the export</h2><dl><div><dt><code>accessionNumber</code></dt><dd>Group hits from the same filing and retain links to the individual documents.</dd></div><div><dt><code>cik</code></dt><dd>Import as text to preserve leading zeros and compare the issuer name.</dd></div><div><dt><code>filingDate</code></dt><dd>Record the period of report separately. A filing date is not a quarter end.</dd></div></dl><p>Open the filing and inspect the relevant section. A search hit alone does not establish a transaction or its size. Keep the CIK as text. <a href="https://www.sec.gov/edgar/search/">Check SEC EDGAR ↗</a></p></section>
+<section><h2>Common questions</h2><details><summary>What does the share repurchase search look for?</summary><p>The example searches Form 8-K filings for the quoted phrase “share repurchase” over 90 days. It requests up to five filings. Alternative wording can produce different matches.</p></details>
+<details><summary>Does an 8-K hit mean shares were purchased?</summary><p>A filing may describe an authorization, an amendment or earlier activity. Read the relevant item and exhibit to see what the company actually reported.</p></details>
+<details><summary>How can I separate repeated hits from different filings?</summary><p>Group by accession number and keep the filing date and issuer. Review related exhibits together. The same phrase may appear in several filings about one program.</p></details>
+<details><summary>How do I find Apple quarterly filings in EDGAR?</summary><p>The example filters for Form 10-Q and Apple CIK 0000320193 over 730 days. It leaves the text query empty and requests up to five filings.</p></details>
+<details><summary>Why are there fewer than four 10-Q reports in a fiscal year?</summary><p>For a typical US domestic issuer, the annual Form 10-K covers the last fiscal quarter. Check the reporting period on each filing before comparing consecutive quarters.</p></details>
+<details><summary>Can I reuse this example for another issuer?</summary><p>Replace the CIK with the issuer’s ten-digit identifier and keep leading zeros. Match by accession number and verify the company name and period on the original filing.</p></details></section>
+</main><footer><nav aria-label="More guides"><a href="npi-clinic-provider-search.html">CMS NPPES</a><a href="ted-notices-by-country-cpv.html">EU TED</a><a href="usaspending-contracts-grants.html">USAspending</a><a href="openfda-clearances-recalls.html">openFDA</a></nav><a href="privacy.html">Privacy</a></footer></body></html>
