@@ -34,3 +34,8 @@ https://judas-lab.github.io/euroledger/
 https://judas-lab.github.io/euroledger/de/
 https://judas-lab.github.io/euroledger/fr/
 https://judas-lab.github.io/euroledger/privacy.html
+https://judas-lab.github.io/npi-clinic-provider-search.html
+https://judas-lab.github.io/ted-notices-by-country-cpv.html
+https://judas-lab.github.io/sec-edgar-8-k-10-q-search.html
+https://judas-lab.github.io/usaspending-contracts-grants.html
+https://judas-lab.github.io/openfda-clearances-recalls.html
