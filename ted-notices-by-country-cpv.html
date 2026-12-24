@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find EU tenders on TED by buyer country and CPV code | JudasLabs</title>
+<meta name="description" content="Compare German IT services with French construction notices on TED. Filter by CPV and country, distinguish awards from calls and check lot deadlines.">
+<link rel="canonical" href="https://judas-lab.github.io/ted-notices-by-country-cpv.html">
+<meta property="og:title" content="Find EU tenders on TED by buyer country and CPV code"><meta property="og:description" content="Compare German IT services with French construction notices on TED. Filter by CPV and country, distinguish awards from calls and check lot deadlines."><meta property="og:type" content="article"><meta property="og:url" content="https://judas-lab.github.io/ted-notices-by-country-cpv.html">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding:1rem}body{background:#0b1120;color:#edf4ff;font:16px/1.6 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}main,header,footer{width:min(100% - 2.3rem,990px);margin:auto}header,nav,.actions,footer{display:flex;align-items:center;gap:12px 23px;flex-wrap:wrap}header,footer{padding:20px 0;justify-content:space-between;border-bottom:1px solid #283952}header>a{font-weight:740;color:#f1f6ff}a{color:#96c6ff;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:3px solid #fbd374;outline-offset:4px}h1,h2,h3{line-height:1.17;letter-spacing:-.03em;text-wrap:balance;margin:.65rem 0}h1{font-size:clamp(2rem,4.6vw,3.2rem);max-width:880px}h2{font-size:1.44rem}h3{font-size:1.12rem}.tag{color:#80e6d3;letter-spacing:.12em;font-weight:750;font-size:.77rem;text-transform:uppercase}.intro{margin:37px 0 20px}.intro p{font-size:1.07rem;max-width:810px}p,dd{color:#c3d1e6;margin:.65rem 0 1.05rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:18px 0 12px}article,aside{padding:clamp(17px,3vw,25px);border:1px solid #344b65;border-radius:16px;background:#121e32;min-width:0}article{display:flex;flex-direction:column;background:linear-gradient(145deg,#112a3b,#121e32 67%)}article:nth-child(2){background:linear-gradient(145deg,#1b2746,#121e32 67%)}article:nth-child(2) .tag{color:#b1ccff}.actions{margin-top:auto;padding-top:17px;font-weight:650;gap:10px 16px;font-size:.91rem}.try{background:#7ce9d3;color:#0b1a2a;border-radius:8px;padding:10px 15px}.try:hover{background:#b0f6e6;text-decoration:none}.note,footer,nav{font-size:.9rem;color:#afc2dd}section{margin:35px 0}aside{margin:24px 0;background:#122135;border-left:4px solid #77dcc9}aside p,article p:last-child{margin-bottom:0}summary{cursor:pointer;color:#add0ff;font-weight:600;padding:8px 0}details[open] summary{color:#7ce9d3}pre{background:#0a1424;border-radius:8px;padding:14px;white-space:pre-wrap;font-size:.86rem;margin:4px 0;overflow-wrap:anywhere}dl{margin-top:16px}dl div{display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:12px;padding:12px 0;border-bottom:1px solid #283952}dd{margin:0}dt code{color:#81e6d4}section details{border-bottom:1px solid #283952;padding:5px 0}ol{list-style:none;display:flex;gap:8px 24px;flex-wrap:wrap;padding:0;font-size:.91rem;color:#c9d9f5}li span{margin-right:6px;font-variant-numeric:tabular-nums;color:#77dfcc;font-weight:680}footer{border-top:1px solid #283952;border-bottom:0;padding:22px 0 38px}footer nav{gap:7px 16px}@media(max-width:700px){.pair,dl div{grid-template-columns:minmax(0,1fr)}dl div{gap:4px}header,nav{gap:7px 14px}.intro{margin-top:24px}ol{display:grid;gap:3px}article .actions{font-size:.88rem}}
+</style></head>
+<body><header><a href="./">JudasLabs</a><nav aria-label="Main"><a href="./#guides">All guides</a><a href="eu-public-tenders-lead-cost-calculator.html">Cost calculator</a><a href="https://ted.europa.eu/">TED ↗</a></nav></header>
+<main><div class="intro"><span class="tag">EU TED · Search guide</span><h1>Find EU tenders on TED by buyer country and CPV code</h1><p>Start with the buyer country and procurement classification. Then check the notice type and lot documents to see whether the supplier can still respond. Both searches cover a rolling 90 days.</p></div>
+<ol><li><span>01</span> Choose buyer and CPV</li><li><span>02</span> Identify the notice type</li><li><span>03</span> Verify each lot</li></ol>
+<div class="pair"><article id="find-german-it-services-notices-on-ted"><span class="tag">Example 01</span>
+<h2>German IT services</h2><p>CPV 72000000 covers IT services. Review the lot description for your exact service and check the work location separately from the buyer’s country.</p>
+<details><summary>View input JSON</summary><pre><code>{
+  &quot;buyerCountries&quot;: [
+    &quot;DE&quot;
+  ],
+  &quot;cpvCodes&quot;: [
+    &quot;72000000&quot;
+  ],
+  &quot;scope&quot;: &quot;ALL&quot;,
+  &quot;lookbackDays&quot;: 90,
+  &quot;keywords&quot;: [],
+  &quot;maxItems&quot;: 5
+}</code></pre></details>
+<div class="actions"><a class="try" href="./#try-find-german-it-services-notices-on-ted">Try sample CSV</a><a href="https://apify.com/judaslabs/eu-ted-tenders-scraper/examples/find-german-it-services-notices-on-ted">Apify example ↗</a></div>
+</article>
+<article id="find-french-construction-notices-on-ted"><span class="tag">Example 02</span>
+<h2>French construction work</h2><p>CPV 45000000 covers construction work. Look for trade-specific lots and verify the latest deadlines before building a bid calendar.</p>
+<details><summary>View input JSON</summary><pre><code>{
+  &quot;buyerCountries&quot;: [
+    &quot;FR&quot;
+  ],
+  &quot;cpvCodes&quot;: [
+    &quot;45000000&quot;
+  ],
+  &quot;scope&quot;: &quot;ALL&quot;,
+  &quot;lookbackDays&quot;: 90,
+  &quot;keywords&quot;: [],
+  &quot;maxItems&quot;: 5
+}</code></pre></details>
+<div class="actions"><a class="try" href="./#try-find-french-construction-notices-on-ted">Try sample CSV</a><a href="https://apify.com/judaslabs/eu-ted-tenders-scraper/examples/find-french-construction-notices-on-ted">Apify example ↗</a></div>
+</article></div>
+<p class="note">Each preview uses fictional data in your browser. Both presets request up to five results. Opening an example does not run it. Check <a href="eu-public-tenders-lead-cost-calculator.html">estimated costs</a> and current Apify pricing before a live run.</p>
+<aside><span class="tag">Worked example</span><h2>Three notices, one procedure</h2><p>An initial call, a deadline correction and an award can all refer to one procedure. Count three publications when tracking notices. For a bid list, group them by procedure and lot, read the latest correction and remove any awarded lots.</p></aside>
+<section><h2>What to check in the export</h2><dl><div><dt><code>noticeId</code></dt><dd>Keep the notice identifier and link corrections to the original procedure.</dd></div><div><dt><code>buyerCountry</code></dt><dd>Check the place of performance before applying geographic filters to a shortlist.</dd></div><div><dt><code>cpvCodes</code></dt><dd>Compare the main code with individual lot classifications. A broad match may cover several trades.</dd></div></dl><p>Check the notice type, lot and deadline on TED before treating a notice as an open opportunity. The ALL scope may include awards. <a href="https://ted.europa.eu/">Check TED ↗</a></p></section>
+<section><h2>Common questions</h2><details><summary>How do I search TED for German IT services notices?</summary><p>The example filters by buyer country DE and CPV 72000000 over the last 90 days. It leaves keywords empty and requests up to five notices.</p></details>
+<details><summary>Are all five results open for bids?</summary><p>The ALL scope can include award notices. Read the notice type, latest amendment and submission deadline for the relevant lot before treating it as open.</p></details>
+<details><summary>Does a German buyer imply that work takes place in Germany?</summary><p>The country filter describes the buyer. Check the place of performance for each lot in the original TED notice before selecting a project.</p></details>
+<details><summary>What does the French construction search include?</summary><p>It uses buyer country FR and CPV 45000000 for construction work over a 90-day window, with no keyword filter. The example caps results at five notices.</p></details>
+<details><summary>How do I narrow the search to a construction trade?</summary><p>Choose a more specific eight-digit CPV code for the trade and review the classification on the relevant lot. A broad works notice can contain several different trades.</p></details>
+<details><summary>How should I handle a corrected French tender?</summary><p>Compare the notice ID, procedure and lot references. Check the latest correction in TED for deadline changes. The ALL scope may include awards and notices that have closed.</p></details></section>
+</main><footer><nav aria-label="More guides"><a href="npi-clinic-provider-search.html">CMS NPPES</a><a href="sec-edgar-8-k-10-q-search.html">SEC EDGAR</a><a href="usaspending-contracts-grants.html">USAspending</a><a href="openfda-clearances-recalls.html">openFDA</a></nav><a href="privacy.html">Privacy</a></footer></body></html>
